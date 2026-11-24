@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.common
+package com.inmobiliaria.app_ariz.core.common
 
 /**
  * Errores de dominio que la UI puede mostrar. Mapean los codigos que devuelve el backend NestJS:

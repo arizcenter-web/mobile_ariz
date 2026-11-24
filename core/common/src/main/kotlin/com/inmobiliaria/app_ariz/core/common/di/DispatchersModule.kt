@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.common.di
+package com.inmobiliaria.app_ariz.core.common.di
 
 import dagger.Module
 import dagger.Provides

@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.common
+package com.inmobiliaria.app_ariz.core.common
 
 import java.text.SimpleDateFormat
 import java.util.Locale

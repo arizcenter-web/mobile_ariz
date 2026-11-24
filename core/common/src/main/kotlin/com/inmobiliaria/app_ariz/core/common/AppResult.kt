@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.common
+package com.inmobiliaria.app_ariz.core.common
 
 /** Resultado tipado que cruza las capas data -> domain -> ui sin lanzar excepciones. */
 sealed interface AppResult<out T> {

@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.common
+package com.inmobiliaria.app_ariz.core.common
 
 /**
  * Datos de contacto de la empresa, los mismos del web (`shared/lib/whatsapp.ts`). Los usan las
