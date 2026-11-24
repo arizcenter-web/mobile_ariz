@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="eco_back">Volver</string>
+    <string name="eco_retry">Reintentar</string>
+    <string name="eco_cancel">Cancelar</string>
+    <string name="eco_eyebrow">ECOSISTEMA ARIZ</string>
+    <string name="eco_title">Servicio</string>
+    <string name="eco_not_found">No encontramos este servicio.</string>
+
+    <!-- Listado -->
+    <string name="eco_hub_title">Ecosistema ARIZ</string>
+    <string name="eco_hub_subtitle">Todos los servicios que ARIZ tiene para ti y tu negocio.</string>
+
+    <!-- Página de servicio -->
+    <string name="eco_soon_title">Muy pronto</string>
+    <string name="eco_soon_text">Estamos preparando la información de %1$s. Escríbenos y un asesor te cuenta los detalles.</string>
+    <string name="eco_fact_model">Modalidad</string>
+    <string name="eco_fact_service">Servicio</string>
+    <string name="eco_scope">Alcance</string>
+    <string name="eco_contact">Quiero información</string>
+
+    <!-- Empresas aliadas -->
+    <string name="eco_partners_title">Empresas aliadas de %1$s</string>
+    <string name="eco_partners_empty">Pronto verás aquí a las empresas aliadas.</string>
+    <string name="eco_featured">Destacada</string>
+    <string name="eco_offer">Oferta: %1$s</string>
+    <string name="eco_whatsapp">WhatsApp</string>
+    <string name="eco_website">Sitio web</string>
+    <string name="eco_subscribe_title">¿Tienes un negocio?</string>
+    <string name="eco_subscribe_text">Suscríbelo a %1$s y aparecerá aquí como empresa aliada, a la vista de todos los clientes de ARIZ.</string>
+    <string name="eco_subscribe_button">Suscribir mi negocio</string>
+    <string name="eco_mine_title">Mis negocios</string>
+    <string name="eco_status_pending">En proceso</string>
+    <string name="eco_status_active">Activa</string>
+    <string name="eco_status_inactive">Desactivada</string>
+    <string name="eco_status_rejected">Rechazada</string>
+    <string name="eco_status_expired">Vencida</string>
+    <string name="eco_active_until">Activa hasta el %1$s</string>
+    <string name="eco_expired_on">Venció el %1$s</string>
+    <string name="eco_pending_hint">Envía tu comprobante de pago para activarla; también te contactaremos por WhatsApp.</string>
+    <string name="eco_send_proof">Enviar comprobante de pago</string>
+    <string name="eco_msg_sent">Recibimos tu solicitud. Te contactaremos por WhatsApp.</string>
+
+    <!-- Formulario -->
+    <string name="eco_form_title">Suscribir mi negocio a %1$s</string>
+    <string name="eco_form_send">Enviar solicitud</string>
+    <string name="eco_f_business_name">Nombre del negocio</string>
+    <string name="eco_f_ruc">RUC</string>
+    <string name="eco_f_category">Rubro</string>
+    <string name="eco_f_description">Descripción</string>
+    <string name="eco_f_offer">Promoción para clientes de ARIZ (opcional)</string>
+    <string name="eco_f_whatsapp">WhatsApp (9 dígitos)</string>
+    <string name="eco_f_website">Sitio web (opcional)</string>
+    <string name="eco_f_social">Red social (opcional)</string>
+    <string name="eco_f_logo">Logo (opcional)</string>
+    <string name="eco_logo_pick">Elegir logo</string>
+    <string name="eco_logo_preview">Vista previa del logo</string>
+    <string name="eco_logo_remove">Quitar</string>
+    <string name="eco_f_contact_name">Nombre de contacto</string>
+    <string name="eco_f_contact_email">Correo de contacto</string>
+    <string name="eco_f_terms">Acepto los términos y condiciones</string>
+    <string name="eco_err_required">Este campo es obligatorio.</string>
+    <string name="eco_err_ruc">El RUC debe tener 11 dígitos.</string>
+    <string name="eco_err_whatsapp">El WhatsApp debe tener 9 dígitos.</string>
+    <string name="eco_err_url">Ingresa un enlace completo, por ejemplo https://…</string>
+    <string name="eco_err_email">Ingresa un correo válido.</string>
+    <string name="eco_err_terms">Debes aceptar los términos.</string>
+    <string name="eco_leave_title">¿Salir sin enviar?</string>
+    <string name="eco_leave_text">Ya escribiste datos de tu negocio. Si sales ahora, se perderán y tendrás que empezar de nuevo.</string>
+    <string name="eco_leave_confirm">Salir sin enviar</string>
+    <string name="eco_leave_stay">Seguir aquí</string>
+</resources>
