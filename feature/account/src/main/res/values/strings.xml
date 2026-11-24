@@ -7,12 +7,6 @@
     <string name="account_role_admin">Administrador</string>
     <string name="account_role_user">Cliente</string>
     <string name="account_role_real_estate">Profesional inmobiliario</string>
-    <string name="account_menu_favorites">Mis favoritos</string>
-    <string name="account_menu_club">Ariz Club y recompensas</string>
-    <string name="account_menu_info">Ayuda e información</string>
-    <string name="account_menu_panel_professional">Panel profesional</string>
-    <string name="account_menu_panel_customer">Mi panel de cliente</string>
-    <string name="account_menu_panel_admin">Panel de administración</string>
     <string name="account_sign_out_confirm_title">¿Quieres cerrar sesión?</string>
     <string name="account_sign_out_confirm_text">Tu cuenta quedará desconectada en este dispositivo. Puedes volver a iniciar sesión cuando quieras.</string>
     <string name="account_sign_out_cancel">Seguir aquí</string>

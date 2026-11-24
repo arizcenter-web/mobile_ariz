@@ -1,9 +1,9 @@
-package com.tecsup.app_ariz.feature.account.ui.account
+package com.inmobiliaria.app_ariz.feature.account.ui.account
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tecsup.app_ariz.feature.account.domain.usecase.ObserveSessionUseCase
-import com.tecsup.app_ariz.feature.account.domain.usecase.SignOutUseCase
+import com.inmobiliaria.app_ariz.feature.account.domain.usecase.ObserveSessionUseCase
+import com.inmobiliaria.app_ariz.feature.account.domain.usecase.SignOutUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
