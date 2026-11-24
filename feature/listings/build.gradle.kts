@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.feature.listings"
+    namespace = "com.inmobiliaria.app_ariz.feature.listings"
 }
 
 dependencies {
