@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.data
+package com.inmobiliaria.app_ariz.feature.admin.data
 
 import kotlinx.serialization.json.JsonObject
 import okhttp3.MultipartBody

@@ -1,15 +1,15 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tecsup.app_ariz.core.common.AppError
-import com.tecsup.app_ariz.core.common.AppResult
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsRaw
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsView
-import com.tecsup.app_ariz.feature.admin.domain.LoadAdminAnalyticsUseCase
-import com.tecsup.app_ariz.feature.admin.domain.ProfileFilter
-import com.tecsup.app_ariz.feature.admin.domain.RangeFilter
-import com.tecsup.app_ariz.feature.admin.domain.buildAnalytics
+import com.inmobiliaria.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsRaw
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsView
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminAnalyticsUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.ProfileFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.RangeFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.buildAnalytics
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

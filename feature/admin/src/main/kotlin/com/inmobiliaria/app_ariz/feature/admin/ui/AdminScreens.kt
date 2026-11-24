@@ -1,6 +1,6 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
-import com.tecsup.app_ariz.core.ui.component.ConfirmTone
+import com.inmobiliaria.app_ariz.core.ui.component.ConfirmTone
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizSecondaryButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -48,22 +49,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.tecsup.app_ariz.core.designsystem.component.ArizPrimaryButton
-import com.tecsup.app_ariz.core.designsystem.component.ArizTextField
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
-import com.tecsup.app_ariz.core.ui.component.ConfirmDialog
-import com.tecsup.app_ariz.core.ui.component.PanelCard
-import com.tecsup.app_ariz.core.ui.component.PanelEmpty
-import com.tecsup.app_ariz.core.ui.component.PanelError
-import com.tecsup.app_ariz.core.ui.component.PanelLoading
-import com.tecsup.app_ariz.core.ui.component.PanelMenuRow
-import com.tecsup.app_ariz.core.ui.component.PanelPage
-import com.tecsup.app_ariz.core.ui.component.StatTile
-import com.tecsup.app_ariz.core.ui.component.StatusPill
-import com.tecsup.app_ariz.feature.admin.R
-import com.tecsup.app_ariz.feature.admin.domain.AdminAction
-import com.tecsup.app_ariz.feature.admin.domain.AdminItem
-import com.tecsup.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizTextField
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.ui.component.ConfirmDialog
+import com.inmobiliaria.app_ariz.core.ui.component.PanelCard
+import com.inmobiliaria.app_ariz.core.ui.component.PanelEmpty
+import com.inmobiliaria.app_ariz.core.ui.component.PanelError
+import com.inmobiliaria.app_ariz.core.ui.component.PanelLoading
+import com.inmobiliaria.app_ariz.core.ui.component.PanelMenuRow
+import com.inmobiliaria.app_ariz.core.ui.component.PanelPage
+import com.inmobiliaria.app_ariz.core.ui.component.StatTile
+import com.inmobiliaria.app_ariz.core.ui.component.StatusPill
+import com.inmobiliaria.app_ariz.feature.admin.R
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminAction
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminItem
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
 
 @Composable
 fun AdminDashboardScreen(
@@ -227,6 +228,11 @@ fun AdminSectionScreen(
                         reason = ""
                         pending = PendingAction(action, target)
                     }
+                }
+            }
+            if (state.hasMore && !state.isLoading && state.error == null) {
+                ArizSecondaryButton(onClick = viewModel::loadMore, modifier = Modifier.fillMaxWidth(), enabled = !state.isLoadingMore) {
+                    Text(stringResource(if (state.isLoadingMore) R.string.adm_loading_more else R.string.adm_load_more))
                 }
             }
         }

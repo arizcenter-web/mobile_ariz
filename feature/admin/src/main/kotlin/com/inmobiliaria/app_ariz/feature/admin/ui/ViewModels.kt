@@ -1,27 +1,28 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tecsup.app_ariz.core.common.AppError
-import com.tecsup.app_ariz.core.common.AppResult
-import com.tecsup.app_ariz.feature.admin.domain.AdminAction
-import com.tecsup.app_ariz.feature.admin.domain.AdminChoice
-import com.tecsup.app_ariz.feature.admin.domain.FieldKind
-import com.tecsup.app_ariz.feature.admin.domain.LoadAdminDetailUseCase
-import com.tecsup.app_ariz.feature.admin.domain.LoadAdminOptionsUseCase
-import com.tecsup.app_ariz.feature.admin.domain.AdminExport
-import com.tecsup.app_ariz.feature.admin.domain.DownloadAdminExportUseCase
-import com.tecsup.app_ariz.feature.admin.domain.AdminItem
-import com.tecsup.app_ariz.feature.admin.domain.AdminOverview
-import com.tecsup.app_ariz.feature.admin.domain.AdminSection
-import com.tecsup.app_ariz.feature.admin.domain.AdminSections
-import com.tecsup.app_ariz.feature.admin.domain.INVALID_PREFIX
-import com.tecsup.app_ariz.feature.admin.domain.LoadAdminOverviewUseCase
-import com.tecsup.app_ariz.feature.admin.domain.LoadAdminSectionUseCase
-import com.tecsup.app_ariz.feature.admin.domain.RunAdminActionUseCase
-import com.tecsup.app_ariz.feature.admin.domain.SaveAdminRecordUseCase
-import com.tecsup.app_ariz.feature.admin.domain.UploadAdminImageUseCase
+import com.inmobiliaria.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminAction
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminChoice
+import com.inmobiliaria.app_ariz.feature.admin.domain.FieldKind
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminDetailUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminOptionsUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminExport
+import com.inmobiliaria.app_ariz.feature.admin.domain.DownloadAdminExportUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminItem
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminOverview
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSection
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.domain.INVALID_PREFIX
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminOverviewUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminPageUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadAdminSectionUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.RunAdminActionUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.SaveAdminRecordUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.UploadAdminImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -67,6 +68,10 @@ data class SectionUiState(
     val filterIndex: Int = 0,
     val isLoading: Boolean = true,
     val items: List<AdminItem> = emptyList(),
+    /** Página de [items] ya cargada (desde 1) y si existe otra. */
+    val page: Int = 1,
+    val hasMore: Boolean = false,
+    val isLoadingMore: Boolean = false,
     val error: AppError? = null,
     /** Id del registro con una acción en curso (deshabilita sus botones). */
     val busyId: String? = null,
@@ -79,7 +84,7 @@ data class SectionUiState(
 @HiltViewModel
 class AdminSectionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val loadSection: LoadAdminSectionUseCase,
+    private val loadPage: LoadAdminPageUseCase,
     private val runAction: RunAdminActionUseCase,
     private val downloadExport: DownloadAdminExportUseCase,
     private val loadDetail: LoadAdminDetailUseCase,
@@ -104,11 +109,34 @@ class AdminSectionViewModel @Inject constructor(
 
     fun load() {
         val section = section ?: return
-        _state.update { it.copy(isLoading = true, error = null) }
+        _state.update { it.copy(isLoading = true, error = null, page = 1) }
         viewModelScope.launch {
-            when (val result = loadSection(section, _state.value.filterIndex)) {
-                is AppResult.Success -> _state.update { it.copy(isLoading = false, items = result.data) }
-                is AppResult.Failure -> _state.update { it.copy(isLoading = false, items = emptyList(), error = result.error) }
+            when (val result = loadPage(section, _state.value.filterIndex, 1)) {
+                is AppResult.Success -> _state.update { it.copy(isLoading = false, items = result.data.items, hasMore = result.data.hasMore) }
+                is AppResult.Failure -> _state.update { it.copy(isLoading = false, items = emptyList(), hasMore = false, error = result.error) }
+            }
+        }
+    }
+
+    /** Pide la página siguiente y la agrega al final; si falla, avisa y conserva lo ya cargado. */
+    fun loadMore() {
+        val section = section ?: return
+        val current = _state.value
+        if (!current.hasMore || current.isLoadingMore || current.isLoading) return
+        _state.update { it.copy(isLoadingMore = true) }
+        viewModelScope.launch {
+            when (val result = loadPage(section, current.filterIndex, current.page + 1)) {
+                is AppResult.Success -> _state.update {
+                    // Si el backend repite un registro entre páginas, no se duplica.
+                    val known = it.items.mapTo(HashSet()) { item -> item.id }
+                    it.copy(
+                        isLoadingMore = false,
+                        page = current.page + 1,
+                        items = it.items + result.data.items.filter { item -> item.id !in known },
+                        hasMore = result.data.hasMore,
+                    )
+                }
+                is AppResult.Failure -> _state.update { it.copy(isLoadingMore = false, notice = AdminNotice.Failure(result.error.message)) }
             }
         }
     }

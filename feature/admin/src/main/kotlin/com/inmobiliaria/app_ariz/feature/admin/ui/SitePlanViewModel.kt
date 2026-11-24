@@ -1,22 +1,22 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tecsup.app_ariz.core.common.AppError
-import com.tecsup.app_ariz.core.common.AppResult
-import com.tecsup.app_ariz.feature.admin.domain.AdminExport
-import com.tecsup.app_ariz.feature.admin.domain.DownloadAdminExportUseCase
-import com.tecsup.app_ariz.feature.admin.domain.ImportLotsExcelUseCase
-import com.tecsup.app_ariz.feature.admin.domain.LoadSitePlanUseCase
-import com.tecsup.app_ariz.feature.admin.domain.PlanImage
-import com.tecsup.app_ariz.feature.admin.domain.PlanMode
-import com.tecsup.app_ariz.feature.admin.domain.RenderPdfPageUseCase
-import com.tecsup.app_ariz.feature.admin.domain.SavePlanOutcome
-import com.tecsup.app_ariz.feature.admin.domain.SitePlanDoc
-import com.tecsup.app_ariz.feature.admin.domain.SaveSitePlanUseCase
-import com.tecsup.app_ariz.feature.admin.domain.SitePlans
-import com.tecsup.app_ariz.feature.admin.domain.UploadSizedImageUseCase
+import com.inmobiliaria.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminExport
+import com.inmobiliaria.app_ariz.feature.admin.domain.DownloadAdminExportUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.ImportLotsExcelUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.LoadSitePlanUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.PlanImage
+import com.inmobiliaria.app_ariz.feature.admin.domain.PlanMode
+import com.inmobiliaria.app_ariz.feature.admin.domain.RenderPdfPageUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.SavePlanOutcome
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlanDoc
+import com.inmobiliaria.app_ariz.feature.admin.domain.SaveSitePlanUseCase
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlans
+import com.inmobiliaria.app_ariz.feature.admin.domain.UploadSizedImageUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -53,7 +53,7 @@ class SitePlanViewModel @Inject constructor(
     private val uploadImage: UploadSizedImageUseCase,
     private val importExcel: ImportLotsExcelUseCase,
     private val renderPdf: RenderPdfPageUseCase,
-    private val uploadPdf: com.tecsup.app_ariz.feature.admin.domain.UploadPlanPdfUseCase,
+    private val uploadPdf: com.inmobiliaria.app_ariz.feature.admin.domain.UploadPlanPdfUseCase,
     private val downloadExport: DownloadAdminExportUseCase,
 ) : ViewModel() {
     private val _files = Channel<String>(Channel.BUFFERED)

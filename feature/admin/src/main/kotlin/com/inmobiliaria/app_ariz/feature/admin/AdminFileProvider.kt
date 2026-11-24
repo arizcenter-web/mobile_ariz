@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin
+package com.inmobiliaria.app_ariz.feature.admin
 
 import androidx.core.content.FileProvider
 

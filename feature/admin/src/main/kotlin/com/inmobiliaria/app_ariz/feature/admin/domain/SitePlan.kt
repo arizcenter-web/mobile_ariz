@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull

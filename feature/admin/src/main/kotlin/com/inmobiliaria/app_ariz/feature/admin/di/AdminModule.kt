@@ -1,8 +1,8 @@
-package com.tecsup.app_ariz.feature.admin.di
+package com.inmobiliaria.app_ariz.feature.admin.di
 
-import com.tecsup.app_ariz.feature.admin.data.AdminApi
-import com.tecsup.app_ariz.feature.admin.data.AdminRepositoryImpl
-import com.tecsup.app_ariz.feature.admin.domain.AdminRepository
+import com.inmobiliaria.app_ariz.feature.admin.data.AdminApi
+import com.inmobiliaria.app_ariz.feature.admin.data.AdminRepositoryImpl
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

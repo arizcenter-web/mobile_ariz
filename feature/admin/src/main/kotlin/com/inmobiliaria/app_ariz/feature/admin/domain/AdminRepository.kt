@@ -1,11 +1,21 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
-import com.tecsup.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.core.common.AppResult
 import kotlinx.serialization.json.JsonObject
 
 interface AdminRepository {
     /** Lista los registros de una sección con el filtro elegido (índice en `section.filters`). */
     suspend fun load(section: AdminSection, filterIndex: Int = 0): AppResult<List<AdminItem>>
+
+    /** Una página (desde 1) de los registros de la sección; es lo que usa la pantalla de la sección. */
+    suspend fun loadPage(section: AdminSection, filterIndex: Int, page: Int): AppResult<AdminPage>
+
+    /** La cuenta de la web con ese correo y sus vinculaciones al CRM. */
+    suspend fun findLinkedUser(email: String): AppResult<LinkedUser>
+
+    suspend fun linkCrmClient(userId: String, crmClientId: Int): AppResult<Unit>
+
+    suspend fun unlinkCrmClient(linkId: String): AppResult<Unit>
 
     /** Ejecuta una acción sobre un registro; `reason` va al cuerpo si la acción lo pide. */
     suspend fun run(action: AdminAction, id: String, reason: String? = null): AppResult<String?>

@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
 import java.time.YearMonth
 

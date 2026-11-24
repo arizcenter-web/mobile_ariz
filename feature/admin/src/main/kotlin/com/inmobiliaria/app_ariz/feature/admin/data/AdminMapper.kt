@@ -1,16 +1,16 @@
-package com.tecsup.app_ariz.feature.admin.data
+package com.inmobiliaria.app_ariz.feature.admin.data
 
-import com.tecsup.app_ariz.feature.admin.domain.ActionBody
-import com.tecsup.app_ariz.feature.admin.domain.AdminChildSpec
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsProject
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsRow
-import com.tecsup.app_ariz.feature.admin.domain.ProfileSlice
-import com.tecsup.app_ariz.feature.admin.domain.AdminDetail
-import com.tecsup.app_ariz.feature.admin.domain.AdminFormSpec
-import com.tecsup.app_ariz.feature.admin.domain.FieldKind
-import com.tecsup.app_ariz.feature.admin.domain.AdminGroup
-import com.tecsup.app_ariz.feature.admin.domain.AdminItem
-import com.tecsup.app_ariz.feature.admin.domain.AdminSection
+import com.inmobiliaria.app_ariz.feature.admin.domain.ActionBody
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminChildSpec
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsProject
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsRow
+import com.inmobiliaria.app_ariz.feature.admin.domain.ProfileSlice
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminDetail
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminFormSpec
+import com.inmobiliaria.app_ariz.feature.admin.domain.FieldKind
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminGroup
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminItem
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSection
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -62,6 +62,27 @@ internal fun JsonObject.firstText(candidates: List<String>): String? {
     return null
 }
 
+/** Identificador del registro; si es compuesto (`a+b`) se unen las partes con `/`, y falta alguna, no hay identificador. */
+internal fun JsonObject.idAt(path: String): String? {
+    val parts = path.split('+').map { at(it).text() ?: return null }
+    return parts.joinToString("/")
+}
+
+/**
+ * ¿Hay otra página? Con `{ items, total, page, pageSize }` se calcula con el total; con una lista simple, solo si la
+ * sección declara su tamaño de página y llegó llena.
+ */
+internal fun hasMorePages(body: String, json: Json, rowCount: Int, declaredPageSize: Int?): Boolean {
+    val root = runCatching { json.parseToJsonElement(body) }.getOrNull()
+    if (root is JsonObject) {
+        val total = (root["total"] as? JsonPrimitive)?.content?.toIntOrNull() ?: return false
+        val page = (root["page"] as? JsonPrimitive)?.content?.toIntOrNull() ?: return false
+        val size = (root["pageSize"] as? JsonPrimitive)?.content?.toIntOrNull() ?: return false
+        return page * size < total
+    }
+    return declaredPageSize != null && rowCount >= declaredPageSize
+}
+
 /** Estado en bruto: los booleanos (`isActive`, `isPublished`) se normalizan a `ACTIVE` / `INACTIVE`. */
 internal fun JsonObject.statusAt(path: String?): String? {
     if (path == null) return null
@@ -71,7 +92,7 @@ internal fun JsonObject.statusAt(path: String?): String? {
 }
 
 internal fun JsonObject.toAdminItem(section: AdminSection, children: List<AdminChildSpec> = section.children): AdminItem? {
-    val id = at("id").text() ?: return null
+    val id = idAt(section.idPath) ?: return null
     val status = statusAt(section.statusPath)
     return AdminItem(
         id = id,

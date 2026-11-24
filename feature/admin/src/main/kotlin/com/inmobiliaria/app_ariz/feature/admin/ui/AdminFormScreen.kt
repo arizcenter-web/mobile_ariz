@@ -1,6 +1,6 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
-import com.tecsup.app_ariz.core.ui.component.rememberLeaveGuard
+import com.inmobiliaria.app_ariz.core.ui.component.rememberLeaveGuard
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,21 +24,21 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
-import com.tecsup.app_ariz.core.designsystem.component.ArizAlert
-import com.tecsup.app_ariz.core.designsystem.component.ArizDropdownField
-import com.tecsup.app_ariz.core.designsystem.component.ArizPrimaryButton
-import com.tecsup.app_ariz.core.designsystem.component.ArizSecondaryButton
-import com.tecsup.app_ariz.core.designsystem.component.ArizTextField
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
-import com.tecsup.app_ariz.core.ui.component.PanelCard
-import com.tecsup.app_ariz.core.ui.component.PanelError
-import com.tecsup.app_ariz.core.ui.component.PanelLoading
-import com.tecsup.app_ariz.core.ui.component.PanelPage
-import com.tecsup.app_ariz.core.ui.component.PanelSwitchRow
-import com.tecsup.app_ariz.feature.admin.R
-import com.tecsup.app_ariz.feature.admin.domain.AdminChoice
-import com.tecsup.app_ariz.feature.admin.domain.AdminField
-import com.tecsup.app_ariz.feature.admin.domain.FieldKind
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizAlert
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizDropdownField
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizSecondaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizTextField
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.ui.component.PanelCard
+import com.inmobiliaria.app_ariz.core.ui.component.PanelError
+import com.inmobiliaria.app_ariz.core.ui.component.PanelLoading
+import com.inmobiliaria.app_ariz.core.ui.component.PanelPage
+import com.inmobiliaria.app_ariz.core.ui.component.PanelSwitchRow
+import com.inmobiliaria.app_ariz.feature.admin.R
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminChoice
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminField
+import com.inmobiliaria.app_ariz.feature.admin.domain.FieldKind
 
 /** Formulario de alta/edición dirigido por `AdminFormSpec` de la sección. */
 @Composable

@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
 /**
  * Catálogo de secciones del panel de administración: qué endpoint lista, cómo se lee cada registro y qué acciones
@@ -84,6 +84,51 @@ object AdminSections {
             AdminField("imageUrl", "Imagen", FieldKind.IMAGE, required = true),
             AdminField("startsAt", "Inicio (AAAA-MM-DD)", FieldKind.DATE, required = true),
             AdminField("endsAt", "Fin (AAAA-MM-DD)", FieldKind.DATE, required = true),
+        ),
+    )
+
+    private val clubPlanForm = AdminFormSpec(
+        title = "Tipo de membresía",
+        fields = listOf(
+            AdminField("name", "Nombre", required = true),
+            AdminField("tagline", "Frase corta", required = true),
+            AdminField("includes", "Incluye (opcional)"),
+            AdminField("benefits", "Beneficios (uno por línea)", FieldKind.LIST, required = true),
+            AdminField("acquisition", "Cómo se adquiere", required = true),
+            AdminField("colorFrom", "Color inicial (#RRGGBB)", required = true, default = "#1D4ED8"),
+            AdminField("colorTo", "Color final (#RRGGBB)", required = true, default = "#0B1B5C"),
+            AdminField("ribbonColor", "Color del listón (#RRGGBB)", required = true, default = "#F2A900"),
+            AdminField("defaultDurationMonths", "Duración por defecto (meses: 1, 2, 3, 6, 12 o 24)", FieldKind.INT),
+            AdminField("isActive", "Activo", FieldKind.BOOL, default = "true"),
+        ),
+    )
+
+    private val arizProgramForm = AdminFormSpec(
+        title = "Programa ARIZ",
+        fields = listOf(
+            AdminField("prefix", "Prefijo del código (letras y números en mayúscula)", required = true),
+            AdminField("digits", "Dígitos del código (4 a 10)", FieldKind.INT, required = true),
+            AdminField("enrollmentPrice", "Inscripción (en Club se ignora: pon 0)", FieldKind.NUMBER, required = true, default = "0"),
+            AdminField("monthlyPrice", "Mensualidad (en Club se ignora: pon 0)", FieldKind.NUMBER, required = true, default = "0"),
+        ),
+    )
+
+    private val clubDurationForm = AdminFormSpec(
+        title = "Duración de la membresía",
+        fields = listOf(AdminField("durationMonths", "Duración en meses (1, 2, 3, 6, 12 o 24)", FieldKind.INT, required = true)),
+    )
+
+    private val partnerForm = AdminFormSpec(
+        title = "Empresa aliada",
+        fields = listOf(
+            AdminField("businessName", "Nombre del negocio", required = true),
+            AdminField("category", "Rubro", required = true),
+            AdminField("description", "Descripción", FieldKind.MULTILINE, required = true),
+            AdminField("offer", "Promoción para clientes de ARIZ"),
+            AdminField("whatsapp", "WhatsApp (9 dígitos)", required = true),
+            AdminField("website", "Sitio web"),
+            AdminField("socialLink", "Red social"),
+            AdminField("logoUrl", "Logo", FieldKind.IMAGE),
         ),
     )
 
@@ -192,6 +237,12 @@ object AdminSections {
         ),
     )
 
+    /** Clave de la sección de pagos de aliadas; el menú la abre directo. */
+    const val PARTNER_PAYMENTS_KEY = "partner-payments"
+
+    /** Clave de la sección de vinculaciones con el CRM, que tiene su propia pantalla. */
+    const val CRM_LINKS_KEY = "crm-links"
+
     const val GROUP_ACCOUNTS = "Cuentas"
     const val GROUP_LISTINGS = "Publicaciones"
     const val GROUP_FINANCE = "Membresías y planes"
@@ -259,6 +310,195 @@ object AdminSections {
             ),
             filters = listOf(AdminFilter("Pendientes"), AdminFilter("Todas", path = "admin/subscriptions")),
             linkPath = "receiptUrl",
+        ),
+        AdminSection(
+            key = PARTNER_PAYMENTS_KEY, title = "Pagos de aliados",
+            description = "Comprobantes de inscripción y mensualidad de ARIZ Business e Impulsa",
+            group = GROUP_FINANCE, path = "admin/partner-payments",
+            titlePaths = listOf("partner.businessName"), subtitlePaths = listOf("user.email"),
+            details = listOf(
+                AdminDetailSpec("Programa", listOf("partner.serviceSlug")),
+                AdminDetailSpec("Contacto", listOf("partner.contactEmail")),
+                AdminDetailSpec("Vigente hasta", listOf("partner.paidUntil")),
+                AdminDetailSpec("Enviado", listOf("createdAt")),
+                AdminDetailSpec("Comentario", listOf("note")),
+                AdminDetailSpec("Meses concedidos", listOf("monthsGranted")),
+                AdminDetailSpec("Motivo del rechazo", listOf("rejectionReason")),
+            ),
+            actions = listOf(1, 3, 6, 12).map { months ->
+                AdminAction(
+                    if (months == 1) "Aprobar 1 mes" else "Aprobar $months meses",
+                    HttpVerb.PATCH, "admin/partner-payments/{id}/approve", ActionBody(numbers = mapOf("months" to months)),
+                    appliesTo = setOf("PENDING"),
+                )
+            } + AdminAction(
+                "Rechazar", HttpVerb.PATCH, "admin/partner-payments/{id}/reject",
+                appliesTo = setOf("PENDING"), reasonKey = "reason", inputLabel = "Motivo (lo verá el usuario)",
+            ),
+            filters = listOf(
+                AdminFilter("Pendientes", mapOf("status" to "PENDING")),
+                AdminFilter("Aprobados", mapOf("status" to "APPROVED")),
+                AdminFilter("Rechazados", mapOf("status" to "REJECTED")),
+                AdminFilter("Todos"),
+            ),
+            linkPath = "voucherUrl",
+        ),
+        AdminSection(
+            key = "ariz-memberships", title = "Membresías ARIZ",
+            description = "Revisar los comprobantes de Business, Impulsa y Club",
+            group = GROUP_FINANCE, path = "admin/ariz-memberships/business", idPath = "program+userId",
+            titlePaths = listOf("businessName", "payerName"), subtitlePaths = listOf("email"),
+            details = listOf(
+                AdminDetailSpec("Titular", listOf("payerName")),
+                AdminDetailSpec("Código", listOf("code")),
+                AdminDetailSpec("Plan", listOf("planName")),
+                AdminDetailSpec("Inscripción", listOf("enrollmentPrice")),
+                AdminDetailSpec("Mensualidad", listOf("monthlyPrice")),
+                AdminDetailSpec("Vence", listOf("expiresAt")),
+                AdminDetailSpec("Enviado", listOf("createdAt")),
+                AdminDetailSpec("Motivo del rechazo", listOf("rejectionReason")),
+            ),
+            actions = listOf(
+                AdminAction("Aprobar", HttpVerb.PATCH, "admin/ariz-memberships/{id}/review", ActionBody(mapOf("status" to "ACTIVE")), appliesTo = setOf("PENDING_PAYMENT", "REJECTED")),
+                AdminAction(
+                    "Rechazar", HttpVerb.PATCH, "admin/ariz-memberships/{id}/review", ActionBody(mapOf("status" to "REJECTED")),
+                    appliesTo = setOf("PENDING_PAYMENT", "ACTIVE"), reasonKey = "rejectionReason",
+                ),
+            ),
+            filters = listOf(
+                AdminFilter("Business"),
+                AdminFilter("Impulsa", path = "admin/ariz-memberships/impulsa"),
+                AdminFilter("Club", path = "admin/ariz-memberships/club"),
+            ),
+            linkPath = "receiptUrl",
+            pageSize = 20,
+        ),
+        AdminSection(
+            key = CRM_LINKS_KEY, title = "Vinculaciones con el CRM",
+            description = "Ver, vincular o desvincular una cuenta de la web con su ficha de cliente",
+            group = GROUP_ACCOUNTS, path = "admin/crm-links", titlePaths = listOf("email"), customScreen = true,
+        ),
+        AdminSection(
+            key = "club-memberships", title = "Solicitudes de Club",
+            description = "Aprobar, confirmar el pago, activar o rechazar las solicitudes de ARIZ Club",
+            group = GROUP_FINANCE, path = "admin/club-memberships",
+            titlePaths = listOf("fullName"), subtitlePaths = listOf("plan.name"),
+            details = listOf(
+                AdminDetailSpec("Correo", listOf("email")),
+                AdminDetailSpec("Teléfono", listOf("phone")),
+                AdminDetailSpec("DNI", listOf("dni")),
+                AdminDetailSpec("Duración (meses)", listOf("durationMonths")),
+                AdminDetailSpec("Vence", listOf("expiresAt")),
+                AdminDetailSpec("Enviada", listOf("createdAt")),
+                AdminDetailSpec("Motivo del rechazo", listOf("rejectionReason")),
+            ),
+            actions = listOf(
+                AdminAction("Aprobar solicitud", HttpVerb.PATCH, "admin/club-memberships/{id}/approve", appliesTo = setOf("PENDING")),
+                AdminAction("Confirmar pago", HttpVerb.PATCH, "admin/club-memberships/{id}/confirm-payment", appliesTo = setOf("PENDING_PAYMENT")),
+                AdminAction("Activar", HttpVerb.PATCH, "admin/club-memberships/{id}/activate", appliesTo = setOf("PENDING", "PENDING_PAYMENT")),
+                AdminAction(
+                    "Rechazar", HttpVerb.PATCH, "admin/club-memberships/{id}/reject",
+                    appliesTo = setOf("PENDING", "PENDING_PAYMENT"), reasonKey = "reason", inputLabel = "Motivo (lo verá el usuario)",
+                ),
+                AdminAction("Verificar descuento", HttpVerb.PATCH, "admin/club-memberships/{id}/discount", ActionBody(flags = mapOf("verified" to true))),
+                AdminAction("Quitar verificación del descuento", HttpVerb.PATCH, "admin/club-memberships/{id}/discount", ActionBody(flags = mapOf("verified" to false))),
+                AdminAction("Eliminar", HttpVerb.DELETE, "admin/club-memberships/{id}", appliesTo = setOf("PENDING", "PENDING_PAYMENT", "REJECTED"), destructive = true),
+            ),
+            filters = listOf(
+                AdminFilter("Pendientes", mapOf("status" to "PENDING")),
+                AdminFilter("Por pagar", mapOf("status" to "PENDING_PAYMENT")),
+                AdminFilter("Activas", mapOf("status" to "ACTIVE")),
+                AdminFilter("Rechazadas", mapOf("status" to "REJECTED")),
+                AdminFilter("Todas"),
+            ),
+            exports = listOf(AdminExport("Exportar Excel", "admin/club-memberships/export", "solicitudes-club.xlsx")),
+            form = clubDurationForm, formPath = "admin/club-memberships", formSuffix = "/duration", canCreate = false,
+        ),
+        AdminSection(
+            key = "ecosystem-partners", title = "Empresas aliadas",
+            description = "Activar, renovar o rechazar las empresas de ARIZ Business e Impulsa",
+            group = GROUP_ACCOUNTS, path = "admin/ecosystem-partners",
+            titlePaths = listOf("businessName"), subtitlePaths = listOf("contactEmail"),
+            details = listOf(
+                AdminDetailSpec("Programa", listOf("serviceSlug")),
+                AdminDetailSpec("RUC", listOf("ruc")),
+                AdminDetailSpec("Rubro", listOf("category")),
+                AdminDetailSpec("WhatsApp", listOf("whatsapp")),
+                AdminDetailSpec("Contacto", listOf("contactName")),
+                AdminDetailSpec("Vigente hasta", listOf("paidUntil")),
+                AdminDetailSpec("Destacada", listOf("isFeatured")),
+                AdminDetailSpec("Registrada", listOf("createdAt")),
+                AdminDetailSpec("Motivo del rechazo", listOf("rejectionReason")),
+            ),
+            actions = listOf(
+                AdminAction(
+                    "Activar", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/activate",
+                    appliesTo = setOf("PENDING", "INACTIVE"), reasonKey = "paidUntil", inputLabel = "Vigente hasta (AAAA-MM-DD)",
+                ),
+                AdminAction(
+                    "Renovar", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/renew",
+                    appliesTo = setOf("ACTIVE"), reasonKey = "paidUntil", inputLabel = "Nueva vigencia (AAAA-MM-DD)",
+                ),
+                AdminAction("Desactivar", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/deactivate", appliesTo = setOf("ACTIVE")),
+                AdminAction(
+                    "Rechazar", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/reject",
+                    appliesTo = setOf("PENDING"), reasonKey = "reason", inputLabel = "Motivo (lo verá la empresa)",
+                ),
+                AdminAction("Destacar", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/featured", ActionBody(flags = mapOf("featured" to true)), appliesTo = setOf("ACTIVE")),
+                AdminAction("Quitar destacado", HttpVerb.PATCH, "admin/ecosystem-partners/{id}/featured", ActionBody(flags = mapOf("featured" to false)), appliesTo = setOf("ACTIVE")),
+                AdminAction("Eliminar", HttpVerb.DELETE, "admin/ecosystem-partners/{id}", appliesTo = setOf("PENDING", "INACTIVE", "REJECTED"), destructive = true),
+            ),
+            filters = listOf(
+                AdminFilter("Pendientes", mapOf("status" to "PENDING")),
+                AdminFilter("Activas", mapOf("status" to "ACTIVE")),
+                AdminFilter("Inactivas", mapOf("status" to "INACTIVE")),
+                AdminFilter("Rechazadas", mapOf("status" to "REJECTED")),
+                AdminFilter("Todas"),
+            ),
+            exports = listOf(AdminExport("Exportar Excel", "admin/ecosystem-partners/export", "aliados-ariz.xlsx")),
+            form = partnerForm, formPath = "admin/ecosystem-partners", canCreate = false,
+        ),
+        AdminSection(
+            key = "club-plans", title = "Tipos de membresía de Club",
+            description = "Crear, editar o desactivar las membresías que se ofrecen en la web",
+            group = GROUP_FINANCE, path = "admin/club-plans",
+            titlePaths = listOf("name"), subtitlePaths = listOf("tagline"), statusPath = "isActive",
+            details = listOf(
+                AdminDetailSpec("Cómo se adquiere", listOf("acquisition")),
+                AdminDetailSpec("Duración por defecto (meses)", listOf("defaultDurationMonths")),
+                AdminDetailSpec("Beneficios", listOf("benefits")),
+            ),
+            actions = toggle("admin/club-plans/{id}", "isActive") + delete("admin/club-plans/{id}"),
+            form = clubPlanForm,
+        ),
+        AdminSection(
+            key = "ariz-programs", title = "Precios y códigos ARIZ",
+            description = "Prefijo del código y precios de Club, Business e Impulsa",
+            group = GROUP_FINANCE, path = "admin/ariz-memberships/programs", idPath = "program",
+            titlePaths = listOf("program"), subtitlePaths = listOf("prefix"), statusPath = null,
+            details = listOf(
+                AdminDetailSpec("Dígitos del código", listOf("digits")),
+                AdminDetailSpec("Inscripción", listOf("enrollmentPrice")),
+                AdminDetailSpec("Mensualidad", listOf("monthlyPrice")),
+                AdminDetailSpec("Pendientes de pago", listOf("pending")),
+            ),
+            form = arizProgramForm, formPath = "admin/ariz-memberships/programs", canCreate = false,
+        ),
+        AdminSection(
+            key = "ariz-payment-history", title = "Historial de pagos ARIZ",
+            description = "Pagos de inscripción y mensualidades ya confirmados de Business e Impulsa",
+            group = GROUP_FINANCE, path = "admin/ariz-memberships/payment-history/business",
+            titlePaths = listOf("membership"), subtitlePaths = listOf("account"), statusPath = "active",
+            details = listOf(
+                AdminDetailSpec("Fecha de pago", listOf("paymentDate")),
+                AdminDetailSpec("Meses", listOf("months")),
+                AdminDetailSpec("Vigente hasta", listOf("expiresAt")),
+            ),
+            filters = listOf(
+                AdminFilter("Business"),
+                AdminFilter("Impulsa", path = "admin/ariz-memberships/payment-history/impulsa"),
+            ),
+            linkPath = "voucher",
         ),
         AdminSection(
             key = "plans", title = "Planes", description = "Activar o desactivar los planes disponibles",

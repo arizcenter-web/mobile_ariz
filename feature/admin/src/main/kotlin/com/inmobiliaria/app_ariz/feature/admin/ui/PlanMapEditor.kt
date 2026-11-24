@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -59,16 +59,16 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Polygon
 import com.google.maps.android.compose.Polyline
 import com.google.maps.android.compose.rememberCameraPositionState
-import com.tecsup.app_ariz.core.designsystem.component.ArizTextField
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
-import com.tecsup.app_ariz.core.ui.component.ConfirmDialog
-import com.tecsup.app_ariz.feature.admin.R
-import com.tecsup.app_ariz.feature.admin.domain.AdminField
-import com.tecsup.app_ariz.feature.admin.domain.AdminFormSpec
-import com.tecsup.app_ariz.feature.admin.domain.FieldKind
-import com.tecsup.app_ariz.feature.admin.domain.LotStatusLabels
-import com.tecsup.app_ariz.feature.admin.domain.SitePlans
-import com.tecsup.app_ariz.feature.admin.domain.ZoneKind
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizTextField
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.ui.component.ConfirmDialog
+import com.inmobiliaria.app_ariz.feature.admin.R
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminField
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminFormSpec
+import com.inmobiliaria.app_ariz.feature.admin.domain.FieldKind
+import com.inmobiliaria.app_ariz.feature.admin.domain.LotStatusLabels
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlans
+import com.inmobiliaria.app_ariz.feature.admin.domain.ZoneKind
 import kotlinx.serialization.json.JsonObject
 import java.util.Locale
 import kotlin.math.pow
@@ -426,13 +426,13 @@ private fun SelectionPanel(
 
 @Composable
 private fun ImagePanel(
-    image: com.tecsup.app_ariz.feature.admin.domain.PlanImage?,
+    image: com.inmobiliaria.app_ariz.feature.admin.domain.PlanImage?,
     busy: Boolean,
     onPickImage: () -> Unit,
     onPickPdf: () -> Unit,
     onCenterHere: () -> Unit,
-    onAdjust: ((com.tecsup.app_ariz.feature.admin.domain.PlanImage) -> com.tecsup.app_ariz.feature.admin.domain.PlanImage) -> Unit,
-    onGoTo: (com.tecsup.app_ariz.feature.admin.domain.PlanImage) -> Unit,
+    onAdjust: ((com.inmobiliaria.app_ariz.feature.admin.domain.PlanImage) -> com.inmobiliaria.app_ariz.feature.admin.domain.PlanImage) -> Unit,
+    onGoTo: (com.inmobiliaria.app_ariz.feature.admin.domain.PlanImage) -> Unit,
     onCrop: () -> Unit,
     onRestoreCrop: () -> Unit,
 ) {

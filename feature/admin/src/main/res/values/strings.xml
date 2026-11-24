@@ -2,6 +2,8 @@
 <resources>
     <string name="adm_back">Volver</string>
     <string name="adm_retry">Reintentar</string>
+    <string name="adm_load_more">Cargar más</string>
+    <string name="adm_loading_more">Cargando…</string>
     <string name="adm_cancel">Cancelar</string>
     <string name="adm_confirm">Confirmar</string>
     <string name="adm_copy">Copiar</string>
@@ -165,4 +167,29 @@
     <string name="adm_choose_image">Elegir imagen</string>
     <string name="adm_uploading">Subiendo...</string>
     <string name="adm_status_other">%1$s</string>
+    <string name="adm_crm_title">Vinculaciones con el CRM</string>
+    <string name="adm_crm_subtitle">Busca una cuenta de la web por su correo y gestiona su ficha de cliente.</string>
+    <string name="adm_crm_email">Correo de la cuenta</string>
+    <string name="adm_crm_search">Buscar</string>
+    <string name="adm_crm_verified">Correo verificado</string>
+    <string name="adm_crm_unverified">Sin verificar</string>
+    <string name="adm_crm_links">Fichas vinculadas</string>
+    <string name="adm_crm_no_links">Esta cuenta aún no está vinculada con ninguna ficha.</string>
+    <string name="adm_crm_no_name">Ficha sin nombre (el CRM no respondió)</string>
+    <string name="adm_crm_link_detail">Ficha %1$d · %2$s · %3$s</string>
+    <string name="adm_crm_method_email">por correo</string>
+    <string name="adm_crm_method_dni">por DNI y código</string>
+    <string name="adm_crm_method_admin">por un administrador</string>
+    <string name="adm_crm_method_other">otro método</string>
+    <string name="adm_crm_unlink">Desvincular</string>
+    <string name="adm_crm_unlink_title">¿Desvincular esta ficha?</string>
+    <string name="adm_crm_unlink_text">La cuenta dejará de ver los pagos de %1$s y no se volverá a vincular sola.</string>
+    <string name="adm_crm_unlink_confirm">Desvincular</string>
+    <string name="adm_crm_cancel">Cancelar</string>
+    <string name="adm_crm_link_new">Vincular con otra ficha</string>
+    <string name="adm_crm_client_id">Número de ficha del CRM</string>
+    <string name="adm_crm_link_button">Vincular</string>
+    <string name="adm_crm_blocks">Fichas desvinculadas</string>
+    <string name="adm_crm_blocks_hint">No se vuelven a vincular solas.</string>
+    <string name="adm_crm_block_item">%1$s · desvinculada el %2$s</string>
 </resources>

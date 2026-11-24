@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
 /** Marca los errores de validación locales del formulario: el texto que sigue son las claves inválidas. */
 const val INVALID_PREFIX = "invalid:"
@@ -127,6 +127,8 @@ data class AdminSection(
     /** Con [externalForm], si además se puede editar (los proyectos solo se crean: editar reemplazaría los lotes). */
     val externalEdit: Boolean = true,
     val statusPath: String? = "status",
+    /** Dónde está el identificador del registro. `a+b` une varias claves con `/` (p. ej. `program+userId`). */
+    val idPath: String = "id",
     val details: List<AdminDetailSpec> = emptyList(),
     val actions: List<AdminAction> = emptyList(),
     val children: List<AdminChildSpec> = emptyList(),
@@ -147,9 +149,16 @@ data class AdminSection(
     /** El PATCH del formulario va a [formPath] sin id (configuración global). */
     val formIdless: Boolean = false,
     val exports: List<AdminExport> = emptyList(),
+    /** La sección tiene su propia pantalla (no usa la genérica de listado y acciones). */
+    val customScreen: Boolean = false,
+    /** El listado es una lista simple paginada de este tamaño (sin `total`): si llega llena, puede haber otra página. */
+    val pageSize: Int? = null,
     /** Cada registro tiene un plano (inventario de lotes o departamentos) que se edita en su propia pantalla. */
     val sitePlan: Boolean = false,
 )
+
+/** Una página de registros; [hasMore] indica si se puede pedir la siguiente. */
+data class AdminPage(val items: List<AdminItem>, val hasMore: Boolean)
 
 data class SingletonSpec(val rowsKey: String, val keyPath: String, val valuePath: String)
 

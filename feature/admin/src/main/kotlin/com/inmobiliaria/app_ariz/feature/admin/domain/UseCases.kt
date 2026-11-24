@@ -1,11 +1,16 @@
-package com.tecsup.app_ariz.feature.admin.domain
+package com.inmobiliaria.app_ariz.feature.admin.domain
 
-import com.tecsup.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.core.common.AppResult
 import javax.inject.Inject
 
 class LoadAdminSectionUseCase @Inject constructor(private val repository: AdminRepository) {
     suspend operator fun invoke(section: AdminSection, filterIndex: Int = 0): AppResult<List<AdminItem>> =
         repository.load(section, filterIndex)
+}
+
+class LoadAdminPageUseCase @Inject constructor(private val repository: AdminRepository) {
+    suspend operator fun invoke(section: AdminSection, filterIndex: Int, page: Int): AppResult<AdminPage> =
+        repository.loadPage(section, filterIndex, page)
 }
 
 class RunAdminActionUseCase @Inject constructor(private val repository: AdminRepository) {

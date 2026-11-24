@@ -1,14 +1,17 @@
-package com.tecsup.app_ariz.feature.admin.navigation
+package com.inmobiliaria.app_ariz.feature.admin.navigation
 
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.tecsup.app_ariz.feature.admin.ui.AdminDashboardScreen
-import com.tecsup.app_ariz.feature.admin.ui.AdminFormScreen
-import com.tecsup.app_ariz.feature.admin.ui.AdminSectionScreen
-import com.tecsup.app_ariz.feature.admin.ui.SitePlanScreen
+import androidx.navigation.toRoute
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.ui.AdminDashboardScreen
+import com.inmobiliaria.app_ariz.feature.admin.ui.AdminFormScreen
+import com.inmobiliaria.app_ariz.feature.admin.ui.AdminSectionScreen
+import com.inmobiliaria.app_ariz.feature.admin.ui.SitePlanScreen
+import com.inmobiliaria.app_ariz.feature.admin.ui.crmlinks.CrmLinksScreen
 import kotlinx.serialization.Serializable
 
 /** Panel del administrador: dashboard + secciones de gestión. */
@@ -30,6 +33,9 @@ internal data class AdminSitePlanRoute(val id: String)
 @Serializable
 internal data class AdminFormRoute(val key: String, val id: String? = null)
 
+/** Abre la bandeja de comprobantes de pago de las empresas aliadas, sin pasar por el dashboard (atajo del menú). */
+fun NavController.navigateToPartnerPayments() = navigate(AdminSectionRoute(AdminSections.PARTNER_PAYMENTS_KEY))
+
 /** [onPropertyForm]: abre el formulario de propiedad de ARIZ (lo aporta la app; los features no se conocen). */
 fun NavGraphBuilder.adminGraph(
     navController: NavController,
@@ -46,7 +52,11 @@ fun NavGraphBuilder.adminGraph(
                 modifier = modifier,
             )
         }
-        composable<AdminSectionRoute> {
+        composable<AdminSectionRoute> { entry ->
+            if (AdminSections.byKey(entry.toRoute<AdminSectionRoute>().key)?.customScreen == true) {
+                CrmLinksScreen(onBackClick = { navController.popBackStack() }, modifier = modifier)
+                return@composable
+            }
             AdminSectionScreen(
                 onBackClick = { navController.popBackStack() },
                 onSitePlan = { id -> navController.navigate(AdminSitePlanRoute(id)) },

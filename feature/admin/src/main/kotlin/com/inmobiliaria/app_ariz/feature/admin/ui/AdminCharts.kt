@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.feature.admin.ui
+package com.inmobiliaria.app_ariz.feature.admin.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -36,15 +36,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
-import com.tecsup.app_ariz.core.ui.component.PanelCard
-import com.tecsup.app_ariz.feature.admin.R
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsView
-import com.tecsup.app_ariz.feature.admin.domain.MonthPoint
-import com.tecsup.app_ariz.feature.admin.domain.ProfileFilter
-import com.tecsup.app_ariz.feature.admin.domain.ProfileSlice
-import com.tecsup.app_ariz.feature.admin.domain.RangeFilter
-import com.tecsup.app_ariz.feature.admin.domain.TopProject
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.ui.component.PanelCard
+import com.inmobiliaria.app_ariz.feature.admin.R
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsView
+import com.inmobiliaria.app_ariz.feature.admin.domain.MonthPoint
+import com.inmobiliaria.app_ariz.feature.admin.domain.ProfileFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.ProfileSlice
+import com.inmobiliaria.app_ariz.feature.admin.domain.RangeFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.TopProject
 
 private val Navy = Color(0xFF00124F)
 private val Blue = Color(0xFF4774BE)

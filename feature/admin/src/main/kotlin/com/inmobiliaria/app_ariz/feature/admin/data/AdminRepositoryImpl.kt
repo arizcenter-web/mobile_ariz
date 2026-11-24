@@ -1,19 +1,21 @@
-package com.tecsup.app_ariz.feature.admin.data
+package com.inmobiliaria.app_ariz.feature.admin.data
 
-import com.tecsup.app_ariz.core.common.AppError
-import com.tecsup.app_ariz.core.common.AppResult
-import com.tecsup.app_ariz.core.common.map
-import com.tecsup.app_ariz.core.media.MediaRepository
-import com.tecsup.app_ariz.core.network.safeApiCall
-import com.tecsup.app_ariz.feature.admin.domain.AdminAction
-import com.tecsup.app_ariz.feature.admin.domain.AdminItem
-import com.tecsup.app_ariz.feature.admin.domain.AdminOverview
-import com.tecsup.app_ariz.feature.admin.domain.AdminRepository
-import com.tecsup.app_ariz.feature.admin.domain.AdminSection
-import com.tecsup.app_ariz.feature.admin.domain.AdminSections
-import com.tecsup.app_ariz.feature.admin.domain.HttpVerb
-import com.tecsup.app_ariz.feature.admin.domain.INVALID_PREFIX
-import com.tecsup.app_ariz.feature.admin.domain.SingletonSpec
+import com.inmobiliaria.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.core.common.map
+import com.inmobiliaria.app_ariz.core.media.MediaRepository
+import com.inmobiliaria.app_ariz.core.network.safeApiCall
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminAction
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminItem
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminOverview
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminRepository
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminPage
+import com.inmobiliaria.app_ariz.feature.admin.domain.LinkedUser
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSection
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.domain.HttpVerb
+import com.inmobiliaria.app_ariz.feature.admin.domain.INVALID_PREFIX
+import com.inmobiliaria.app_ariz.feature.admin.domain.SingletonSpec
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.json.Json
@@ -24,14 +26,14 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import android.content.Context
-import com.tecsup.app_ariz.feature.admin.domain.AdminChoice
-import com.tecsup.app_ariz.feature.admin.domain.AdminExport
-import com.tecsup.app_ariz.feature.admin.domain.RemoteOptions
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsRaw
-import com.tecsup.app_ariz.feature.admin.domain.RenderedPage
-import com.tecsup.app_ariz.feature.admin.domain.SitePlanDoc
-import com.tecsup.app_ariz.feature.admin.domain.SitePlanSaved
-import com.tecsup.app_ariz.feature.admin.domain.SizedImage
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminChoice
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminExport
+import com.inmobiliaria.app_ariz.feature.admin.domain.RemoteOptions
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsRaw
+import com.inmobiliaria.app_ariz.feature.admin.domain.RenderedPage
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlanDoc
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlanSaved
+import com.inmobiliaria.app_ariz.feature.admin.domain.SizedImage
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -47,15 +49,22 @@ internal class AdminRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : AdminRepository {
 
-    override suspend fun load(section: AdminSection, filterIndex: Int): AppResult<List<AdminItem>> {
+    override suspend fun load(section: AdminSection, filterIndex: Int): AppResult<List<AdminItem>> =
+        loadPage(section, filterIndex, 1).map { it.items }
+
+    override suspend fun loadPage(section: AdminSection, filterIndex: Int, page: Int): AppResult<AdminPage> {
         val filter = section.filters.getOrNull(filterIndex)
         // El tamaño de página evita que el backend corte la lista en 9-10 registros; los endpoints sin paginación lo ignoran.
-        val query = mapOf("page" to "1", "pageSize" to PAGE_SIZE.toString()) + filter?.query.orEmpty()
+        val query = mapOf("page" to page.toString(), "pageSize" to PAGE_SIZE.toString()) + filter?.query.orEmpty()
         val path = filter?.path ?: section.path
         return safeApiCall { api.list(path, query).string() }.map { body ->
             val single = section.singleton
-            if (single != null) listOfNotNull(singletonRow(body, single)?.toAdminItem(section))
-            else parseRows(body, json).mapNotNull { it.toAdminItem(section) }
+            if (single != null) {
+                AdminPage(listOfNotNull(singletonRow(body, single)?.toAdminItem(section)), hasMore = false)
+            } else {
+                val rows = parseRows(body, json)
+                AdminPage(rows.mapNotNull { it.toAdminItem(section) }, hasMore = hasMorePages(body, json, rows.size, section.pageSize))
+            }
         }
     }
 
@@ -72,6 +81,18 @@ internal class AdminRepositoryImpl @Inject constructor(
             }
         }
     }
+
+    override suspend fun findLinkedUser(email: String): AppResult<LinkedUser> =
+        safeApiCall { api.list("admin/crm-links", mapOf("email" to email)).string() }
+            .map { body -> json.decodeFromString<LinkedUserDto>(body).toDomain() }
+
+    override suspend fun linkCrmClient(userId: String, crmClientId: Int): AppResult<Unit> =
+        safeApiCall {
+            api.post("admin/crm-links", buildJsonObject { put("userId", userId); put("crmClientId", crmClientId) })
+        }.map { }
+
+    override suspend fun unlinkCrmClient(linkId: String): AppResult<Unit> =
+        safeApiCall { api.delete("admin/crm-links/$linkId") }.map { }
 
     override suspend fun run(action: AdminAction, id: String, reason: String?): AppResult<String?> {
         val path = action.pathFor(id)
