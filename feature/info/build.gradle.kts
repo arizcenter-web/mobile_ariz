@@ -3,5 +3,5 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.feature.info"
+    namespace = "com.inmobiliaria.app_ariz.feature.info"
 }
