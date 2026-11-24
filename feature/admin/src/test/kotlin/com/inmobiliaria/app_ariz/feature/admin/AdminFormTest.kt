@@ -1,9 +1,9 @@
-package com.tecsup.app_ariz.feature.admin
+package com.inmobiliaria.app_ariz.feature.admin
 
-import com.tecsup.app_ariz.feature.admin.data.buildFormBody
-import com.tecsup.app_ariz.feature.admin.data.parseRows
-import com.tecsup.app_ariz.feature.admin.data.toAdminItem
-import com.tecsup.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.data.buildFormBody
+import com.inmobiliaria.app_ariz.feature.admin.data.parseRows
+import com.inmobiliaria.app_ariz.feature.admin.data.toAdminItem
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

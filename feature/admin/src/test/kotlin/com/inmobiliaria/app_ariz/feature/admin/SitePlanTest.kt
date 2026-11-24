@@ -1,7 +1,7 @@
-package com.tecsup.app_ariz.feature.admin
+package com.inmobiliaria.app_ariz.feature.admin
 
-import com.tecsup.app_ariz.feature.admin.domain.PlanMode
-import com.tecsup.app_ariz.feature.admin.domain.SitePlans
+import com.inmobiliaria.app_ariz.feature.admin.domain.PlanMode
+import com.inmobiliaria.app_ariz.feature.admin.domain.SitePlans
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -204,7 +204,7 @@ class SitePlanTest {
     @Test
     fun `las zonas se agregan con su tipo y se quitan`() {
         var plan = SitePlans.ensure(JsonObject(emptyMap()), PlanMode.LOTS)
-        val zone = SitePlans.newZone(com.tecsup.app_ariz.feature.admin.domain.ZoneKind.PARK, " Parque 1 ", rect)
+        val zone = SitePlans.newZone(com.inmobiliaria.app_ariz.feature.admin.domain.ZoneKind.PARK, " Parque 1 ", rect)
         plan = SitePlans.upsertZone(plan, zone)
         assertEquals("PARK", SitePlans.zones(plan).single()["kind"]!!.jsonPrimitive.content)
         assertEquals("Parque 1", SitePlans.zones(plan).single()["name"]!!.jsonPrimitive.content)

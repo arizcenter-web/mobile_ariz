@@ -1,11 +1,11 @@
-package com.tecsup.app_ariz.feature.admin
+package com.inmobiliaria.app_ariz.feature.admin
 
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsProject
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsRaw
-import com.tecsup.app_ariz.feature.admin.domain.AnalyticsRow
-import com.tecsup.app_ariz.feature.admin.domain.ProfileFilter
-import com.tecsup.app_ariz.feature.admin.domain.RangeFilter
-import com.tecsup.app_ariz.feature.admin.domain.buildAnalytics
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsProject
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsRaw
+import com.inmobiliaria.app_ariz.feature.admin.domain.AnalyticsRow
+import com.inmobiliaria.app_ariz.feature.admin.domain.ProfileFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.RangeFilter
+import com.inmobiliaria.app_ariz.feature.admin.domain.buildAnalytics
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

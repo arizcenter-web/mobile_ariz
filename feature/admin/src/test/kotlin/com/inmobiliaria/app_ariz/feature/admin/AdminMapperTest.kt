@@ -1,10 +1,12 @@
-package com.tecsup.app_ariz.feature.admin
+package com.inmobiliaria.app_ariz.feature.admin
 
-import com.tecsup.app_ariz.feature.admin.data.parseRows
-import com.tecsup.app_ariz.feature.admin.data.toAdminItem
-import com.tecsup.app_ariz.feature.admin.data.toJson
-import com.tecsup.app_ariz.feature.admin.domain.ActionBody
-import com.tecsup.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.data.hasMorePages
+import com.inmobiliaria.app_ariz.feature.admin.data.parseRows
+import com.inmobiliaria.app_ariz.feature.admin.data.toAdminItem
+import com.inmobiliaria.app_ariz.feature.admin.data.toJson
+import com.inmobiliaria.app_ariz.feature.admin.domain.ActionBody
+import com.inmobiliaria.app_ariz.feature.admin.domain.AdminSections
+import com.inmobiliaria.app_ariz.feature.admin.domain.FieldKind
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -96,6 +98,86 @@ class AdminMapperTest {
             section.actions.forEach { assertTrue(it.path, !it.path.startsWith("/")) }
         }
         assertNotNull(AdminSections.byKey("redemptions"))
+    }
+
+    @Test
+    fun `un registro sin id propio usa programa y usuario como identificador`() {
+        val section = AdminSections.byKey("ariz-memberships")!!
+        val item = parseRows(
+            """[{"program":"business","userId":"u-1","businessName":"Sol","payerName":"Ana","email":"a@x.com","status":"PENDING_PAYMENT"}]""",
+            json,
+        ).first().toAdminItem(section)!!
+        assertEquals("business/u-1", item.id)
+        assertEquals("admin/ariz-memberships/business/u-1/review", section.actions.first().pathFor(item.id))
+        assertEquals("Sol", item.title)
+    }
+
+    @Test
+    fun `sin una de las partes del identificador el registro se descarta`() {
+        val section = AdminSections.byKey("ariz-memberships")!!
+        assertNull(parseRows("""[{"program":"club","status":"ACTIVE"}]""", json).first().toAdminItem(section))
+    }
+
+    @Test
+    fun `las secciones de membresias y aliadas ofrecen solo las acciones de su estado`() {
+        fun labels(key: String, status: String) =
+            AdminSections.byKey(key)!!.actions.filter { it.isAvailableFor(status) }.map { it.label }
+        assertEquals(listOf("Aprobar", "Rechazar"), labels("ariz-memberships", "PENDING_PAYMENT"))
+        assertEquals(listOf("Rechazar"), labels("ariz-memberships", "ACTIVE"))
+        assertEquals(listOf("Aprobar solicitud", "Activar", "Rechazar", "Verificar descuento", "Quitar verificación del descuento", "Eliminar"), labels("club-memberships", "PENDING"))
+        assertEquals(listOf("Confirmar pago", "Activar", "Rechazar", "Verificar descuento", "Quitar verificación del descuento", "Eliminar"), labels("club-memberships", "PENDING_PAYMENT"))
+        assertEquals(listOf("Renovar", "Desactivar", "Destacar", "Quitar destacado"), labels("ecosystem-partners", "ACTIVE"))
+        assertEquals(listOf("Activar", "Rechazar", "Eliminar"), labels("ecosystem-partners", "PENDING"))
+    }
+
+    @Test
+    fun `los tipos de membresia de Club se activan, desactivan y eliminan, y se pueden crear`() {
+        val section = AdminSections.byKey("club-plans")!!
+        assertTrue(section.canCreate)
+        assertEquals(listOf("Desactivar", "Eliminar"), section.actions.filter { it.isAvailableFor("ACTIVE") }.map { it.label })
+        assertEquals(listOf("Activar", "Eliminar"), section.actions.filter { it.isAvailableFor("INACTIVE") }.map { it.label })
+        assertTrue(section.form!!.fields.any { it.key == "benefits" && it.kind == FieldKind.LIST })
+    }
+
+    @Test
+    fun `los programas ARIZ se editan por su nombre y no se crean`() {
+        val section = AdminSections.byKey("ariz-programs")!!
+        val item = parseRows("""[{"program":"club","prefix":"CLUB","digits":6,"pending":2}]""", json).first().toAdminItem(section)!!
+        assertEquals("club", item.id)
+        assertTrue(!section.canCreate)
+        assertEquals("admin/ariz-memberships/programs", section.formPath)
+    }
+
+    @Test
+    fun `el historial de pagos se lee como lista de registros con su comprobante`() {
+        val section = AdminSections.byKey("ariz-payment-history")!!
+        val item = parseRows(
+            """{"items":[{"id":"partner:p1","membership":"Sol","account":"Ana","paymentDate":"2026-11-01T10:00:00Z","months":3,"active":true,"voucher":"https://x/y.jpg"}],"total":1}""",
+            json,
+        ).first().toAdminItem(section)!!
+        assertEquals("Sol", item.title)
+        assertEquals("ACTIVE", item.status)
+        assertEquals("https://x/y.jpg", item.link)
+    }
+
+    @Test
+    fun `hay otra pagina cuando el total supera lo ya pedido`() {
+        assertTrue(hasMorePages("""{"items":[],"total":45,"page":1,"pageSize":20}""", json, rowCount = 20, declaredPageSize = null))
+        assertTrue(hasMorePages("""{"items":[],"total":45,"page":2,"pageSize":20}""", json, rowCount = 20, declaredPageSize = null))
+        assertEquals(false, hasMorePages("""{"items":[],"total":45,"page":3,"pageSize":20}""", json, rowCount = 5, declaredPageSize = null))
+    }
+
+    @Test
+    fun `una lista simple solo sigue si llega llena y la seccion declara su tamano`() {
+        assertTrue(hasMorePages("[]", json, rowCount = 20, declaredPageSize = 20))
+        assertEquals(false, hasMorePages("[]", json, rowCount = 7, declaredPageSize = 20))
+        assertEquals(false, hasMorePages("[]", json, rowCount = 50, declaredPageSize = null))
+        assertEquals(false, hasMorePages("no es json", json, rowCount = 0, declaredPageSize = 20))
+    }
+
+    @Test
+    fun `un objeto sin total no ofrece mas paginas`() {
+        assertEquals(false, hasMorePages("""{"items":[{"id":"a"}]}""", json, rowCount = 1, declaredPageSize = 20))
     }
 
     @Test
