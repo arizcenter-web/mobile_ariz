@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_section_explore">Explora</string>
+    <string name="menu_section_account">Mi cuenta</string>
+    <string name="menu_section_management">Gestión</string>
+
+    <string name="menu_properties">Propiedades</string>
+    <string name="menu_projects">Proyectos</string>
+    <string name="menu_map">Mapa</string>
+    <string name="menu_club">Ariz Club</string>
+    <string name="menu_rewards">Ariz Rewards</string>
+    <string name="menu_investments">Inversiones</string>
+    <string name="menu_ecosystem">Ecosistema ARIZ</string>
+    <string name="menu_info">Información</string>
+    <string name="menu_favorites">Favoritos</string>
+    <string name="menu_payments">Mis pagos</string>
+    <string name="menu_notices">Avisos</string>
+    <string name="menu_panel_customer">Mi panel</string>
+    <string name="menu_panel_professional">Mi panel</string>
+    <string name="menu_panel_admin">Panel de administración</string>
+    <string name="menu_admin_partner_payments">Pagos de aliados</string>
+</resources>
