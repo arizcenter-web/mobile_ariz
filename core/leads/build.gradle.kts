@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.core.leads"
+    namespace = "com.inmobiliaria.app_ariz.core.leads"
 }
 
 dependencies {

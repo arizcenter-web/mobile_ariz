@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.core.database"
+    namespace = "com.inmobiliaria.app_ariz.core.database"
 }
 
 // Room: cache offline de listados y favoritos. La @Database y los DAOs se agregan aqui cuando

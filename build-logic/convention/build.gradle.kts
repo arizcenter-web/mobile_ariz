@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.tecsup.app_ariz.buildlogic"
+group = "com.inmobiliaria.app_ariz.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.core.catalog"
+    namespace = "com.inmobiliaria.app_ariz.core.catalog"
 }
 
 dependencies {

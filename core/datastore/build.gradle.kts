@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz.core.datastore"
+    namespace = "com.inmobiliaria.app_ariz.core.datastore"
 }
 
 dependencies {
