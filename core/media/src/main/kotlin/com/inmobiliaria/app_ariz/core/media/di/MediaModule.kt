@@ -1,8 +1,8 @@
-package com.tecsup.app_ariz.core.media.di
+package com.inmobiliaria.app_ariz.core.media.di
 
-import com.tecsup.app_ariz.core.media.MediaRepository
-import com.tecsup.app_ariz.core.media.data.CloudinaryApi
-import com.tecsup.app_ariz.core.media.data.MediaRepositoryImpl
+import com.inmobiliaria.app_ariz.core.media.MediaRepository
+import com.inmobiliaria.app_ariz.core.media.data.CloudinaryApi
+import com.inmobiliaria.app_ariz.core.media.data.MediaRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.Provides

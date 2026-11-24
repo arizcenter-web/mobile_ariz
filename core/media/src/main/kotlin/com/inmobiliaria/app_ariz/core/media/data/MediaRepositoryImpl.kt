@@ -1,15 +1,15 @@
-package com.tecsup.app_ariz.core.media.data
+package com.inmobiliaria.app_ariz.core.media.data
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import com.tecsup.app_ariz.core.common.AppError
-import com.tecsup.app_ariz.core.common.AppResult
-import com.tecsup.app_ariz.core.common.map
-import com.tecsup.app_ariz.core.media.MediaRepository
-import com.tecsup.app_ariz.core.media.UploadedImage
-import com.tecsup.app_ariz.core.network.safeApiCall
+import com.inmobiliaria.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppResult
+import com.inmobiliaria.app_ariz.core.common.map
+import com.inmobiliaria.app_ariz.core.media.MediaRepository
+import com.inmobiliaria.app_ariz.core.media.UploadedImage
+import com.inmobiliaria.app_ariz.core.network.safeApiCall
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -47,6 +47,11 @@ internal class MediaRepositoryImpl @Inject constructor(
                 signature = signature.signature.toRequestBody(text),
             )
         }.map { UploadedImage(url = it.secure_url, publicId = it.public_id) }
+    }
+
+    override suspend fun readImageForUpload(uri: String): AppResult<ByteArray> {
+        val bytes = withContext(Dispatchers.IO) { readCompressed(Uri.parse(uri)) }
+        return if (bytes != null) AppResult.Success(bytes) else AppResult.Failure(AppError.Validation("No se pudo leer la imagen seleccionada"))
     }
 
     override suspend fun uploadRawFile(uri: String, folder: String, fileName: String, mimeType: String): AppResult<UploadedImage> {

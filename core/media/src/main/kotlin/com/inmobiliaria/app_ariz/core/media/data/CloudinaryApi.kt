@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.media.data
+package com.inmobiliaria.app_ariz.core.media.data
 
 import kotlinx.serialization.Serializable
 import okhttp3.MultipartBody
