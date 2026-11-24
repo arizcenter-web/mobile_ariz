@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Recibos y proformas en PDF que se abren con otra app. -->
+        <provider
+            android:name="com.inmobiliaria.app_ariz.feature.payments.PaymentsFileProvider"
+            android:authorities="${applicationId}.paymentfiles"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/payment_file_paths" />
+        </provider>
+    </application>
+</manifest>

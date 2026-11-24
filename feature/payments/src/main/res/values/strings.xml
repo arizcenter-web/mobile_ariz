@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pay_back">Volver</string>
+    <string name="pay_retry">Reintentar</string>
+    <string name="pay_cancel">Cancelar</string>
+    <string name="pay_eyebrow">MIS PAGOS</string>
+    <string name="pay_title">Mis pagos</string>
+    <string name="pay_subtitle">Paga tu membresía o las cuotas de tu lote.</string>
+    <string name="pay_tab_membership">Mi membresía</string>
+    <string name="pay_tab_lots">Mis lotes</string>
+
+    <!-- Mis pagos (portal del CRM) -->
+    <string name="pay_portal_unavailable">Por ahora no podemos mostrar tus pagos. Intenta de nuevo en unos minutos.</string>
+    <string name="pay_section_pending">Por pagar</string>
+    <string name="pay_section_paid">Pagos realizados</string>
+    <string name="pay_section_sales">Mis compras</string>
+    <string name="pay_section_quotes">Mis proformas y cotizaciones</string>
+    <string name="pay_pending_empty">No tienes pagos pendientes. ¡Estás al día!</string>
+    <string name="pay_quotes_empty">Todavía no tienes proformas o cotizaciones.</string>
+    <string name="pay_project_lot">%1$s · Lote %2$s</string>
+    <string name="pay_installment_n">Cuota %1$d</string>
+    <string name="pay_due">Vence: %1$s</string>
+    <string name="pay_paid_on">Pagado: %1$s</string>
+    <string name="pay_sale_date">Compra del %1$s</string>
+    <string name="pay_sale_installments">%1$d de %2$d cuotas pagadas · cuota de %3$s</string>
+    <string name="pay_status_pending">Pendiente</string>
+    <string name="pay_status_paid">Aprobado</string>
+    <string name="pay_voucher_in_review">Boleta en revisión</string>
+    <string name="pay_voucher_rejected">Boleta rechazada</string>
+    <string name="pay_reason">Motivo: %1$s</string>
+    <string name="pay_send_voucher">Enviar boleta</string>
+    <string name="pay_send_another">Enviar otra boleta</string>
+    <string name="pay_receipt">Ver recibo</string>
+    <string name="pay_quote_pdf">Ver PDF</string>
+    <string name="pay_opening">Abriendo…</string>
+    <string name="pay_type_reservation">Separación</string>
+    <string name="pay_type_advance">Adelanto</string>
+    <string name="pay_type_down_payment">Cuota inicial</string>
+    <string name="pay_type_installment">Cuota</string>
+
+    <!-- Estados de revisión -->
+    <string name="pay_review_pending">En revisión</string>
+    <string name="pay_review_approved">Aprobado</string>
+    <string name="pay_review_rejected">Rechazado</string>
+    <string name="pay_review_other">—</string>
+
+    <!-- Vinculación de la cuenta -->
+    <string name="pay_link_title">Vincula tu cuenta</string>
+    <string name="pay_link_intro">Para ver tus pagos, proformas y recibos, vincula tu cuenta con tu ficha de cliente usando tu DNI.</string>
+    <string name="pay_link_verified_hint">Tu correo está verificado, pero aún no encontramos una ficha de cliente con él. Puedes vincularla con tu DNI.</string>
+    <string name="pay_verify_title">Verifica tu correo</string>
+    <string name="pay_verify_text">Te enviamos un enlace al correo de tu cuenta. Ábrelo desde tu correo para confirmarlo; así vinculamos tus pagos automáticamente.</string>
+    <string name="pay_verify_send">Enviarme el enlace</string>
+    <string name="pay_sending">Enviando…</string>
+    <string name="pay_link_dni">DNI</string>
+    <string name="pay_link_dni_hint">Te enviaremos un código al correo que tienes registrado con nosotros.</string>
+    <string name="pay_link_code_hint">Si tu DNI está registrado con un correo, te enviamos un código de 6 dígitos. Vence en 10 minutos.</string>
+    <string name="pay_link_code">Código</string>
+    <string name="pay_link_send_code">Enviarme el código</string>
+    <string name="pay_link_confirm">Vincular mi cuenta</string>
+    <string name="pay_link_change_dni">Usar otro DNI o pedir otro código</string>
+
+    <!-- Mis empresas -->
+    <string name="pay_businesses_title">Mis empresas</string>
+    <string name="pay_businesses_subtitle">Envía el comprobante de tu inscripción o mensualidad. Cuando el equipo lo apruebe, tu empresa queda vigente.</string>
+    <string name="pay_service_business">ARIZ Business</string>
+    <string name="pay_service_impulsa">ARIZ Impulsa</string>
+    <string name="pay_service_club">ARIZ Club</string>
+    <string name="pay_partner_pending">Pendiente de pago</string>
+    <string name="pay_partner_active">Activa</string>
+    <string name="pay_partner_inactive">Desactivada</string>
+    <string name="pay_not_active">Aún no está activa: se activa al aprobar tu primer pago.</string>
+    <string name="pay_valid_until">Vigente hasta el %1$s</string>
+    <string name="pay_expired_on">Venció el %1$s</string>
+    <string name="pay_last_proof">Último comprobante · %1$s</string>
+    <string name="pay_proof_in_review">Comprobante en revisión</string>
+    <string name="pay_send_enrollment">Enviar comprobante de inscripción</string>
+    <string name="pay_send_monthly">Enviar mensualidad</string>
+    <string name="pay_send_another_proof">Enviar otro comprobante</string>
+
+    <!-- Mi membresía -->
+    <string name="pay_memberships_empty">Por ahora no hay membresías disponibles para solicitar.</string>
+    <string name="pay_membership_active">Activa</string>
+    <string name="pay_membership_expired">Vencida</string>
+    <string name="pay_member_code">Código de membresía: %1$s</string>
+    <string name="pay_prices">Inscripción %1$s · Mensualidad %2$s</string>
+    <string name="pay_register_receipt">Registrar comprobante</string>
+    <string name="pay_free">Gratis</string>
+    <string name="pay_plan_label">%1$s · %2$s · %3$d días</string>
+    <string name="pay_request_title">Solicitar %1$s</string>
+    <string name="pay_business_name">Nombre de tu negocio</string>
+    <string name="pay_free_plan_hint">Este plan es gratuito: no necesitas enviar comprobante.</string>
+    <string name="pay_request_send">Solicitar</string>
+
+    <string name="pay_payment_title">Datos para realizar el pago</string>
+    <string name="pay_payment_not_configured">Contacta con ARIZ para confirmar los datos de pago.</string>
+
+    <!-- Hoja de envío -->
+    <string name="pay_voucher_title">Enviar comprobante de pago</string>
+    <string name="pay_voucher_pick">Elegir imagen del comprobante</string>
+    <string name="pay_voucher_change">Cambiar imagen</string>
+    <string name="pay_voucher_preview">Vista previa del comprobante</string>
+    <string name="pay_voucher_hint">JPG, PNG o WebP. Si tienes un PDF, tómale una captura de pantalla.</string>
+    <string name="pay_voucher_note">Comentario (opcional)</string>
+    <string name="pay_voucher_send">Enviar</string>
+    <string name="pay_leave_title">¿Salir sin enviar?</string>
+    <string name="pay_leave_text">Ya elegiste una imagen o escribiste un comentario. Si sales ahora, se perderán y tendrás que empezar de nuevo.</string>
+    <string name="pay_leave_confirm">Salir sin enviar</string>
+    <string name="pay_leave_stay">Seguir aquí</string>
+
+    <!-- Avisos -->
+    <string name="pay_msg_voucher_sent">Enviamos tu comprobante. Te avisaremos cuando lo revisemos.</string>
+    <string name="pay_msg_code_sent">Si tu DNI está registrado, te enviamos un código por correo.</string>
+    <string name="pay_msg_linked">¡Cuenta vinculada!</string>
+    <string name="pay_msg_verification_sent">Te enviamos el enlace de verificación. Revisa tu correo.</string>
+    <string name="pay_msg_request_sent">Enviamos tu solicitud. Te avisaremos cuando la revisemos.</string>
+</resources>
