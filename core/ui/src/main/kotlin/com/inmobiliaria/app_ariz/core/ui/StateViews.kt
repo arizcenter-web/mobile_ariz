@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui
+package com.inmobiliaria.app_ariz.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.tecsup.app_ariz.core.common.AppError
+import com.inmobiliaria.app_ariz.core.common.AppError
 
 /** Estados de pantalla compartidos por todas las features (carga / error / vacio). */
 @Composable

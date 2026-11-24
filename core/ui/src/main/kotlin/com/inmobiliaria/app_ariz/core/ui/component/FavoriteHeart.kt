@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui.component
+package com.inmobiliaria.app_ariz.core.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +16,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 
 private val FavoriteRed = Color(0xFFEF4444)
 

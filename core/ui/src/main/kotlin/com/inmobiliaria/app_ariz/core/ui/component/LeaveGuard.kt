@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui.component
+package com.inmobiliaria.app_ariz.core.ui.component
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable

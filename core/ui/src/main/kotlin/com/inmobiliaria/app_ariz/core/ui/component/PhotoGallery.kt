@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui.component
+package com.inmobiliaria.app_ariz.core.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 
 /**
  * `PropertyPhotoGallery` del web: fotos deslizables con contador "2 / 8". Sin fotos se ve el

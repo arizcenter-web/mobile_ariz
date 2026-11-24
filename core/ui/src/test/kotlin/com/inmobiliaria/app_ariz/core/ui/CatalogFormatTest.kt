@@ -1,9 +1,9 @@
-package com.tecsup.app_ariz.core.ui
+package com.inmobiliaria.app_ariz.core.ui
 
-import com.tecsup.app_ariz.core.model.common.Currency
-import com.tecsup.app_ariz.core.ui.format.formatArea
-import com.tecsup.app_ariz.core.ui.format.formatPrice
-import com.tecsup.app_ariz.core.ui.format.publishedLabel
+import com.inmobiliaria.app_ariz.core.model.common.Currency
+import com.inmobiliaria.app_ariz.core.ui.format.formatArea
+import com.inmobiliaria.app_ariz.core.ui.format.formatPrice
+import com.inmobiliaria.app_ariz.core.ui.format.publishedLabel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

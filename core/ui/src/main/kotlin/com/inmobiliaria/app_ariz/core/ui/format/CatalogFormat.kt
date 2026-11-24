@@ -1,6 +1,6 @@
-package com.tecsup.app_ariz.core.ui.format
+package com.inmobiliaria.app_ariz.core.ui.format
 
-import com.tecsup.app_ariz.core.model.common.Currency
+import com.inmobiliaria.app_ariz.core.model.common.Currency
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Locale

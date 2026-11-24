@@ -1,10 +1,10 @@
-package com.tecsup.app_ariz.core.ui.component
+package com.inmobiliaria.app_ariz.core.ui.component
 
 import androidx.compose.ui.window.Dialog
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Close
-import com.tecsup.app_ariz.core.ui.statusBarScrim
+import com.inmobiliaria.app_ariz.core.ui.statusBarScrim
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,9 +48,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tecsup.app_ariz.core.designsystem.component.ArizPrimaryButton
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
-import com.tecsup.app_ariz.core.ui.LightStatusBarIcons
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.ui.LightStatusBarIcons
 
 /**
  * Página de un panel (profesional, cliente o administrador): cabecera azul con volver, la etiqueta

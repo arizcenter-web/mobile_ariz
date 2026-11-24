@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui.component
+package com.inmobiliaria.app_ariz.core.ui.component
 
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -18,9 +18,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.tecsup.app_ariz.core.designsystem.component.ArizPrimaryButton
-import com.tecsup.app_ariz.core.designsystem.component.ArizSecondaryButton
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizSecondaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 
 private val WhatsAppGreen = Color(0xFF25D366)
 

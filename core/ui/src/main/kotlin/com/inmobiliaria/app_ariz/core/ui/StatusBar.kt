@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.core.ui
+package com.inmobiliaria.app_ariz.core.ui
 
 import android.app.Activity
 import androidx.compose.foundation.layout.WindowInsets
