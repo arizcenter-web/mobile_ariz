@@ -61,4 +61,6 @@
     <string name="cus_password_change">Cambiar contraseña</string>
     <string name="cus_password_missing">Escribe tu contraseña actual y la nueva.</string>
     <string name="cus_password_done">Contraseña actualizada.</string>
+    <string name="cus_payment_title">Datos para realizar el pago</string>
+    <string name="cus_payment_not_configured">Contacta con ARIZ para confirmar los datos de pago.</string>
 </resources>
