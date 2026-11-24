@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ntf_back">Volver</string>
+    <string name="ntf_retry">Reintentar</string>
+    <string name="ntf_eyebrow">AVISOS</string>
+    <string name="ntf_title">Avisos</string>
+    <string name="ntf_empty">No tienes avisos</string>
+    <string name="ntf_empty_hint">Aquí verás cuando aprobemos tus pagos o necesitemos algo de ti.</string>
+    <string name="ntf_mark_all">Marcar todo como leído</string>
+</resources>
