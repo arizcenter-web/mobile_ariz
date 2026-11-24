@@ -38,11 +38,25 @@ El emulador ve el backend como `10.0.2.2`, pero un celular real necesita la IP d
 - Con el backend encendido y el firewall de Windows permitiendo el puerto 4000 en red privada.
 - Para el APK final, definir la URL pública con `-ParizApiBaseUrl=https://...` y firmar con la llave de release.
 
+## Datos de pago
+
+Los datos para pagar por Yape, Plin o transferencia (los mismos `NEXT_PUBLIC_PAYMENT_*` del web) se definen en `~/.gradle/gradle.properties`, no en el repo:
+
+```properties
+arizPaymentYapePlin=999888777
+arizPaymentBankName=BCP
+arizPaymentBankAccount=...
+arizPaymentBankCci=...
+arizPaymentAccountHolder=...
+```
+
+Sin ellos, la app pide contactar a ARIZ al momento de pagar. Las fotos de los servicios del Ecosistema se cargan desde `https://<arizWebHost>/arizclub/`: define `arizWebHost` (ver más abajo) para que aparezcan.
+
 ## Mapas (clave de Google Maps)
 
 El editor de planos del administrador, el mapa de proyectos y el selector de punto del proyecto usan Google Maps.
 Sin clave el mapa se ve gris. Crea una clave con **Maps SDK for Android** en Google Cloud, restríngela al paquete
-`com.tecsup.app_ariz` y al SHA-1 de la firma que uses, y ponla en `~/.gradle/gradle.properties` (no en el repo):
+`com.inmobiliaria.app_ariz` y al SHA-1 de la firma que uses, y ponla en `~/.gradle/gradle.properties` (no en el repo):
 
 ```properties
 arizMapsApiKey=TU_CLAVE
@@ -61,6 +75,13 @@ Club (puntos y canjes), inversiones con calculadora, cuenta, contacto, Libro de 
 - **Administrador:** dashboard con gráficos, cuentas, propiedades y proyectos de ARIZ, planos (lotes con mapa,
   departamentos con edificios y pisos, importación de Excel y PDF), membresías, planes, referidos, premios,
   campañas, reclamos, inversiones y exportaciones a Excel y PDF.
+
+**Menú y pagos:** la pestaña **Cuenta** muestra tu perfil, los accesos en cuadrícula según el rol y «Cerrar sesión». El cliente tiene **Mis pagos** con dos secciones: **Mi membresía** (ARIZ Club, Business e Impulsa con su comprobante, y la vigencia y mensualidades de sus empresas) y **Mis lotes** (cuotas por pagar, envío de boletas, recibos y proformas en PDF, vinculación de la cuenta con el DNI). Además tiene **Avisos** (campana con contador).
+El administrador revisa los comprobantes de aliadas en **Pagos de aliados** (aprobar con 1, 3, 6 o 12 meses, o rechazar con motivo), las membresías ARIZ (Business, Impulsa y Club), las solicitudes de Club, los tipos de membresía de Club, los precios y prefijos de los programas ARIZ, el historial de pagos, las empresas aliadas y las vinculaciones de cuentas con el CRM.
+
+**ARIZ Club** muestra las membresías vitalicias y permite solicitarlas con el formulario completo; **Ariz Rewards** es el programa de puntos y canjes.
+
+El **Ecosistema ARIZ** (Business, Impulsa, Manager Estate, Capital, Plus) muestra cada servicio; en Business e Impulsa se ven las empresas aliadas y se puede suscribir un negocio.
 
 Todo con el diseño y los textos de la web.
 

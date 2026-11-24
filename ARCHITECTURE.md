@@ -46,6 +46,34 @@ build-logic/          Convention plugins (toda la config de Gradle compartida)
 | `admin`      | `admin/*` (profesionales, inmobiliarias, desarrolladoras, propiedades, proyectos, suscripciones, planes, referidos, canjes, incentivos, campañas, promociones, reclamos, contactos, inversiones) |
 | `info`       | `contact-reports`, `claims` (Libro de Reclamaciones) + páginas estáticas del web (nosotros, servicios, construye, ayuda, términos) |
 | `map`        | `projects` (mapa público de proyectos con marcadores, vía `core:catalog`) |
+| `payments`   | `crm-link` (portal de lotes: cuotas, boletas, recibos y proformas en PDF, vinculación con DNI), `ariz-memberships` (Club, Business e Impulsa), `partner-payments` (comprobantes de empresas aliadas) |
+| `notifications` | `notifications` (avisos del usuario: lista, marcar leídos y la campana con su contador) |
+| `menu`       | sesión (`core:session`): cuadrícula de accesos según el rol |
+| `club`       | `club-memberships` (membresías vitalicias de ARIZ Club: planes, estado de tus solicitudes y solicitud completa) |
+| `ecosystem`  | `ecosystem-partners` (servicios del ecosistema ARIZ, empresas aliadas visibles y alta de un negocio en Business e Impulsa) |
+
+**Menú (dentro de la pestaña "Cuenta")**: `BuildMenuUseCase` decide los accesos por rol (sin sesión, `USER`, `REAL_ESTATE`, `ADMIN`) y
+devuelve `MenuDestination`s, no rutas: `:app` los traduce a pantallas (`openMenuDestination` en `ArizApp`), porque las
+features no se conocen entre sí. La campana de avisos la dibuja `:app` en la cabecera de Cuenta (parámetro `bell`) con
+`NoticesBell`; solo existe con la sesión iniciada, porque sin ella el backend responde 401. Los enlaces de los avisos
+(`/panel/client/payments`...) los traduce `noticeTarget` en `:app`.
+
+**ARIZ Club** (`feature:club`) son las membresías vitalicias (planes que el equipo administra, formulario de solicitud con las reglas del web y los proyectos de ARIZ para declarar la compra); **Ariz Rewards** es el programa de puntos y canjes (`feature:rewards`). El menú los separa.
+
+**Datos de pago**: `PaymentInstructions` (`core:common`) trae el celular de Yape/Plin y la cuenta de ARIZ desde las propiedades de Gradle `arizPaymentYapePlin`, `arizPaymentBankName`, `arizPaymentBankAccount`, `arizPaymentBankCci` y `arizPaymentAccountHolder`; `PaymentInstructionsCard` (`core:ui`) los muestra donde la persona va a pagar. Sin configurar, pide contactar a ARIZ.
+
+**Ecosistema**: `EcosystemServices` es el catálogo de servicios (mismo contenido que el web). Business e Impulsa listan empresas aliadas y permiten suscribir un negocio con un formulario (`PartnerFormValidator` replica las reglas del web y del backend; el logo se sube con `core:media`). ARIZ Club abre su propia pantalla (Ariz Club) por el callback `onClubClick`. Las fechas de vigencia usan `formatDay` y `todayLima` de `core:common`.
+
+**Administrador**: además de lo anterior, el catálogo incluye `ariz-memberships` (revisión de Business, Impulsa y Club), `club-memberships` (solicitudes de Club) y `ecosystem-partners` (empresas aliadas). `AdminSection.idPath` permite ids compuestos (`program+userId`) para registros sin `id` propio, `pageSize` declara las listas simples paginadas y `customScreen` marca las secciones con pantalla propia (`crm-links`: vincular y desvincular cuentas con fichas del CRM). Las listas se piden por páginas con el botón "Cargar más".
+
+**Mis pagos** tiene dos secciones (`PaymentsTab`): **Mi membresía** (membresías ARIZ y los comprobantes de tus empresas) y **Mis lotes** (portal del CRM). Cada una tiene su ViewModel y `PaymentsScreen` solo las junta; `PaymentsRoute(tab)` decide con cuál abre (los avisos de lotes abren Mis lotes; los de membresía y empresas, Mi membresía).
+
+**Boletas y comprobantes**: la boleta de un pago del portal y el comprobante de una empresa aliada se envían como
+adjunto (`multipart`) al backend, que valida el archivo y lo guarda en un almacenamiento privado; no pasan por
+Cloudinary desde la app. `VoucherSubmitter` (estado y lógica) y `VoucherSheet` (hoja con vista previa y aviso al salir
+con cambios) los comparten las dos secciones de "Mis pagos". La imagen de una membresía (Club, Business, Impulsa) sí se sube a Cloudinary (`core:media`), igual que en el web, porque ese endpoint recibe la URL. Los PDF (recibos y proformas) se descargan a la caché y se
+abren con el `FileProvider` de la feature (`<applicationId>.paymentfiles`). La bandeja de comprobantes de aliadas del
+administrador es una sección más de `AdminSections` (`partner-payments`).
 
 Los tres paneles (profesional, cliente, administrador) se abren desde **Cuenta → "Mi panel"** según el rol de la
 sesión (`REAL_ESTATE`, `USER`, `ADMIN`). El panel de administración es **dirigido por un catálogo**
@@ -88,7 +116,7 @@ Una capacidad que usan **varias features** (favoritos, formulario de consulta, c
 ## 2. Estructura interna de una feature
 
 ```
-feature/<nombre>/src/main/kotlin/com/tecsup/app_ariz/feature/<nombre>/
+feature/<nombre>/src/main/kotlin/com/inmobiliaria/app_ariz/feature/<nombre>/
 ├─ data/
 │  ├─ remote/api/        Interfaz Retrofit (@GET/@POST...)
 │  ├─ remote/dto/        DTOs @Serializable (espejo del JSON del backend)
@@ -161,7 +189,7 @@ Flujo: `Screen → ViewModel → UseCase → Repository(interfaz) → Repository
 1. Crear `feature/<nombre>/` copiando la estructura de §2 y un `build.gradle.kts`:
    ```kotlin
    plugins { id("ariz.android.feature") }
-   android { namespace = "com.tecsup.app_ariz.feature.<nombre>" }
+   android { namespace = "com.inmobiliaria.app_ariz.feature.<nombre>" }
    ```
 2. Registrar `include(":feature:<nombre>")` en `settings.gradle.kts`.
 3. Agregar `implementation(project(":feature:<nombre>"))` en `app/build.gradle.kts`.
@@ -177,7 +205,7 @@ Flujo: `Screen → ViewModel → UseCase → Repository(interfaz) → Repository
 | Debug | `http://10.0.2.2:4000/` (localhost del PC desde el emulador); HTTP permitido solo en debug |
 | Release | **Pendiente:** reemplazar el placeholder `https://api.example.com/` por la URL real |
 | ProGuard (release, minify activo) | `app/proguard-rules.pro` |
-| Clave de Google Maps | propiedad Gradle `arizMapsApiKey` (en `~/.gradle/gradle.properties`, no en el repo) → `manifestPlaceholders` → `com.google.android.geo.API_KEY`. Crear la clave en Google Cloud con "Maps SDK for Android" y restringirla al paquete `com.tecsup.app_ariz` + SHA-1 de la firma. Sin clave el mapa sale gris. |
+| Clave de Google Maps | propiedad Gradle `arizMapsApiKey` (en `~/.gradle/gradle.properties`, no en el repo) → `manifestPlaceholders` → `com.google.android.geo.API_KEY`. Crear la clave en Google Cloud con "Maps SDK for Android" y restringirla al paquete `com.inmobiliaria.app_ariz` + SHA-1 de la firma. Sin clave el mapa sale gris. |
 | Estilo de código | `.editorconfig` |
 
 Plugins disponibles: `ariz.android.application`, `ariz.android.library`, `ariz.jvm.library`,
@@ -194,7 +222,7 @@ Compilar: `./gradlew assembleDebug` · Tests unitarios: `./gradlew test`.
   Links verificados), el sitio web debe publicar `/.well-known/assetlinks.json` con el SHA-256 de la firma.
   Sin eso el enlace abre el navegador (la página web de reset sigue funcionando).
 - **Login con Google:** el código está listo, pero el botón solo aparece si existe `app/google-services.json`
-  (Firebase Console → app Android `com.tecsup.app_ariz` con el SHA-1 de debug/release, y proveedor Google
+  (Firebase Console → app Android `com.inmobiliaria.app_ariz` con el SHA-1 de debug/release, y proveedor Google
   activado). El proyecto Firebase debe ser el mismo del backend (`FIREBASE_PROJECT_ID`).
 - Mapas: ya usa `maps-compose`; falta la API key de Android (ver sección 6, `arizMapsApiKey`).
 - Firma de release (keystore) y CI.
