@@ -9,11 +9,11 @@
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
--keep,includedescriptorclasses class com.tecsup.app_ariz.**$$serializer { *; }
--keepclassmembers class com.tecsup.app_ariz.** {
+-keep,includedescriptorclasses class com.inmobiliaria.app_ariz.**$$serializer { *; }
+-keepclassmembers class com.inmobiliaria.app_ariz.** {
     *** Companion;
 }
--keepclasseswithmembers class com.tecsup.app_ariz.** {
+-keepclasseswithmembers class com.inmobiliaria.app_ariz.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
@@ -28,4 +28,7 @@
 -dontwarn org.openjsse.**
 
 # ---- Navegacion tipada: las rutas @Serializable se reflejan por nombre ----
--keep class com.tecsup.app_ariz.**.navigation.** { *; }
+-keep class com.inmobiliaria.app_ariz.**.navigation.** { *; }
+# Un enum usado como argumento de una ruta se busca por nombre: ningun enum de la app se renombra.
+-keepnames enum com.inmobiliaria.app_ariz.**
+-keepclassmembers enum com.inmobiliaria.app_ariz.** { public static **[] values(); public static ** valueOf(java.lang.String); }

@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz
+package com.inmobiliaria.app_ariz
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp

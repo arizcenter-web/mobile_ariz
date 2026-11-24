@@ -1,10 +1,10 @@
-package com.tecsup.app_ariz.navigation
+package com.inmobiliaria.app_ariz.navigation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.tecsup.app_ariz.core.network.SessionEvents
-import com.tecsup.app_ariz.core.session.SessionManager
-import com.tecsup.app_ariz.core.session.SessionState
+import com.inmobiliaria.app_ariz.core.network.SessionEvents
+import com.inmobiliaria.app_ariz.core.session.SessionManager
+import com.inmobiliaria.app_ariz.core.session.SessionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow

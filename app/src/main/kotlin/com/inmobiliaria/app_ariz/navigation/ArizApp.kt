@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.navigation
+package com.inmobiliaria.app_ariz.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -24,46 +24,58 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.tecsup.app_ariz.feature.account.navigation.AccountRoute
-import com.tecsup.app_ariz.feature.account.navigation.accountScreen
-import com.tecsup.app_ariz.feature.admin.navigation.AdminRoute
-import com.tecsup.app_ariz.feature.admin.navigation.adminGraph
-import com.tecsup.app_ariz.feature.agents.navigation.AgentProfileRoute
-import com.tecsup.app_ariz.feature.agents.navigation.agentsScreen
-import com.tecsup.app_ariz.feature.auth.navigation.AuthRoute
-import com.tecsup.app_ariz.feature.auth.navigation.authGraph
-import com.tecsup.app_ariz.feature.favorites.navigation.FavoritesRoute
-import com.tecsup.app_ariz.feature.favorites.navigation.favoritesScreen
-import com.tecsup.app_ariz.feature.home.navigation.HomeDestination
-import com.tecsup.app_ariz.feature.home.navigation.HomeRoute
-import com.tecsup.app_ariz.feature.home.navigation.homeScreen
-import com.tecsup.app_ariz.feature.info.navigation.InfoPage
-import com.tecsup.app_ariz.feature.info.navigation.InfoPageRoute
-import com.tecsup.app_ariz.feature.info.navigation.InfoRoute
-import com.tecsup.app_ariz.feature.info.navigation.infoScreen
-import com.tecsup.app_ariz.feature.investments.navigation.InvestmentDetailRoute
-import com.tecsup.app_ariz.feature.investments.navigation.InvestmentsRoute
-import com.tecsup.app_ariz.feature.investments.navigation.investmentsScreen
-import com.tecsup.app_ariz.feature.listings.navigation.PropertyDetailRoute
-import com.tecsup.app_ariz.feature.listings.navigation.listingsScreen
-import com.tecsup.app_ariz.core.model.Role
-import com.tecsup.app_ariz.feature.customer.navigation.CustomerRoute
-import com.tecsup.app_ariz.feature.customer.navigation.customerGraph
-import com.tecsup.app_ariz.feature.professional.navigation.OwnerPropertiesRoute
-import com.tecsup.app_ariz.feature.professional.navigation.OwnerPropertyFormRoute
-import com.tecsup.app_ariz.feature.professional.navigation.ProProjectFormRoute
-import com.tecsup.app_ariz.feature.professional.navigation.ProfessionalRoute
-import com.tecsup.app_ariz.feature.professional.navigation.professionalGraph
-import com.tecsup.app_ariz.feature.map.navigation.MapRoute
-import com.tecsup.app_ariz.feature.map.navigation.mapScreen
-import com.tecsup.app_ariz.feature.projects.navigation.ProjectDetailRoute
-import com.tecsup.app_ariz.feature.projects.navigation.ProjectPlanRoute
-import com.tecsup.app_ariz.feature.projects.navigation.ProjectsRoute
-import com.tecsup.app_ariz.feature.projects.navigation.projectsScreen
-import com.tecsup.app_ariz.feature.rewards.navigation.RewardsRoute
-import com.tecsup.app_ariz.feature.rewards.navigation.rewardsScreen
-import com.tecsup.app_ariz.feature.search.navigation.SearchRoute
-import com.tecsup.app_ariz.feature.search.navigation.searchScreen
+import com.inmobiliaria.app_ariz.feature.account.navigation.AccountRoute
+import com.inmobiliaria.app_ariz.feature.account.navigation.accountScreen
+import com.inmobiliaria.app_ariz.feature.admin.navigation.AdminRoute
+import com.inmobiliaria.app_ariz.feature.admin.navigation.adminGraph
+import com.inmobiliaria.app_ariz.feature.admin.navigation.navigateToPartnerPayments
+import com.inmobiliaria.app_ariz.feature.agents.navigation.AgentProfileRoute
+import com.inmobiliaria.app_ariz.feature.agents.navigation.agentsScreen
+import com.inmobiliaria.app_ariz.feature.auth.navigation.AuthRoute
+import com.inmobiliaria.app_ariz.feature.auth.navigation.authGraph
+import com.inmobiliaria.app_ariz.feature.club.navigation.ClubRoute
+import com.inmobiliaria.app_ariz.feature.club.navigation.clubScreen
+import com.inmobiliaria.app_ariz.feature.ecosystem.navigation.EcosystemRoute
+import com.inmobiliaria.app_ariz.feature.ecosystem.navigation.ecosystemScreen
+import com.inmobiliaria.app_ariz.feature.favorites.navigation.FavoritesRoute
+import com.inmobiliaria.app_ariz.feature.favorites.navigation.favoritesScreen
+import com.inmobiliaria.app_ariz.feature.home.navigation.HomeDestination
+import com.inmobiliaria.app_ariz.feature.home.navigation.HomeRoute
+import com.inmobiliaria.app_ariz.feature.home.navigation.homeScreen
+import com.inmobiliaria.app_ariz.feature.info.navigation.InfoPage
+import com.inmobiliaria.app_ariz.feature.info.navigation.InfoPageRoute
+import com.inmobiliaria.app_ariz.feature.info.navigation.InfoRoute
+import com.inmobiliaria.app_ariz.feature.info.navigation.infoScreen
+import com.inmobiliaria.app_ariz.feature.investments.navigation.InvestmentDetailRoute
+import com.inmobiliaria.app_ariz.feature.investments.navigation.InvestmentsRoute
+import com.inmobiliaria.app_ariz.feature.investments.navigation.investmentsScreen
+import com.inmobiliaria.app_ariz.feature.listings.navigation.PropertyDetailRoute
+import com.inmobiliaria.app_ariz.feature.listings.navigation.listingsScreen
+import com.inmobiliaria.app_ariz.feature.customer.navigation.CustomerRoute
+import com.inmobiliaria.app_ariz.feature.customer.navigation.customerGraph
+import com.inmobiliaria.app_ariz.feature.professional.navigation.OwnerPropertiesRoute
+import com.inmobiliaria.app_ariz.feature.professional.navigation.OwnerPropertyFormRoute
+import com.inmobiliaria.app_ariz.feature.professional.navigation.ProProjectFormRoute
+import com.inmobiliaria.app_ariz.feature.professional.navigation.ProfessionalRoute
+import com.inmobiliaria.app_ariz.feature.professional.navigation.professionalGraph
+import com.inmobiliaria.app_ariz.feature.map.navigation.MapRoute
+import com.inmobiliaria.app_ariz.feature.menu.domain.model.MenuDestination
+import com.inmobiliaria.app_ariz.feature.menu.ui.MenuGrid
+import com.inmobiliaria.app_ariz.feature.notifications.navigation.NoticesRoute
+import com.inmobiliaria.app_ariz.feature.notifications.navigation.noticesScreen
+import com.inmobiliaria.app_ariz.feature.notifications.ui.bell.NoticesBell
+import com.inmobiliaria.app_ariz.feature.payments.navigation.PaymentsRoute
+import com.inmobiliaria.app_ariz.feature.payments.navigation.PaymentsTab
+import com.inmobiliaria.app_ariz.feature.payments.navigation.paymentsScreen
+import com.inmobiliaria.app_ariz.feature.map.navigation.mapScreen
+import com.inmobiliaria.app_ariz.feature.projects.navigation.ProjectDetailRoute
+import com.inmobiliaria.app_ariz.feature.projects.navigation.ProjectPlanRoute
+import com.inmobiliaria.app_ariz.feature.projects.navigation.ProjectsRoute
+import com.inmobiliaria.app_ariz.feature.projects.navigation.projectsScreen
+import com.inmobiliaria.app_ariz.feature.rewards.navigation.RewardsRoute
+import com.inmobiliaria.app_ariz.feature.rewards.navigation.rewardsScreen
+import com.inmobiliaria.app_ariz.feature.search.navigation.SearchRoute
+import com.inmobiliaria.app_ariz.feature.search.navigation.searchScreen
 import kotlin.reflect.KClass
 
 private data class TopLevelDestination(
@@ -106,6 +118,8 @@ fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
     val openAgent: (String) -> Unit = { id -> navController.navigate(AgentProfileRoute(id)) }
     val openLogin: () -> Unit = { navController.navigate(AuthRoute) }
     val openProject: (String) -> Unit = { slug -> navController.navigate(ProjectDetailRoute(slug)) }
+    val openMenuDestination: (MenuDestination) -> Unit = { destination -> navController.openMenuDestination(destination) }
+    val openNotice: (String, String?) -> Unit = { type, link -> navController.openNotice(type, link) }
 
     Scaffold(
         bottomBar = {
@@ -152,17 +166,23 @@ fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
             )
             accountScreen(
                 onLoginClick = openLogin,
-                onFavoritesClick = { navController.navigateToTopLevel(FavoritesRoute) },
-                onClubClick = { navController.navigate(RewardsRoute()) },
-                onInfoClick = { navController.navigate(InfoRoute) },
-                onPanelClick = { role ->
-                    when (role) {
-                        Role.REAL_ESTATE -> navController.navigate(ProfessionalRoute)
-                        Role.USER -> navController.navigate(CustomerRoute)
-                        Role.ADMIN -> navController.navigate(AdminRoute)
-                    }
-                },
+                menu = { MenuGrid(onDestinationClick = openMenuDestination) },
+                bell = { NoticesBell(onClick = { navController.navigate(NoticesRoute) }) },
             )
+            paymentsScreen(onBackClick = { navController.popBackStack() })
+            clubScreen(
+                onBackClick = { navController.popBackStack() },
+                onLoginRequired = openLogin,
+                onRewardsClick = { navController.navigate(RewardsRoute()) },
+            )
+            ecosystemScreen(
+                navController = navController,
+                onClubClick = { navController.navigate(RewardsRoute()) },
+                onContactClick = { navController.navigate(InfoRoute) },
+                onLoginRequired = openLogin,
+                onSendProofClick = { navController.navigate(PaymentsRoute(PaymentsTab.MEMBERSHIP)) },
+            )
+            noticesScreen(onBackClick = { navController.popBackStack() }, onOpenNotice = openNotice)
             professionalGraph(navController = navController, onExit = { navController.popBackStack() })
             adminGraph(
                 navController = navController,
@@ -222,5 +242,37 @@ private fun NavController.navigateToTopLevel(route: Any) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+}
+
+/** Traduce un acceso del menú a su pantalla. Las pestañas principales conservan su estado; el resto se apila. */
+private fun NavController.openMenuDestination(destination: MenuDestination) {
+    when (destination) {
+        MenuDestination.PROPERTIES -> navigateToTopLevel(SearchRoute)
+        MenuDestination.FAVORITES -> navigateToTopLevel(FavoritesRoute)
+        MenuDestination.PROJECTS -> navigate(ProjectsRoute)
+        MenuDestination.MAP -> navigate(MapRoute)
+        MenuDestination.CLUB -> navigate(ClubRoute)
+        MenuDestination.REWARDS -> navigate(RewardsRoute())
+        MenuDestination.INVESTMENTS -> navigate(InvestmentsRoute)
+        MenuDestination.ECOSYSTEM -> navigate(EcosystemRoute)
+        MenuDestination.INFO -> navigate(InfoRoute)
+        MenuDestination.PAYMENTS -> navigate(PaymentsRoute())
+        MenuDestination.NOTICES -> navigate(NoticesRoute)
+        MenuDestination.PANEL_CUSTOMER -> navigate(CustomerRoute)
+        MenuDestination.PANEL_PROFESSIONAL -> navigate(ProfessionalRoute)
+        MenuDestination.PANEL_ADMIN -> navigate(AdminRoute)
+        MenuDestination.ADMIN_PARTNER_PAYMENTS -> navigateToPartnerPayments()
+    }
+}
+
+/** Abre la pantalla a la que apunta un aviso; si no tiene equivalente en la app, no hace nada. */
+private fun NavController.openNotice(type: String, link: String?) {
+    when (noticeTarget(type, link)) {
+        NoticeTarget.LOT_PAYMENTS -> navigate(PaymentsRoute(PaymentsTab.LOTS))
+        NoticeTarget.MEMBERSHIP_PAYMENTS -> navigate(PaymentsRoute(PaymentsTab.MEMBERSHIP))
+        NoticeTarget.CUSTOMER_PANEL -> navigate(CustomerRoute)
+        NoticeTarget.PROFESSIONAL_PANEL -> navigate(ProfessionalRoute)
+        null -> Unit
     }
 }

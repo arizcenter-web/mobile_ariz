@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz
+package com.inmobiliaria.app_ariz
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -6,8 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.tecsup.app_ariz.core.designsystem.theme.ArizTheme
-import com.tecsup.app_ariz.core.session.SessionState
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizTheme
+import com.inmobiliaria.app_ariz.core.session.SessionState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
@@ -19,9 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.tecsup.app_ariz.navigation.ArizApp
-import com.tecsup.app_ariz.navigation.ArizSplash
-import com.tecsup.app_ariz.navigation.MainViewModel
+import com.inmobiliaria.app_ariz.navigation.ArizApp
+import com.inmobiliaria.app_ariz.navigation.ArizSplash
+import com.inmobiliaria.app_ariz.navigation.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "com.tecsup.app_ariz"
+    namespace = "com.inmobiliaria.app_ariz"
 
     defaultConfig {
-        applicationId = "com.tecsup.app_ariz"
+        applicationId = "com.inmobiliaria.app_ariz"
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -67,6 +67,11 @@ dependencies {
     implementation(project(":feature:customer"))
     implementation(project(":feature:admin"))
     implementation(project(":feature:map"))
+    implementation(project(":feature:payments"))
+    implementation(project(":feature:notifications"))
+    implementation(project(":feature:menu"))
+    implementation(project(":feature:ecosystem"))
+    implementation(project(":feature:club"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

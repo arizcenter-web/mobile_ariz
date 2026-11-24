@@ -1,4 +1,4 @@
-package com.tecsup.app_ariz.navigation
+package com.inmobiliaria.app_ariz.navigation
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -33,8 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tecsup.app_ariz.R
-import com.tecsup.app_ariz.core.designsystem.theme.ArizColors
+import com.inmobiliaria.app_ariz.R
+import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
