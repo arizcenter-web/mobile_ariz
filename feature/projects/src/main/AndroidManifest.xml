@@ -3,7 +3,7 @@
     <application>
         <!-- Fichas PDF de lotes y departamentos que se abren con otra app. -->
         <provider
-            android:name="com.tecsup.app_ariz.feature.projects.ProjectsFileProvider"
+            android:name="com.inmobiliaria.app_ariz.feature.projects.ProjectsFileProvider"
             android:authorities="${applicationId}.projectfiles"
             android:exported="false"
             android:grantUriPermissions="true">
