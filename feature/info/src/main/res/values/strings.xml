@@ -231,6 +231,9 @@
     <string name="info_contact_facebook_value">Inmobiliaria Ariz Proyectos</string>
     <string name="info_contact_disclaimer">Documento de presentación institucional. La disponibilidad de servicios específicos se confirma mediante propuesta comercial y contrato correspondiente.</string>
     <string name="info_contact_whatsapp_message">Hola ARIZ Proyectos, quisiera más información.</string>
+    <string name="info_contact_send_whatsapp">Enviar por WhatsApp</string>
+    <string name="info_contact_whatsapp_topic">Hola ARIZ Proyectos, quisiera información sobre: %1$s.</string>
+    <string name="info_contact_whatsapp_name">Mi nombre es %1$s.</string>
 
     <!-- Centro de ayuda (centro-de-ayuda/page.tsx) -->
     <string name="info_help_eyebrow">CENTRO DE AYUDA</string>

@@ -42,6 +42,7 @@ import com.inmobiliaria.app_ariz.core.common.ArizContact
 import com.inmobiliaria.app_ariz.core.designsystem.component.ArizAlert
 import com.inmobiliaria.app_ariz.core.designsystem.component.ArizDropdownField
 import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
+import com.inmobiliaria.app_ariz.core.designsystem.component.ArizSecondaryButton
 import com.inmobiliaria.app_ariz.core.designsystem.component.ArizTextField
 import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 import com.inmobiliaria.app_ariz.feature.info.R
@@ -152,6 +153,18 @@ internal fun ContactContent(
                 modifier = Modifier.fillMaxWidth(),
                 isLoading = state.isSending,
             )
+            // Solo en la app: lo mismo escrito en el formulario, pero como mensaje de WhatsApp. No exige completarlo.
+            val whatsappText = listOfNotNull(
+                stringResource(R.string.info_contact_whatsapp_topic, topicLabel),
+                state.name.trim().takeIf { it.isNotEmpty() }?.let { stringResource(R.string.info_contact_whatsapp_name, it) },
+                state.message.trim().takeIf { it.isNotEmpty() },
+            ).joinToString("\n")
+            ArizSecondaryButton(
+                onClick = { uriHandler.openUri(ArizContact.whatsappUrl(whatsappText, ArizContact.CONTACT_FORM_WHATSAPP_DIGITS)) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.info_contact_send_whatsapp), color = ArizColors.Brand, fontWeight = FontWeight.SemiBold)
+            }
         }
 
         InfoCard {
