@@ -1,5 +1,7 @@
 package com.inmobiliaria.app_ariz.core.designsystem.theme
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalOverscrollConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -51,9 +53,14 @@ object ArizTheme {
         @Composable get() = LocalArizExtraColors.current
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ArizTheme(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalArizExtraColors provides ArizExtraColors()) {
+    // Sin el efecto de estiramiento de Android al llegar al borde: el contenido simplemente se detiene.
+    CompositionLocalProvider(
+        LocalArizExtraColors provides ArizExtraColors(),
+        LocalOverscrollConfiguration provides null,
+    ) {
         MaterialTheme(
             colorScheme = ArizColorScheme,
             typography = ArizTypography,
