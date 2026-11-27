@@ -17,6 +17,8 @@
     <string name="home_category_buy_subtitle">Encuentra tu hogar ideal en Tumbes.</string>
     <string name="home_category_projects_label">Ver proyectos</string>
     <string name="home_category_projects_subtitle">Conoce nuestros desarrollos inmobiliarios.</string>
+    <string name="home_category_simulate_label">Simular mi cuota</string>
+    <string name="home_category_simulate_subtitle">Calcula cuánto pagarías al mes.</string>
     <string name="home_category_invest_label">Invertir con Ariz</string>
     <string name="home_category_invest_subtitle">Oportunidades con alta plusvalía.</string>
     <string name="home_category_sell_label">Vender mi propiedad</string>
@@ -81,4 +83,102 @@
     <string name="home_why_registered_point_1">Código de agencia inmobiliaria N.º 02407-PJ-MVCS.</string>
     <string name="home_why_registered_point_2">Atención responsable en cada operación.</string>
     <string name="home_why_registered_point_3">Procesos orientados a seguridad y transparencia.</string>
+
+    <!-- Oportunidades de inversión (investment-entry-section.tsx) -->
+    <string name="home_invest_eyebrow">ARIZ INVEST CLUB</string>
+    <string name="home_invest_title">Oportunidades de inversión inmobiliaria</string>
+    <string name="home_invest_description">Una ventana para revisar oportunidades, simular retornos y hablar directo con un asesor antes de tomar una decisión.</string>
+    <string name="home_invest_trust_legal">Respaldo legal</string>
+    <string name="home_invest_trust_advice">Asesoría</string>
+    <string name="home_invest_trust_value">Plusvalía</string>
+    <string name="home_invest_card_1_title">Invierte en proyectos con potencial</string>
+    <string name="home_invest_card_1_text">Explora oportunidades inmobiliarias con plusvalía proyectada, ubicaciones estratégicas y acompañamiento de ARIZ.</string>
+    <string name="home_invest_card_1_metric">Desde S/ 3,000</string>
+    <string name="home_invest_card_2_title">Evalúa tu retorno antes de separar</string>
+    <string name="home_invest_card_2_text">Calcula escenarios por capital, plazo y objetivo para encontrar la alternativa que encaja con tu perfil.</string>
+    <string name="home_invest_card_2_metric">ROI estimado</string>
+    <string name="home_invest_card_action">Ir a inversión Ariz</string>
+
+    <!-- Banner de inversión (investment-growth-banner.tsx) -->
+    <string name="home_growth_eyebrow">INVIERTE CON ARIZ</string>
+    <string name="home_growth_title">Haz crecer tu inversión con Ariz Proyectos</string>
+    <string name="home_growth_description">Terrenos, casas y departamentos en las mejores zonas del Perú y Tumbes.</string>
+    <string name="home_growth_whatsapp">WhatsApp</string>
+    <string name="home_growth_advice">Solicitar asesoría</string>
+    <string name="home_growth_whatsapp_message">Hola ARIZ Proyectos, quiero cotizar el servicio de inversión con Ariz Proyectos para mi proyecto inmobiliario</string>
+    <string name="home_growth_pillar_live">Vive</string>
+    <string name="home_growth_pillar_invest">Invierte</string>
+    <string name="home_growth_pillar_build">Construye</string>
+    <string name="home_growth_pillar_grow">Crece</string>
+    <string name="home_growth_claim">Tumbes, gran futuro</string>
+
+    <!-- Crear cuenta (account-cta-section.tsx) -->
+    <string name="home_account_eyebrow">TU BÚSQUEDA, SIEMPRE CONTIGO</string>
+    <string name="home_account_title">Encuentra tu próximo espacio sin perder ninguna oportunidad</string>
+    <string name="home_account_description">Crea una cuenta gratuita y organiza toda tu búsqueda inmobiliaria desde un solo lugar.</string>
+    <string name="home_account_search_title">Búsquedas más precisas</string>
+    <string name="home_account_search_text">Aplica filtros y encuentra propiedades que realmente encajan contigo.</string>
+    <string name="home_account_favorites_title">Favoritos organizados</string>
+    <string name="home_account_favorites_text">Guarda inmuebles y vuelve a consultarlos cuando quieras.</string>
+    <string name="home_account_alerts_title">Alertas personalizadas</string>
+    <string name="home_account_alerts_text">Conoce nuevas oportunidades según ubicación, tipo y presupuesto.</string>
+    <string name="home_account_contact_title">Contacto directo</string>
+    <string name="home_account_contact_text">Consulta propiedades y proyectos desde tu cuenta.</string>
+    <string name="home_account_register">Crear cuenta gratuita</string>
+    <string name="home_account_about">Conócenos</string>
+
+    <!-- Testimonios (testimonials-section.tsx): los tres arreglos van en el mismo orden -->
+    <string name="home_testimonials_eyebrow">TESTIMONIOS</string>
+    <string name="home_testimonials_title">Lo que dicen nuestros clientes</string>
+    <string name="home_testimonials_description">Historias reales de quienes ya compraron, vendieron o invirtieron con ARIZ.</string>
+    <string name="home_testimonials_rating">%1$d de %2$d estrellas</string>
+    <string-array name="home_testimonial_names">
+        <item>María Fernández</item>
+        <item>Carlos Mendoza</item>
+        <item>Lucía Paredes</item>
+        <item>Jorge Salazar</item>
+        <item>Rosa Castillo</item>
+        <item>Pedro Ramírez</item>
+        <item>Ana Guzmán</item>
+        <item>Miguel Torres</item>
+        <item>Diana Flores</item>
+        <item>Raúl Jiménez</item>
+    </string-array>
+    <string-array name="home_testimonial_roles">
+        <item>Compró un departamento en Tumbes</item>
+        <item>Invirtió en un proyecto de lotes</item>
+        <item>Alquiló su casa con ARIZ</item>
+        <item>Compró un terreno familiar</item>
+        <item>Vendió su departamento</item>
+        <item>Inversionista en proyectos</item>
+        <item>Compró por primera vez</item>
+        <item>Alquiló local comercial</item>
+        <item>Buscó casa con ARIZ</item>
+        <item>Inversionista en Tumbes</item>
+    </string-array>
+    <string-array name="home_testimonial_quotes">
+        <item>Desde la primera visita hasta la firma todo fue transparente. El asesor me explicó cada costo y nunca sentí presión. Hoy disfruto mi departamento.</item>
+        <item>Invertí en un lote con plusvalía real. La simulación de retorno que me mostraron se cumplió casi al pie de la letra. Totalmente recomendados.</item>
+        <item>Publicar mi propiedad fue sencillo y en menos de dos semanas ya tenía visitas de buenos interesados. El equipo se encargó de la parte difícil.</item>
+        <item>Buscamos terreno por mucho tiempo y ARIZ nos ubicó el ideal. Los papeles estaban claros y nos acompañaron hasta la notaría. Excelente experiencia.</item>
+        <item>El proceso fue rápido y ordenado. Me mantuvieron informada en cada etapa y consiguieron un precio justo. Volvería a trabajar con ellos sin dudarlo.</item>
+        <item>Como inversionista valoro la seriedad. Los reportes son puntuales y las proyecciones, honestas. Una de las mejores decisiones que he tomado.</item>
+        <item>Mi primera compra fue con ARIZ y me resolvieron todas las dudas. Lo único que desearía es más opciones de financiamiento, pero el resto fue perfecto.</item>
+        <item>Encontré rápido un local en una buena zona. La atención fue cordial y el contrato, claro. Se echó en falta un poco más de acompañamiento al final.</item>
+        <item>Me ayudaron a comparar zonas y me presentaron opciones que no encontraba en otros portales. El asesor fue muy paciente con todas mis preguntas.</item>
+        <item>La información de mercado que comparten es muy útil para decidir. Compré dos lotes y el proceso se sintió seguro de principio a fin.</item>
+    </string-array>
+
+    <!-- Avisos de bienvenida (welcome-modal.tsx) -->
+    <string name="home_welcome_close">Cerrar</string>
+    <string name="home_welcome_property_title">Tu propiedad merece llegar más lejos.</string>
+    <string name="home_welcome_property_highlight">Publícala gratis con Ariz.</string>
+    <string name="home_welcome_property_text">Conectamos tu propiedad con nuevas oportunidades y potenciales compradores.</string>
+    <string name="home_welcome_property_accept">Quiero publicar mi propiedad →</string>
+    <string name="home_welcome_property_later">Ahora no, gracias.</string>
+    <string name="home_welcome_rewards_eyebrow">ARIZ REWARDS</string>
+    <string name="home_welcome_rewards_title">Únete a Ariz Rewards. Refiere, gana, acumula y disfruta.</string>
+    <string name="home_welcome_rewards_text">Únete, comparte oportunidades inmobiliarias y acumula puntos por tus referidos.</string>
+    <string name="home_welcome_rewards_accept">Únete a Ariz Rewards</string>
+    <string name="home_welcome_rewards_later">Después</string>
 </resources>

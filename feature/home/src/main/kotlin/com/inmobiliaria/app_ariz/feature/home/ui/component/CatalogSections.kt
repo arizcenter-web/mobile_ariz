@@ -56,6 +56,8 @@ internal fun CatalogSections(
     onAllProjectsClick: () -> Unit,
     favorites: FavoritesUi,
     modifier: Modifier = Modifier,
+    /** Se dibuja entre las propiedades destacadas y los proyectos destacados, como en el web. */
+    middleSection: @Composable () -> Unit = {},
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when {
@@ -99,6 +101,7 @@ internal fun CatalogSections(
                         onFavoriteClick = { favorites.onToggle(property.id) },
                     )
                 }
+                middleSection()
                 // Como en el web, esta fila desaparece si no hay proyectos destacados.
                 if (feed.featuredProjects.isNotEmpty()) {
                     CardSection(

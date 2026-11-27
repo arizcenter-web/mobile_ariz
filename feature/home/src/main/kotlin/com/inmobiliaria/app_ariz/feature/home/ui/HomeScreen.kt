@@ -30,8 +30,15 @@ import com.inmobiliaria.app_ariz.core.favorites.ui.FavoritesUi
 import com.inmobiliaria.app_ariz.core.favorites.ui.rememberFavorites
 import com.inmobiliaria.app_ariz.core.ui.LightStatusBarIcons
 import com.inmobiliaria.app_ariz.feature.home.R
+import com.inmobiliaria.app_ariz.feature.home.domain.model.WelcomePrompt
 import com.inmobiliaria.app_ariz.feature.home.navigation.HomeDestination
+import com.inmobiliaria.app_ariz.feature.home.ui.component.AccountCtaSection
 import com.inmobiliaria.app_ariz.feature.home.ui.component.CatalogSections
+import com.inmobiliaria.app_ariz.feature.home.ui.component.GrowthBanner
+import com.inmobiliaria.app_ariz.feature.home.ui.component.InvestmentEntrySection
+import com.inmobiliaria.app_ariz.feature.home.ui.component.PromotionsCarousel
+import com.inmobiliaria.app_ariz.feature.home.ui.component.TestimonialsSection
+import com.inmobiliaria.app_ariz.feature.home.ui.component.WelcomeDialog
 import com.inmobiliaria.app_ariz.feature.home.ui.component.CategoryShowcase
 import com.inmobiliaria.app_ariz.feature.home.ui.component.HeroSearchOverlap
 import com.inmobiliaria.app_ariz.feature.home.ui.component.HomeHero
@@ -45,6 +52,8 @@ fun HomeScreen(
     onPropertyClick: (slug: String) -> Unit,
     onProjectClick: (slug: String) -> Unit,
     onLoginRequired: () -> Unit,
+    ecosystemSection: @Composable () -> Unit,
+    canShowWelcome: () -> Boolean,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
@@ -67,6 +76,17 @@ fun HomeScreen(
         }
     }
 
+    state.welcome?.takeIf { canShowWelcome() }?.let { prompt ->
+        WelcomeDialog(
+            prompt = prompt,
+            onAccept = {
+                viewModel.onAction(HomeAction.WelcomeClosed)
+                onNavigate(if (prompt == WelcomePrompt.PROPERTY) HomeDestination.PUBLISH else HomeDestination.JOIN_REWARDS)
+            },
+            onDismiss = { viewModel.onAction(HomeAction.WelcomeClosed) },
+        )
+    }
+
     Scaffold(
         modifier = modifier,
         containerColor = ArizColors.SectionCanvas,
@@ -80,6 +100,7 @@ fun HomeScreen(
             onPropertyClick = onPropertyClick,
             onProjectClick = onProjectClick,
             favorites = favorites,
+            ecosystemSection = ecosystemSection,
             modifier = Modifier.padding(padding),
         )
     }
@@ -95,6 +116,7 @@ fun HomeContent(
     onProjectClick: (slug: String) -> Unit,
     favorites: FavoritesUi,
     modifier: Modifier = Modifier,
+    ecosystemSection: @Composable () -> Unit = {},
 ) {
     Column(
         modifier = modifier
@@ -105,7 +127,7 @@ fun HomeContent(
         // zIndex: el buscador sobresale del hero y debe dibujarse encima de la sección siguiente.
         Box(modifier = Modifier.zIndex(1f)) {
             HomeHero(
-                onClubClick = { onNavigate(HomeDestination.REWARDS) },
+                onClubClick = { onNavigate(HomeDestination.CLUB) },
                 onPropertiesClick = { onNavigate(HomeDestination.SEARCH) },
                 onProjectsClick = { onNavigate(HomeDestination.PROJECTS) },
             )
@@ -118,10 +140,16 @@ fun HomeContent(
             )
         }
 
+        // Como en el web móvil: las promociones vigentes van justo encima de "¿Qué quieres hacer hoy?".
+        val hasPromotions = state.promotions.isNotEmpty()
+        if (hasPromotions) {
+            PromotionsCarousel(state.promotions, Modifier.padding(top = HeroSearchOverlap + 24.dp))
+        }
         CategoryShowcase(
             onCategoryClick = { category -> onNavigate(category.destination) },
-            modifier = Modifier.padding(top = HeroSearchOverlap + 32.dp, bottom = 28.dp),
+            modifier = Modifier.padding(top = if (hasPromotions) 28.dp else HeroSearchOverlap + 32.dp, bottom = 28.dp),
         )
+        // Mismo orden que el inicio del web.
         CatalogSections(
             isLoading = state.isLoading,
             feed = state.feed,
@@ -132,8 +160,17 @@ fun HomeContent(
             favorites = favorites,
             onAllPropertiesClick = { onNavigate(HomeDestination.SEARCH) },
             onAllProjectsClick = { onNavigate(HomeDestination.PROJECTS) },
+            middleSection = ecosystemSection,
         )
         WhyChooseSection()
+        InvestmentEntrySection(onInvestClick = { onNavigate(HomeDestination.INVESTMENTS) })
+        TestimonialsSection()
+        GrowthBanner(onInvestClick = { onNavigate(HomeDestination.INVESTMENTS) })
+        AccountCtaSection(
+            isSignedIn = state.isSignedIn,
+            onRegisterClick = { onNavigate(HomeDestination.REGISTER) },
+            onAboutClick = { onNavigate(HomeDestination.SERVICES) },
+        )
     }
 }
 

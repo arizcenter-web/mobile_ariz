@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Apartment
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Key
@@ -57,6 +58,7 @@ internal enum class HomeCategory(
 ) {
     BUY(R.string.home_category_buy_label, R.string.home_category_buy_subtitle, Icons.Outlined.Home, HomeDestination.SEARCH),
     PROJECTS(R.string.home_category_projects_label, R.string.home_category_projects_subtitle, Icons.Outlined.Apartment, HomeDestination.PROJECTS),
+    SIMULATE(R.string.home_category_simulate_label, R.string.home_category_simulate_subtitle, Icons.Outlined.Calculate, HomeDestination.SIMULATOR),
     INVEST(R.string.home_category_invest_label, R.string.home_category_invest_subtitle, Icons.AutoMirrored.Outlined.TrendingUp, HomeDestination.INVESTMENTS),
     SELL(R.string.home_category_sell_label, R.string.home_category_sell_subtitle, Icons.Outlined.Sell, HomeDestination.SELL),
     BUILD(R.string.home_category_build_label, R.string.home_category_build_subtitle, Icons.Outlined.Construction, HomeDestination.BUILD),
