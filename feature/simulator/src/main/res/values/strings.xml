@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sim_eyebrow">Cotización</string>
+    <string name="sim_title">Simulador de cuotas</string>
+    <string name="sim_subtitle">Calcula tu cuota mensual estimada.</string>
+    <string name="sim_back">Volver</string>
+
+    <string name="sim_price">Precio de la propiedad (S/)</string>
+    <string name="sim_initial">Cuota inicial (S/)</string>
+    <string name="sim_term">Plazo de pago (meses)</string>
+    <string name="sim_interest" formatted="false">Interés anual (%)</string>
+
+    <string name="sim_error_price">Ingresa el precio de la propiedad.</string>
+    <string name="sim_error_initial">Ingresa la cuota inicial (puede ser 0).</string>
+    <string name="sim_error_initial_high">La inicial debe ser menor que el precio.</string>
+    <string name="sim_error_months">Escribe los meses en número entero.</string>
+    <string name="sim_error_interest">Entre 0 y 100.</string>
+
+    <string name="sim_monthly">Cuota mensual estimada</string>
+    <string name="sim_financed">Monto financiado</string>
+    <string name="sim_installments_total">Total de cuotas</string>
+    <string name="sim_total">Total con inicial</string>
+    <string name="sim_empty">—</string>
+
+    <string name="sim_copy">Copiar simulación</string>
+    <string name="sim_copied">Simulación copiada</string>
+    <string name="sim_summary">Simulación de cotización - ARIZ\nPrecio de la propiedad: %1$s\nCuota inicial: %2$s\nPlazo: %3$s meses\nInterés anual: %4$s%%\nCuota mensual estimada: %5$s\nTotal con inicial: %6$s</string>
+    <string name="sim_disclaimer">Simulación referencial con cuotas mensuales iguales; no incluye comisiones, seguros ni gastos. Las condiciones finales se confirman para cada proyecto.</string>
+</resources>
