@@ -12,6 +12,7 @@
     <string name="menu_investments">Inversiones</string>
     <string name="menu_ecosystem">Ecosistema ARIZ</string>
     <string name="menu_info">Información</string>
+    <string name="menu_simulator">Calculadora</string>
     <string name="menu_favorites">Favoritos</string>
     <string name="menu_payments">Mis pagos</string>
     <string name="menu_notices">Avisos</string>

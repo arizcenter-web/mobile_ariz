@@ -27,6 +27,7 @@ class BuildMenuUseCase @Inject constructor() {
                 MenuDestination.INVESTMENTS,
                 MenuDestination.ECOSYSTEM,
                 MenuDestination.INFO,
+                MenuDestination.SIMULATOR,
             ),
         )
         if (role == null) {

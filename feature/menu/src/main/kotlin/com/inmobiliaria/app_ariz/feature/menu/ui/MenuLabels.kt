@@ -3,6 +3,7 @@ package com.inmobiliaria.app_ariz.feature.menu.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Apartment
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.CardGiftcard
 import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -37,6 +38,7 @@ internal fun MenuDestination.icon(): ImageVector = when (this) {
     MenuDestination.PANEL_ADMIN -> Icons.Outlined.AdminPanelSettings
     MenuDestination.ADMIN_PARTNER_PAYMENTS -> Icons.Outlined.ReceiptLong
     MenuDestination.INFO -> Icons.Outlined.Info
+    MenuDestination.SIMULATOR -> Icons.Outlined.Calculate
 }
 
 @Composable
@@ -57,6 +59,7 @@ internal fun MenuDestination.label(): String = stringResource(
         MenuDestination.PANEL_ADMIN -> R.string.menu_panel_admin
         MenuDestination.ADMIN_PARTNER_PAYMENTS -> R.string.menu_admin_partner_payments
         MenuDestination.INFO -> R.string.menu_info
+        MenuDestination.SIMULATOR -> R.string.menu_simulator
     },
 )
 

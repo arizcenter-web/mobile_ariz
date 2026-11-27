@@ -20,6 +20,7 @@ enum class MenuDestination {
     PANEL_ADMIN,
     ADMIN_PARTNER_PAYMENTS,
     INFO,
+    SIMULATOR,
 }
 
 /** Grupos en los que se ordena el menú. */

@@ -18,6 +18,7 @@ class BuildMenuTest {
     fun `sin sesion solo se ofrece lo publico`() {
         val items = destinations(null)
         assertTrue(MenuDestination.PROPERTIES in items)
+        assertTrue("la calculadora es publica", MenuDestination.SIMULATOR in items)
         listOf(MenuDestination.PAYMENTS, MenuDestination.NOTICES, MenuDestination.FAVORITES).forEach {
             assertFalse("$it no debe verse sin sesion", it in items)
         }

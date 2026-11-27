@@ -288,6 +288,7 @@ private fun NavController.openMenuDestination(destination: MenuDestination) {
         MenuDestination.INVESTMENTS -> navigate(InvestmentsRoute)
         MenuDestination.ECOSYSTEM -> navigate(EcosystemRoute)
         MenuDestination.INFO -> navigate(InfoRoute)
+        MenuDestination.SIMULATOR -> navigate(SimulatorRoute)
         MenuDestination.PAYMENTS -> navigate(PaymentsRoute())
         MenuDestination.NOTICES -> navigate(NoticesRoute)
         MenuDestination.PANEL_CUSTOMER -> navigate(CustomerRoute)
