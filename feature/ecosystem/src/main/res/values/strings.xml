@@ -69,4 +69,8 @@
     <string name="eco_leave_text">Ya escribiste datos de tu negocio. Si sales ahora, se perderán y tendrás que empezar de nuevo.</string>
     <string name="eco_leave_confirm">Salir sin enviar</string>
     <string name="eco_leave_stay">Seguir aquí</string>
+
+    <string name="eco_carousel_title">Un mundo de oportunidades ARIZ</string>
+    <string name="eco_carousel_subtitle">Soluciones que conectan personas, propiedades, negocios e inversiones</string>
+    <string name="eco_carousel_more">DESCUBRIR MÁS →</string>
 </resources>

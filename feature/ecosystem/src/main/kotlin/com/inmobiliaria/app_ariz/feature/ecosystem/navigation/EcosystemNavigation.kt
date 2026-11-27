@@ -16,6 +16,9 @@ data object EcosystemRoute
 @Serializable
 internal data class EcosystemServiceRoute(val slug: String)
 
+/** Abre la página de un servicio desde fuera de la feature (ARIZ Club no la usa: tiene su propia pantalla). */
+fun NavController.navigateToEcosystemService(slug: String) = navigate(EcosystemServiceRoute(slug))
+
 /**
  * Punto de entrada público de la feature. Las salidas a otras pantallas las resuelve `:app`:
  * [onClubClick] (ARIZ Club tiene su propia pantalla), [onContactClick], [onLoginRequired] y [onSendProofClick]
