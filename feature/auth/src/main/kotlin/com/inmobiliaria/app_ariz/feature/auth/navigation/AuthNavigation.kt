@@ -35,6 +35,12 @@ internal data class ResetPasswordRoute(val token: String)
 
 private val resetPasswordLink = "https://${BuildConfig.WEB_HOST}/reset-password"
 
+/** Abre directamente el registro de cliente; "atrás" vuelve al inicio de sesión. */
+fun NavController.navigateToRegister() {
+    navigate(AuthRoute)
+    navigate(RegisterRoute)
+}
+
 /**
  * Registra login, registro (cliente y profesional), recuperación y restablecimiento de contraseña.
  *
