@@ -59,6 +59,7 @@ features no se conocen entre sí. La campana de avisos la dibuja `:app` en la ca
 (`/panel/client/payments`...) los traduce `noticeTarget` en `:app`.
 
 **ARIZ Club** (`feature:club`) son las membresías vitalicias (planes que el equipo administra, formulario de solicitud con las reglas del web y los proyectos de ARIZ para declarar la compra); **Ariz Rewards** es el programa de puntos y canjes (`feature:rewards`). El menú los separa.
+n**Simulador** (`feature:simulator`): cálculo puro en `domain/` y una pantalla; sin datos que cargar no necesita ViewModel. Es referencial: si cambia la fórmula, cambiarla también en el web (`features/quote-simulator`).
 
 **Datos de pago**: `PaymentInstructions` (`core:common`) trae el celular de Yape/Plin y la cuenta de ARIZ desde las propiedades de Gradle `arizPaymentYapePlin`, `arizPaymentBankName`, `arizPaymentBankAccount`, `arizPaymentBankCci` y `arizPaymentAccountHolder`; `PaymentInstructionsCard` (`core:ui`) los muestra donde la persona va a pagar. Sin configurar, pide contactar a ARIZ.
 

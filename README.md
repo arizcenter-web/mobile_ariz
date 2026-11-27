@@ -77,6 +77,9 @@ Club (puntos y canjes), inversiones con calculadora, cuenta, contacto, Libro de 
   campañas, reclamos, inversiones y exportaciones a Excel y PDF.
 
 **Menú y pagos:** la pestaña **Cuenta** muestra tu perfil, los accesos en cuadrícula según el rol y «Cerrar sesión». El cliente tiene **Mis pagos** con dos secciones: **Mi membresía** (ARIZ Club, Business e Impulsa con su comprobante, y la vigencia y mensualidades de sus empresas) y **Mis lotes** (cuotas por pagar, envío de boletas, recibos y proformas en PDF, vinculación de la cuenta con el DNI). Además tiene **Avisos** (campana con contador).
+n**Inicio:** tiene las mismas secciones que el web, incluido el carrusel de promociones vigentes (se administra en el panel web, sin sacar otra versión de la app), y, cada vez que se abre, los dos avisos de bienvenida (publicar propiedad y Ariz Rewards). Los textos e imágenes van dentro de la app, igual que en el web van en el código: cambiarlos requiere una versión nueva.
+
+**Simulador de cuotas** (`feature:simulator`): desde «¿Qué quieres hacer hoy?», sin iniciar sesión; calcula la cuota mensual estimada con el precio, la inicial, el plazo y el interés anual. Se calcula en el teléfono, igual que en la web (`/simulador`).
 El administrador revisa los comprobantes de aliadas en **Pagos de aliados** (aprobar con 1, 3, 6 o 12 meses, o rechazar con motivo), las membresías ARIZ (Business, Impulsa y Club), las solicitudes de Club, los tipos de membresía de Club, los precios y prefijos de los programas ARIZ, el historial de pagos, las empresas aliadas y las vinculaciones de cuentas con el CRM.
 
 **ARIZ Club** muestra las membresías vitalicias y permite solicitarlas con el formulario completo; **Ariz Rewards** es el programa de puntos y canjes.
