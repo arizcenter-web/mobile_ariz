@@ -70,6 +70,7 @@ dependencies {
     implementation(project(":feature:payments"))
     implementation(project(":feature:notifications"))
     implementation(project(":feature:menu"))
+    implementation(project(":feature:simulator"))
     implementation(project(":feature:ecosystem"))
     implementation(project(":feature:club"))
 

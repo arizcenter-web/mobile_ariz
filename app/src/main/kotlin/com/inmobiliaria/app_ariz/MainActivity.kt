@@ -13,7 +13,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -23,6 +25,10 @@ import com.inmobiliaria.app_ariz.navigation.ArizApp
 import com.inmobiliaria.app_ariz.navigation.ArizSplash
 import com.inmobiliaria.app_ariz.navigation.MainViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+
+/** Lo que tarda en desvanecerse la bienvenida animada. */
+private const val SplashFadeMillis = 450
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -39,10 +45,18 @@ class MainActivity : ComponentActivity() {
             ArizTheme {
                 var showSplash by rememberSaveable { mutableStateOf(coldStart) }
                 val session by viewModel.sessionState.collectAsStateWithLifecycle()
+                // La bienvenida terminó y ya no se ve: recién entonces pueden salir ventanas encima de la app.
+                var introFinished by remember { mutableStateOf(false) }
+                LaunchedEffect(showSplash) {
+                    if (!showSplash) {
+                        delay(SplashFadeMillis.toLong())
+                        introFinished = true
+                    }
+                }
                 Box(Modifier.fillMaxSize()) {
                     // La app se arma debajo mientras la bienvenida está arriba, así al terminar ya está lista.
-                    ArizApp(viewModel = viewModel)
-                    AnimatedVisibility(visible = showSplash, exit = fadeOut(tween(450))) {
+                    ArizApp(introFinished = introFinished, viewModel = viewModel)
+                    AnimatedVisibility(visible = showSplash, exit = fadeOut(tween(SplashFadeMillis))) {
                         ArizSplash(ready = session !is SessionState.Restoring, onFinished = { showSplash = false })
                     }
                 }

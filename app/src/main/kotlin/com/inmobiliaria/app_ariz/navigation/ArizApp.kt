@@ -14,6 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -33,10 +37,13 @@ import com.inmobiliaria.app_ariz.feature.agents.navigation.AgentProfileRoute
 import com.inmobiliaria.app_ariz.feature.agents.navigation.agentsScreen
 import com.inmobiliaria.app_ariz.feature.auth.navigation.AuthRoute
 import com.inmobiliaria.app_ariz.feature.auth.navigation.authGraph
+import com.inmobiliaria.app_ariz.feature.auth.navigation.navigateToRegister
 import com.inmobiliaria.app_ariz.feature.club.navigation.ClubRoute
 import com.inmobiliaria.app_ariz.feature.club.navigation.clubScreen
 import com.inmobiliaria.app_ariz.feature.ecosystem.navigation.EcosystemRoute
 import com.inmobiliaria.app_ariz.feature.ecosystem.navigation.ecosystemScreen
+import com.inmobiliaria.app_ariz.feature.ecosystem.navigation.navigateToEcosystemService
+import com.inmobiliaria.app_ariz.feature.ecosystem.ui.EcosystemCarousel
 import com.inmobiliaria.app_ariz.feature.favorites.navigation.FavoritesRoute
 import com.inmobiliaria.app_ariz.feature.favorites.navigation.favoritesScreen
 import com.inmobiliaria.app_ariz.feature.home.navigation.HomeDestination
@@ -74,8 +81,12 @@ import com.inmobiliaria.app_ariz.feature.projects.navigation.ProjectsRoute
 import com.inmobiliaria.app_ariz.feature.projects.navigation.projectsScreen
 import com.inmobiliaria.app_ariz.feature.rewards.navigation.RewardsRoute
 import com.inmobiliaria.app_ariz.feature.rewards.navigation.rewardsScreen
+import com.inmobiliaria.app_ariz.feature.rewards.ui.referral.ReferralFormSheet
+import com.inmobiliaria.app_ariz.core.session.SessionState
 import com.inmobiliaria.app_ariz.feature.search.navigation.SearchRoute
 import com.inmobiliaria.app_ariz.feature.search.navigation.searchScreen
+import com.inmobiliaria.app_ariz.feature.simulator.navigation.SimulatorRoute
+import com.inmobiliaria.app_ariz.feature.simulator.navigation.simulatorScreen
 import kotlin.reflect.KClass
 
 private data class TopLevelDestination(
@@ -97,10 +108,15 @@ private val topLevelDestinations = listOf(
  * (`xxxScreen()`); aqui no se importa nada interno de las features.
  */
 @Composable
-fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
+fun ArizApp(introFinished: Boolean, viewModel: MainViewModel = hiltViewModel()) {
+    // Se lee desde dentro del destino: el grafo no se reconstruye al cambiar.
+    val isIntroFinished by rememberUpdatedState(introFinished)
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
+    // "Únete a Ariz Rewards" del aviso de bienvenida: el formulario se abre sobre el inicio, como en el web.
+    var showReferralForm by rememberSaveable { mutableStateOf(false) }
+    if (showReferralForm) ReferralFormSheet(referrer = null, onDismiss = { showReferralForm = false })
 
     LaunchedEffect(Unit) {
         viewModel.sessionExpired.collect {
@@ -149,14 +165,28 @@ fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
                         HomeDestination.SEARCH -> navController.navigateToTopLevel(SearchRoute)
                         HomeDestination.PROJECTS -> navController.navigate(ProjectsRoute)
                         HomeDestination.SELL -> navController.navigate(AuthRoute)
-                        HomeDestination.REWARDS -> navController.navigate(RewardsRoute())
+                        HomeDestination.CLUB -> navController.navigate(ClubRoute)
                         HomeDestination.INVESTMENTS -> navController.navigate(InvestmentsRoute)
                         HomeDestination.BUILD -> navController.navigate(InfoPageRoute(InfoPage.BUILD))
+                        HomeDestination.SIMULATOR -> navController.navigate(SimulatorRoute)
+                        HomeDestination.REGISTER -> navController.navigateToRegister()
+                        HomeDestination.SERVICES -> navController.navigate(InfoPageRoute(InfoPage.SERVICES))
+                        HomeDestination.PUBLISH ->
+                            if (viewModel.sessionState.value is SessionState.SignedIn) navController.navigate(OwnerPropertyFormRoute()) else openLogin()
+                        HomeDestination.JOIN_REWARDS -> showReferralForm = true
                     }
                 },
                 onPropertyClick = openProperty,
                 onProjectClick = openProject,
                 onLoginRequired = openLogin,
+                canShowWelcome = { isIntroFinished },
+                ecosystemSection = {
+                    EcosystemCarousel(
+                        onServiceClick = { service ->
+                            if (service.isClub) navController.navigate(ClubRoute) else navController.navigateToEcosystemService(service.slug)
+                        },
+                    )
+                },
             )
             searchScreen(onPropertyClick = openProperty, onLoginRequired = openLogin)
             favoritesScreen(
@@ -177,8 +207,8 @@ fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
             )
             ecosystemScreen(
                 navController = navController,
-                onClubClick = { navController.navigate(RewardsRoute()) },
-                onContactClick = { navController.navigate(InfoRoute) },
+                onClubClick = { navController.navigate(ClubRoute) },
+                onContactClick = { navController.navigate(InfoPageRoute(InfoPage.CONTACT)) },
                 onLoginRequired = openLogin,
                 onSendProofClick = { navController.navigate(PaymentsRoute(PaymentsTab.MEMBERSHIP)) },
             )
@@ -224,6 +254,7 @@ fun ArizApp(viewModel: MainViewModel = hiltViewModel()) {
                 onLoginRequired = openLogin,
             )
             rewardsScreen(onBackClick = { navController.popBackStack() })
+            simulatorScreen(onBackClick = { navController.popBackStack() })
             infoScreen(
                 onBackClick = { navController.popBackStack() },
                 onPageClick = { page -> navController.navigate(InfoPageRoute(page)) },
