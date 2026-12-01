@@ -14,13 +14,13 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 
-private fun JsonObject.text(key: String): String = (get(key) as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content.orEmpty()
+internal fun JsonObject.text(key: String): String = (get(key) as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content.orEmpty()
 
-private fun JsonObject.num(key: String): Double = (get(key) as? JsonPrimitive)?.content?.toDoubleOrNull() ?: 0.0
+internal fun JsonObject.num(key: String): Double = (get(key) as? JsonPrimitive)?.content?.toDoubleOrNull() ?: 0.0
 
 private fun JsonObject.flag(key: String, default: Boolean = false): Boolean = (get(key) as? JsonPrimitive)?.booleanOrNull ?: default
 
-private fun JsonObject.objects(key: String): List<JsonObject> = (get(key) as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
+internal fun JsonObject.objects(key: String): List<JsonObject> = (get(key) as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
 
 private fun JsonObject.points(): List<PlanPoint> = objects("path").mapNotNull { p ->
     val lat = (p["lat"] as? JsonPrimitive)?.content?.toDoubleOrNull()
@@ -49,6 +49,7 @@ internal fun JsonObject.toPublicPlan(): PublicPlan {
         } else emptyList(),
         zones = objects("zones").map { PlanZoneView(it.text("kind"), it.text("name"), it.points()) },
         overlay = overlay,
+        apartmentOverview = (get("apartmentOverview") as? JsonObject)?.toApartmentOverview(),
     )
 }
 
