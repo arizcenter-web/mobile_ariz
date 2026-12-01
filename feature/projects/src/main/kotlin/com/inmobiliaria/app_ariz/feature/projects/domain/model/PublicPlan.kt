@@ -57,6 +57,8 @@ data class PublicPlan(
     val apartments: List<PublicPlanApartment>,
     val zones: List<PlanZoneView>,
     val overlay: PlanOverlay?,
+    /** Plano de departamentos dibujado en el CRM; cuando llega, reemplaza a la lista y al mapa. */
+    val apartmentOverview: ApartmentOverview? = null,
 ) {
     val hasMap: Boolean get() = !isApartments && lots.any { it.path.size >= 3 }
 }
