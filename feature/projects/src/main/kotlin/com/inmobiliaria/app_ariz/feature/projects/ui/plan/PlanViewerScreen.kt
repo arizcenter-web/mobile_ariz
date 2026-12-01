@@ -130,6 +130,12 @@ private fun PlanContent(
     onMap: () -> Unit,
     onLock: () -> Unit,
 ) {
+    val overview = plan.apartmentOverview
+    if (overview != null) {
+        ApartmentOverviewContent(overview, plan.currency)
+        TextButton(onClick = onLock) { Text(stringResource(R.string.projects_plan_lock)) }
+        return
+    }
     val statuses = if (plan.isApartments) plan.apartments.map { it.status }.distinct() else plan.lots.map { it.status.name }.distinct()
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = state.filter == null, onClick = { onFilter(null) }, label = { Text(stringResource(R.string.projects_plan_all)) })
