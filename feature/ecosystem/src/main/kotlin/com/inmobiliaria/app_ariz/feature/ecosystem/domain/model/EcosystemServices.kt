@@ -17,6 +17,16 @@ object EcosystemServices {
             details = null,
         ),
         EcosystemService(
+            slug = EcosystemService.ArclubSlug,
+            name = "ARCLUB",
+            description = Arclub.Statement,
+            headline = null,
+            accent = 0xFFE0B13A,
+            imagePath = "/arizclub/arclub.png",
+            acceptsPartners = false,
+            details = null,
+        ),
+        EcosystemService(
             slug = "business",
             name = "ARIZ BUSINESS",
             description = "Negocios de construcción, hoteles y ferreterías con precios y promociones para nuestros clientes.",

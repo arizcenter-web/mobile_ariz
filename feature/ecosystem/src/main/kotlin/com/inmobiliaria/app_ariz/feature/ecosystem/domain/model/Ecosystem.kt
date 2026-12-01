@@ -31,6 +31,9 @@ data class EcosystemService(
 
     companion object {
         const val ClubSlug = "club"
+
+        /** ARCLUB (el club social de Tumbes) también tiene su propia página. */
+        const val ArclubSlug = "arclub"
     }
 }
 

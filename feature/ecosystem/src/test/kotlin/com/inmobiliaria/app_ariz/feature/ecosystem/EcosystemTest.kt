@@ -128,6 +128,8 @@ class EcosystemTest {
         assertTrue(EcosystemServices.bySlug("club")!!.isClub)
         assertFalse(EcosystemServices.bySlug("business")!!.isClub)
         assertNull(EcosystemServices.bySlug("otro"))
+        // Como en el web: ARCLUB va justo después de ARIZ Club.
+        assertEquals(listOf("club", "arclub"), EcosystemServices.All.take(2).map { it.slug })
         assertEquals(EcosystemServices.All.size, EcosystemServices.All.map { it.slug }.toSet().size)
     }
 

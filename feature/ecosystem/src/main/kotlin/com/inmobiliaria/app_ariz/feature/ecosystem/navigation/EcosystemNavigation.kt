@@ -4,6 +4,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.inmobiliaria.app_ariz.feature.ecosystem.domain.model.EcosystemService
+import com.inmobiliaria.app_ariz.feature.ecosystem.ui.arclub.ArclubScreen
 import com.inmobiliaria.app_ariz.feature.ecosystem.ui.hub.HubScreen
 import com.inmobiliaria.app_ariz.feature.ecosystem.ui.service.ServiceScreen
 import kotlinx.serialization.Serializable
@@ -12,12 +14,18 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object EcosystemRoute
 
+/** ARCLUB, el club social: tiene su propia página. */
+@Serializable
+internal data object ArclubRoute
+
 /** Página de un servicio (`slug`: `business`, `impulsa`, `capital`...). */
 @Serializable
 internal data class EcosystemServiceRoute(val slug: String)
 
 /** Abre la página de un servicio desde fuera de la feature (ARIZ Club no la usa: tiene su propia pantalla). */
-fun NavController.navigateToEcosystemService(slug: String) = navigate(EcosystemServiceRoute(slug))
+fun NavController.navigateToEcosystemService(slug: String) {
+    if (slug == EcosystemService.ArclubSlug) navigate(ArclubRoute) else navigate(EcosystemServiceRoute(slug))
+}
 
 /**
  * Punto de entrada público de la feature. Las salidas a otras pantallas las resuelve `:app`:
@@ -35,9 +43,12 @@ fun NavGraphBuilder.ecosystemScreen(
     composable<EcosystemRoute> {
         HubScreen(
             onBackClick = { navController.popBackStack() },
-            onServiceClick = { service -> if (service.isClub) onClubClick() else navController.navigate(EcosystemServiceRoute(service.slug)) },
+            onServiceClick = { service -> if (service.isClub) onClubClick() else navController.navigateToEcosystemService(service.slug) },
             modifier = modifier,
         )
+    }
+    composable<ArclubRoute> {
+        ArclubScreen(onBackClick = { navController.popBackStack() }, modifier = modifier)
     }
     composable<EcosystemServiceRoute> {
         ServiceScreen(
