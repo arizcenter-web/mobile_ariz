@@ -70,6 +70,30 @@
     <string name="eco_leave_confirm">Salir sin enviar</string>
     <string name="eco_leave_stay">Seguir aquí</string>
 
+    <!-- ARCLUB -->
+    <string name="arclub_venue">ARCLUB Tumbes</string>
+    <string name="arclub_hero_description">Terraza con piscina frente al mar al atardecer</string>
+    <string name="arclub_message">Hola, quiero conocer %1$s y recibir más información.</string>
+    <string name="arclub_know">Quiero conocer ARCLUB</string>
+    <string name="arclub_see_experiences">Ver las experiencias →</string>
+    <string name="arclub_experiences_eyebrow">Un solo club, tres experiencias</string>
+    <string name="arclub_experiences_title">Vive cada experiencia</string>
+    <string name="arclub_ask">Pedir información</string>
+    <string name="arclub_detail_eyebrow">Detalle de la sede</string>
+    <string name="arclub_detail_title">Servicios y contacto</string>
+    <string name="arclub_detail_text">Conoce las actividades, comodidades y canales de atención de ARCLUB Tumbes.</string>
+    <string name="arclub_activities_eyebrow">Actividades</string>
+    <string name="arclub_activities_title">Deportes y recreación</string>
+    <string name="arclub_comfort_eyebrow">Comodidades</string>
+    <string name="arclub_comfort_title">Comodidad y bienestar</string>
+    <string name="arclub_contact_eyebrow">Contacto rápido</string>
+    <string name="arclub_contact_title">¿Necesitas más información?</string>
+    <string name="arclub_contact_text">Comunícate directamente con el equipo de ARIZ y conoce cómo formar parte.</string>
+    <string name="arclub_contact_button">Más información por WhatsApp</string>
+    <string name="arclub_closing_title">El primero en Tumbes y el primero de una cadena.</string>
+    <string name="arclub_closing_text">ARCLUB nace en Tumbes: la primera sede de Tumbes y la primera de una cadena de clubes que llevará esta forma de vivir a más ciudades. Toda la información de esta página corresponde a la sede Tumbes.</string>
+    <string name="arclub_advisor">Hablar con un asesor</string>
+
     <string name="eco_carousel_title">Un mundo de oportunidades ARIZ</string>
     <string name="eco_carousel_subtitle">Soluciones que conectan personas, propiedades, negocios e inversiones</string>
     <string name="eco_carousel_more">DESCUBRIR MÁS →</string>
