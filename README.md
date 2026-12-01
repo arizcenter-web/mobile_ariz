@@ -65,7 +65,7 @@ arizMapsApiKey=TU_CLAVE
 ## Qué incluye
 
 **Público:** autenticación completa, Inicio, Buscar con filtros, detalle de propiedad (aviso de precio y consulta),
-proyectos (directorio, detalle, mapa y plano con código de acceso y fichas PDF), favoritos, perfil del agente, Ariz
+proyectos (directorio, detalle, mapa y plano con código de acceso y fichas PDF, y plano de departamentos del CRM), favoritos, perfil del agente, Ariz
 Club (puntos y canjes), inversiones con calculadora, cuenta, contacto, Libro de Reclamaciones y páginas informativas.
 
 **Paneles** (Cuenta → "Mi panel", según el rol):
@@ -84,7 +84,7 @@ El administrador revisa los comprobantes de aliadas en **Pagos de aliados** (apr
 
 **ARIZ Club** muestra las membresías vitalicias y permite solicitarlas con el formulario completo; **Ariz Rewards** es el programa de puntos y canjes.
 
-El **Ecosistema ARIZ** (Business, Impulsa, Manager Estate, Capital, Plus) muestra cada servicio; en Business e Impulsa se ven las empresas aliadas y se puede suscribir un negocio.
+El **Ecosistema ARIZ** (ARCLUB, Business, Impulsa, Manager Estate, Capital, Plus) muestra cada servicio; ARCLUB tiene su propia página con las experiencias y contacto por WhatsApp, y en Business e Impulsa se ven las empresas aliadas y se puede suscribir un negocio.
 
 Todo con el diseño y los textos de la web.
 
