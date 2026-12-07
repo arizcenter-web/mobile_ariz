@@ -11,17 +11,27 @@ android {
         buildConfig = true
     }
 
-    // URL del backend para release. Se pasa con -ParizApiBaseUrl=https://api.ariz.pe/ (debe terminar en "/").
-    // Sin el parámetro usa el backend de producción (Nginx quita /api antes de llegar a Nest).
-    val releaseApiBaseUrl = providers.gradleProperty("arizApiBaseUrl").orElse("https://arizinmobiliaria.com/api/").get()
+    // URL del backend de producción.
+    val releaseApiBaseUrl = providers
+        .gradleProperty("arizApiBaseUrl")
+        .orElse("https://arizinmobiliaria.com/api/")
+        .get()
 
     buildTypes {
-        // 10.0.2.2 = localhost de la maquina host desde el emulador. El backend escucha en :4000 (sin prefijo /api).
         debug {
-            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:4000/\"")
+            buildConfigField(
+                "String",
+                "API_BASE_URL",
+                "\"$releaseApiBaseUrl\""
+            )
         }
+
         release {
-            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
+            buildConfigField(
+                "String",
+                "API_BASE_URL",
+                "\"$releaseApiBaseUrl\""
+            )
         }
     }
 }
