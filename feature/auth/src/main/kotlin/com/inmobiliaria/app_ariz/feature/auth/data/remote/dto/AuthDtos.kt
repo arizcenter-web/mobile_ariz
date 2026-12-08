@@ -48,6 +48,7 @@ data class RegisterProfessionalRequestDto(
     val socialLinks: String? = null,
     val password: String,
     val acceptTerms: Boolean,
+    val isArizAgent: Boolean? = null,
 )
 
 @Serializable
