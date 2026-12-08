@@ -7,7 +7,7 @@ package com.inmobiliaria.app_ariz.feature.menu.domain.model
 enum class MenuDestination {
     PROPERTIES,
     PROJECTS,
-    MAP,
+    MAP, ADVISORS,
     CLUB,
     REWARDS,
     INVESTMENTS,

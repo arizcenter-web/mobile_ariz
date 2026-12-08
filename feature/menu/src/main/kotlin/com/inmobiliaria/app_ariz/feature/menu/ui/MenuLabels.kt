@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -27,6 +28,7 @@ internal fun MenuDestination.icon(): ImageVector = when (this) {
     MenuDestination.PROPERTIES -> Icons.Outlined.Home
     MenuDestination.PROJECTS -> Icons.Outlined.Apartment
     MenuDestination.MAP -> Icons.Outlined.Map
+    MenuDestination.ADVISORS -> Icons.Outlined.SupportAgent
     MenuDestination.CLUB -> Icons.Outlined.WorkspacePremium
     MenuDestination.REWARDS -> Icons.Outlined.CardGiftcard
     MenuDestination.INVESTMENTS -> Icons.Outlined.TrendingUp
@@ -47,6 +49,7 @@ internal fun MenuDestination.label(): String = stringResource(
         MenuDestination.PROPERTIES -> R.string.menu_properties
         MenuDestination.PROJECTS -> R.string.menu_projects
         MenuDestination.MAP -> R.string.menu_map
+        MenuDestination.ADVISORS -> R.string.menu_advisors
         MenuDestination.CLUB -> R.string.menu_club
         MenuDestination.REWARDS -> R.string.menu_rewards
         MenuDestination.INVESTMENTS -> R.string.menu_investments

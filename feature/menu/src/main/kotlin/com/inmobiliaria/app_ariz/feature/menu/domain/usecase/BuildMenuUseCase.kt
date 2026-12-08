@@ -22,6 +22,7 @@ class BuildMenuUseCase @Inject constructor() {
                 MenuDestination.PROPERTIES,
                 MenuDestination.PROJECTS,
                 MenuDestination.MAP,
+                MenuDestination.ADVISORS,
                 MenuDestination.CLUB,
                 MenuDestination.REWARDS,
                 MenuDestination.INVESTMENTS,
