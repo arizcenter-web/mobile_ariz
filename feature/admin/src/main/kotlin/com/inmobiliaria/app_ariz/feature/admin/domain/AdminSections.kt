@@ -261,10 +261,21 @@ object AdminSections {
                 AdminDetailSpec("Teléfono", listOf("user.phone")),
                 AdminDetailSpec("Ciudad", listOf("city")),
                 AdminDetailSpec("RUC", listOf("ruc")),
+                AdminDetailSpec("Código de asesor", listOf("agentCode")),
             ),
             actions = listOf(
                 AdminAction("Aprobar", HttpVerb.PATCH, "admin/professionals/{id}/status", ActionBody(mapOf("status" to "APPROVED")), appliesTo = setOf("PENDING", "REJECTED")),
                 AdminAction("Rechazar", HttpVerb.PATCH, "admin/professionals/{id}/status", ActionBody(mapOf("status" to "REJECTED")), appliesTo = setOf("PENDING", "APPROVED")),
+                AdminAction(
+                    "Marcar agente Ariz", HttpVerb.PATCH, "admin/professionals/{id}/ariz-agent",
+                    ActionBody(flags = mapOf("isArizAgent" to true)),
+                    requires = mapOf("type" to "INDEPENDENT_AGENT", "isArizAgent" to "false"),
+                ),
+                AdminAction(
+                    "Pasar a asesor externo", HttpVerb.PATCH, "admin/professionals/{id}/ariz-agent",
+                    ActionBody(flags = mapOf("isArizAgent" to false)),
+                    requires = mapOf("type" to "INDEPENDENT_AGENT", "isArizAgent" to "true"),
+                ),
                 delete("admin/professionals/{id}"),
             ),
             filters = listOf(
