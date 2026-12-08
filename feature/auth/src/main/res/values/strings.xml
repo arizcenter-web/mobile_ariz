@@ -80,4 +80,5 @@
     <string name="auth_error_weak_password">Entre 8 y 72 caracteres, con letras y números</string>
     <string name="auth_error_passwords_mismatch">Las contraseñas no coinciden</string>
     <string name="auth_error_terms">Debes aceptar los términos y condiciones</string>
+    <string name="auth_professional_ariz_agent">Soy agente Ariz. Si lo marcas, tu código de asesor será APCOD_ sin EX; si no, aparecerás como asesor externo (EX).</string>
 </resources>

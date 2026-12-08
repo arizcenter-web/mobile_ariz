@@ -102,6 +102,17 @@ fun RegisterProfessionalContent(
             )
         }
 
+        if (state.type.isPerson) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(
+                    checked = state.isArizAgent,
+                    onCheckedChange = { onAction(RegisterProfessionalAction.ArizAgentChanged(it)) },
+                    enabled = !state.isLoading,
+                )
+                Text(stringResource(R.string.auth_professional_ariz_agent))
+            }
+        }
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(
                 checked = state.acceptTerms,
