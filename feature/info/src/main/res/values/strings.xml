@@ -300,4 +300,29 @@
     <string name="info_terms_11_title">11. Cambios en los términos</string>
     <string name="info_terms_11_p1">Ariz Inmobiliaria puede modificar estos términos y condiciones cuando lo considere necesario. La versión vigente será la publicada en esta página.</string>
     <string name="info_terms_11_p2">El uso continuo de la plataforma después de una actualización implica la aceptación de los cambios realizados.</string>
+    <string name="info_page_privacy">Política de privacidad</string>
+    <string name="info_privacy_eyebrow">PRIVACIDAD</string>
+    <string name="info_privacy_title">Política de privacidad de Ariz Proyectos</string>
+    <string name="info_privacy_updated">Actualizada el 4 de diciembre de 2026</string>
+    <string name="info_privacy_delete_action">Solicitar eliminación de mi cuenta</string>
+    <string name="info_privacy_email" translatable="false">arizinmobiliaria@gmail.com</string>
+    <string name="info_privacy_delete_subject">Eliminar mi cuenta de Ariz Proyectos</string>
+    <string name="info_privacy_1_title">Responsable del tratamiento</string>
+    <string name="info_privacy_1_p1">ARIZ GROUP SOCIEDAD ANÓNIMA CERRADA (Ariz Proyectos), RUC 20609623552, con domicilio en Jr. Huáscar N.º 310, Int. 01, Centro, Tumbes, Perú, es responsable del tratamiento de los datos personales de su sitio web y de los servicios de Ariz Proyectos que se usan desde la aplicación. Puedes contactarnos en arizinmobiliaria@gmail.com.</string>
+    <string name="info_privacy_2_title">Qué datos tratamos y para qué</string>
+    <string name="info_privacy_2_p1">• Nombre, correo, teléfono y credenciales para crear, autenticar y administrar tu cuenta. Si eliges iniciar sesión con Google, usamos Firebase Authentication para identificarte con los datos de perfil que autorices, como nombre, correo y foto.</string>
+    <string name="info_privacy_2_p2">• Datos de contacto, consultas, preferencias, favoritos y alertas para responderte, coordinar visitas y prestar los servicios que solicites.</string>
+    <string name="info_privacy_2_p3">• Datos de identificación, domicilio, información profesional, fotografías, documentos y comprobantes que aportes, según el trámite, para evaluar perfiles, gestionar publicaciones, membresías, pagos, referidos o reclamaciones.</string>
+    <string name="info_privacy_2_p4">• Datos técnicos de conexión, como dirección IP, y datos de sesión para operar el servicio, proteger las cuentas y diagnosticar incidencias. En la web utilizamos cookies de sesión para mantener el acceso a tu cuenta.</string>
+    <string name="info_privacy_2_p5">Los campos obligatorios son necesarios para gestionar la función o el trámite correspondiente. Puedes omitir los campos opcionales. El tratamiento se basa en tu consentimiento cuando corresponde, en la ejecución del servicio solicitado y en las obligaciones legales aplicables. Las comunicaciones publicitarias requieren tu consentimiento previo y puedes revocarlo en cualquier momento.</string>
+    <string name="info_privacy_3_title">Almacenamiento, destinatarios y transferencias</string>
+    <string name="info_privacy_3_p1">Guardamos los datos en los bancos de datos de Ariz que corresponden a cuentas, solicitudes y operaciones inmobiliarias. Pueden acceder el personal autorizado de Ariz, sus proveedores de alojamiento, Google Firebase para autenticación y Cloudinary para almacenamiento de archivos e imágenes. Estos servicios pueden tratar datos fuera del Perú, con las garantías exigidas por la normativa peruana. La información que decidas incluir en una publicación visible al público podrá ser consultada por visitantes. Si solicitas información sobre un inmueble, el asesor o responsable del anuncio puede recibir los datos necesarios para atenderte. También podemos entregar información a las autoridades cuando exista una obligación legal.</string>
+    <string name="info_privacy_4_title">Seguridad y conservación</string>
+    <string name="info_privacy_4_p1">Usamos conexiones cifradas y controles de acceso. Conservamos los datos de cuenta mientras esté activa y los de cada solicitud u operación mientras sean necesarios para atenderla y cumplir las obligaciones aplicables. Podemos conservar información indispensable para obligaciones legales, contables o tributarias, la atención de controversias o la prevención de fraude durante el periodo aplicable a cada finalidad. Al terminar ese periodo, corresponde suprimir o anonimizar los datos.</string>
+    <string name="info_privacy_5_title">Cómo solicitar la eliminación de tu cuenta y tus datos</string>
+    <string name="info_privacy_5_p1">Envía un correo a arizinmobiliaria@gmail.com con el asunto «Eliminar mi cuenta de Ariz Proyectos». Indica el correo asociado a la cuenta y solicita su cierre y la supresión de los datos asociados. Puedes enviar la solicitud aunque ya no puedas acceder a tu cuenta. Podremos pedirte que verifiques tu identidad antes de tramitarla. Si corresponde conservar algún dato, te informaremos el motivo.</string>
+    <string name="info_privacy_6_title">Tus derechos sobre tus datos</string>
+    <string name="info_privacy_6_p1">Puedes solicitar información, acceso, rectificación, cancelación u oposición, revocar tu consentimiento y solicitar la portabilidad cuando corresponda. Escribe a arizinmobiliaria@gmail.com o presenta tu solicitud en el domicilio indicado. Incluye tu nombre, el derecho que deseas ejercer y un medio para responderte. Te atenderemos en los plazos legales. Si consideras que tus derechos han sido vulnerados, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Perú.</string>
+    <string name="info_privacy_7_title">Marco legal</string>
+    <string name="info_privacy_7_p1">Esta política se rige por la Ley N.º 29733, Ley de Protección de Datos Personales, y su Reglamento, aprobado por Decreto Supremo N.º 016-2024-JUS. La versión vigente se publica en esta página.</string>
 </resources>
