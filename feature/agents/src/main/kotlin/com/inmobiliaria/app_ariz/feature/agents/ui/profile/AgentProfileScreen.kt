@@ -6,6 +6,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -39,6 +41,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -202,6 +207,7 @@ private fun ProfileBody(profile: AgentProfile, onPropertyClick: (String) -> Unit
 }
 
 /** Cabecera azul: insignias, nombre, rol y zona, y las cifras (propiedades, zona y WhatsApp). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Hero(profile: AgentProfile) {
     Column(
@@ -221,9 +227,18 @@ private fun Hero(profile: AgentProfile) {
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
                 color = ArizColors.OnAccent,
             )
+            profile.avatarUrl?.let { url ->
+                AsyncImage(
+                    model = url,
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize().clip(CircleShape),
+                    contentScale = ContentScale.Crop,
+                )
+            }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Badge(stringResource(R.string.agents_badge_advertiser))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Badge(stringResource(if (profile.isArizAgent) R.string.agents_badge_ariz else R.string.agents_badge_external))
+            profile.code?.let { Badge(stringResource(R.string.agents_code, it)) }
             if (profile.isVerified) {
                 Badge(stringResource(R.string.agents_badge_verified), withCheck = true)
             }
@@ -258,6 +273,8 @@ private fun Hero(profile: AgentProfile) {
                 Stat(value = profile.serviceZone, label = stringResource(R.string.agents_stat_zone), modifier = Modifier.weight(1f, fill = false))
             }
         }
+        profile.phone?.let { Stat(value = it, label = stringResource(R.string.agents_stat_phone)) }
+        profile.email?.let { Stat(value = it, label = stringResource(R.string.agents_stat_email)) }
         profile.whatsappDisplay?.let { Stat(value = it, label = stringResource(R.string.agents_stat_whatsapp)) }
     }
 }
