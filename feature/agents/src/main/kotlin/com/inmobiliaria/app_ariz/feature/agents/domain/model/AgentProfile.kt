@@ -15,6 +15,10 @@ data class AgentProfile(
     val districts: String?,
     val website: String?,
     val properties: List<PropertySummary>,
+    /** Código de asesor (`APCOD_00001`, con `EX` si es externo); las empresas no tienen. */
+    val code: String? = null,
+    val isArizAgent: Boolean = false,
+    val avatarUrl: String? = null,
 ) {
     /** Dígitos del número de contacto (WhatsApp o, si falta, teléfono), listos para `wa.me`. */
     val whatsappDigits: String?

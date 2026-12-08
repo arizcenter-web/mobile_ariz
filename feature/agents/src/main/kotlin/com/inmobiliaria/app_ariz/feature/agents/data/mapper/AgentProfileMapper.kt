@@ -18,6 +18,9 @@ internal fun AgentProfileDto.toDomain() = AgentProfile(
     city = city,
     districts = districts?.takeIf { it.isNotBlank() },
     website = website,
+    code = code?.takeIf { it.isNotBlank() },
+    isArizAgent = isArizAgent,
+    avatarUrl = avatarUrl?.takeIf { it.isNotBlank() },
     properties = properties.map { it.toDomain() },
 )
 

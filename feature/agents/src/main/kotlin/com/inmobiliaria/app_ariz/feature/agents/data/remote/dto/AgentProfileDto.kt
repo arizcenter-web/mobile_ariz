@@ -14,6 +14,9 @@ internal data class AgentProfileDto(
     val city: String = "",
     val districts: String? = null,
     val website: String? = null,
+    val code: String? = null,
+    val isArizAgent: Boolean = false,
+    val avatarUrl: String? = null,
     val properties: List<AgentPropertyDto> = emptyList(),
 )
 
