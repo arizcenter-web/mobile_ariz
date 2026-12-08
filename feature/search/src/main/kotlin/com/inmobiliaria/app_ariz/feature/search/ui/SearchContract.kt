@@ -6,6 +6,7 @@ import com.inmobiliaria.app_ariz.core.model.property.PropertyFilters
 import com.inmobiliaria.app_ariz.core.model.property.PropertySortOrder
 import com.inmobiliaria.app_ariz.core.model.property.PropertySummary
 import com.inmobiliaria.app_ariz.core.model.property.PropertyTypeFilter
+import com.inmobiliaria.app_ariz.feature.search.domain.usecase.SearchPageSize
 
 data class SearchUiState(
     /** Filtros ya aplicados: son los que produjeron [items]. */
@@ -20,14 +21,13 @@ data class SearchUiState(
     val items: List<PropertySummary> = emptyList(),
     val total: Int = 0,
     val page: Int = 0,
-    val hasMore: Boolean = false,
     /** Primera carga o cambio de filtros: se muestra el indicador a pantalla. */
     val isLoading: Boolean = true,
-    /** Siguiente página: se muestra el indicador al final de la lista. */
-    val isLoadingMore: Boolean = false,
     val error: AppError? = null,
 ) {
     /** Hay algún filtro distinto del inicial: se ofrece "Limpiar filtros" en el estado vacío. */
+    val totalPages: Int get() = ((total + SearchPageSize - 1) / SearchPageSize).coerceAtLeast(1)
+
     val hasActiveFilters: Boolean
         get() = filters != PropertyFilters() ||
             districtText.isNotBlank() || priceMinText.isNotEmpty() || priceMaxText.isNotEmpty() || areaMinText.isNotEmpty()
@@ -46,6 +46,6 @@ sealed interface SearchAction {
     data object ToggleMoreFilters : SearchAction
     data object ClearFilters : SearchAction
     data object ApplyMoreFilters : SearchAction
-    data object LoadMore : SearchAction
+    data class GoToPage(val page: Int) : SearchAction
     data object Retry : SearchAction
 }

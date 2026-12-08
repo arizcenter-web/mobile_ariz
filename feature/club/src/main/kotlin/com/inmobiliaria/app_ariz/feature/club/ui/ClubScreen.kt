@@ -12,7 +12,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.inmobiliaria.app_ariz.core.designsystem.component.ArizPrimaryButton
 import com.inmobiliaria.app_ariz.core.designsystem.theme.ArizColors
 import com.inmobiliaria.app_ariz.core.ui.component.PanelCard
 import com.inmobiliaria.app_ariz.core.ui.component.PanelEmpty
@@ -114,38 +123,87 @@ private fun ColumnScope.ClubContent(state: ClubUiState, onRequest: (ClubPlan) ->
     }
 }
 
-/** Tarjeta de un tipo de membresía, con los colores que el equipo definió para él. */
+/** Tarjeta de un tipo de membresía, como una tarjeta premium con los colores que el equipo definió para ella. */
 @Composable
 private fun PlanCard(plan: ClubPlan, open: MyClubMembership?, onRequest: () -> Unit) {
     val from = planColor(plan.colorFrom, ArizColors.Brand)
     val to = planColor(plan.colorTo, ArizColors.BrandHover)
     val ribbon = planColor(plan.ribbonColor, ArizColors.Accent)
+    val shape = RoundedCornerShape(26.dp)
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brush.linearGradient(listOf(from, to))),
+        Modifier
+            .fillMaxWidth()
+            .shadow(14.dp, shape, ambientColor = from, spotColor = from)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(from, to)))
+            .drawBehind {
+                // Brillo diagonal y dos círculos tenues: el acabado de una tarjeta de metal.
+                drawRect(Brush.linearGradient(0f to Color.White.copy(alpha = 0.14f), 0.45f to Color.Transparent, start = Offset.Zero, end = Offset(size.width, size.height)))
+                drawCircle(Color.White.copy(alpha = 0.07f), radius = size.width * 0.55f, center = Offset(size.width * 1.0f, -size.width * 0.05f))
+                drawCircle(Color.White.copy(alpha = 0.05f), radius = size.width * 0.4f, center = Offset(size.width * 0.05f, size.height * 1.05f))
+            }
+            .border(1.dp, ribbon.copy(alpha = 0.55f), shape),
     ) {
-        Box(Modifier.fillMaxWidth().height(6.dp).background(ribbon))
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.fillMaxWidth().height(5.dp).background(Brush.horizontalGradient(listOf(ribbon.copy(alpha = 0f), ribbon, ribbon.copy(alpha = 0f)))))
+        Column(Modifier.padding(horizontal = 22.dp, vertical = 22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(plan.name, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Black), color = Color.White, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(R.string.club_card_brand),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Black, letterSpacing = 3.sp),
+                    color = ribbon,
+                )
                 open?.let { StatusPill(statusLabel(it.status), Color.White) }
             }
-            Text(plan.tagline, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
-            plan.includes?.let {
-                Text(stringResource(R.string.club_includes, it), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold), color = ribbon)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    plan.name,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black, letterSpacing = 0.5.sp),
+                    color = Color.White,
+                )
+                Text(plan.tagline, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
             }
-            plan.benefits.forEach { benefit ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
-                    Box(Modifier.padding(top = 7.dp).size(7.dp).background(ribbon, CircleShape))
-                    Text(benefit, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Brush.horizontalGradient(listOf(ribbon, ribbon.copy(alpha = 0f)))))
+            plan.includes?.let {
+                Text(
+                    stringResource(R.string.club_includes, it),
+                    modifier = Modifier.border(1.dp, ribbon, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = ribbon,
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                plan.benefits.forEach { benefit ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                        Box(Modifier.padding(top = 1.dp).size(20.dp).background(ribbon.copy(alpha = 0.2f), CircleShape), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(13.dp), tint = ribbon)
+                        }
+                        Text(benefit, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+                    }
                 }
             }
-            Text(plan.acquisition, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = Color.White.copy(alpha = 0.8f))
-            ArizPrimaryButton(
-                text = stringResource(if (open == null) R.string.club_request else R.string.club_in_process),
-                onClick = onRequest,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = open == null,
+            Text(
+                plan.acquisition,
+                modifier = Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.18f), RoundedCornerShape(14.dp)).padding(14.dp),
+                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                color = Color.White.copy(alpha = 0.9f),
             )
+            Button(
+                onClick = onRequest,
+                enabled = open == null,
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ribbon,
+                    contentColor = from,
+                    disabledContainerColor = Color.White.copy(alpha = 0.18f),
+                    disabledContentColor = Color.White.copy(alpha = 0.85f),
+                ),
+            ) {
+                Text(
+                    stringResource(if (open == null) R.string.club_request else R.string.club_in_process),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Black),
+                )
+            }
         }
     }
 }

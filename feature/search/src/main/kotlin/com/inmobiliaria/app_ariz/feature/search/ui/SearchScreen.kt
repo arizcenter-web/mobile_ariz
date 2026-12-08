@@ -63,10 +63,17 @@ import com.inmobiliaria.app_ariz.core.favorites.ui.rememberFavorites
 import com.inmobiliaria.app_ariz.core.model.property.ListingOperation
 import com.inmobiliaria.app_ariz.core.model.property.PropertySortOrder
 import com.inmobiliaria.app_ariz.core.model.property.PropertyTypeFilter
-import com.inmobiliaria.app_ariz.core.ui.component.PropertyListItem
+import com.inmobiliaria.app_ariz.core.ui.component.PagerBar
+import com.inmobiliaria.app_ariz.core.ui.component.PropertyGridItem
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import com.inmobiliaria.app_ariz.feature.search.R
 
-private const val LoadMoreThreshold = 3
+/** Posición de "Resultados" en la lista: al cambiar de página se vuelve ahí. */
+private const val ResultsHeaderIndex = 2
 
 @Composable
 fun SearchScreen(
@@ -111,16 +118,7 @@ fun SearchContent(
 ) {
     val listState = rememberLazyListState()
 
-    // Scroll infinito: al acercarse al final se pide la siguiente página.
-    val nearEnd by remember {
-        androidx.compose.runtime.derivedStateOf {
-            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-            last >= listState.layoutInfo.totalItemsCount - 1 - LoadMoreThreshold
-        }
-    }
-    LaunchedEffect(nearEnd, state.items.size) {
-        if (nearEnd && state.items.isNotEmpty()) onAction(SearchAction.LoadMore)
-    }
+    val scope = rememberCoroutineScope()
 
     LazyColumn(
         state = listState,
@@ -152,24 +150,35 @@ fun SearchContent(
             }
 
             else -> {
-                items(state.items, key = { it.id }) { property ->
-                    PropertyListItem(
-                        property = property,
-                        onClick = { onPropertyClick(property.slug) },
-                        // El contacto (WhatsApp / llamada) vive en el detalle de la propiedad.
-                        onContactClick = { onPropertyClick(property.slug) },
-                        isFavorite = favorites.isFavorite(property.id),
-                        onFavoriteClick = { favorites.onToggle(property.id) },
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                    )
-                }
-                if (state.isLoadingMore) item(key = "more") {
-                    Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = ArizColors.Brand)
+                // Dos por fila.
+                items(state.items.chunked(2), key = { row -> row.first().id }) { row ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        row.forEach { property ->
+                            PropertyGridItem(
+                                property = property,
+                                onClick = { onPropertyClick(property.slug) },
+                                isFavorite = favorites.isFavorite(property.id),
+                                onFavoriteClick = { favorites.onToggle(property.id) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                if (state.error != null) item(key = "more-error") {
-                    MessageWithRetry(message = state.error.message, onRetry = { onAction(SearchAction.Retry) })
+                item(key = "pager") {
+                    PagerBar(
+                        page = state.page,
+                        totalPages = state.totalPages,
+                        enabled = true,
+                        onPage = { next ->
+                            onAction(SearchAction.GoToPage(next))
+                            scope.launch { listState.scrollToItem(ResultsHeaderIndex) }
+                        },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                 }
             }
         }

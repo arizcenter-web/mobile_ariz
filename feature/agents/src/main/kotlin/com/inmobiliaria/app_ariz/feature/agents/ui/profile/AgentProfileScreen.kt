@@ -1,6 +1,27 @@
 package com.inmobiliaria.app_ariz.feature.agents.ui.profile
 
 import android.net.Uri
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
+import com.inmobiliaria.app_ariz.core.model.property.ListingOperation
+import com.inmobiliaria.app_ariz.core.model.property.PropertySummary
+import com.inmobiliaria.app_ariz.core.ui.format.formatArea
+import com.inmobiliaria.app_ariz.core.ui.format.formatPrice
+import com.inmobiliaria.app_ariz.core.ui.component.PagerBar
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +80,6 @@ import com.inmobiliaria.app_ariz.core.favorites.ui.FavoritesUi
 import com.inmobiliaria.app_ariz.core.favorites.ui.rememberFavorites
 import com.inmobiliaria.app_ariz.core.ui.LightStatusBarIcons
 import com.inmobiliaria.app_ariz.core.ui.component.ContactBar
-import com.inmobiliaria.app_ariz.core.ui.component.PropertyListItem
 import com.inmobiliaria.app_ariz.feature.agents.R
 import com.inmobiliaria.app_ariz.feature.agents.domain.model.AgentProfile
 import kotlinx.coroutines.launch
@@ -162,24 +182,32 @@ fun AgentProfileContent(
     }
 }
 
+private const val PropertiesPerPage = 10
+
 @Composable
 private fun ProfileBody(profile: AgentProfile, onPropertyClick: (String) -> Unit, favorites: FavoritesUi) {
+    val listState = rememberLazyListState()
+    var page by rememberSaveable { mutableIntStateOf(1) }
+    val totalPages = ((profile.properties.size + PropertiesPerPage - 1) / PropertiesPerPage).coerceAtLeast(1)
+    val current = page.coerceIn(1, totalPages)
+    val visible = profile.properties.drop((current - 1) * PropertiesPerPage).take(PropertiesPerPage)
+
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "hero") { Hero(profile) }
         item(key = "contact") { ContactSection(profile, modifier = Modifier.padding(horizontal = 16.dp)) }
-        item(key = "portfolio-header") { PortfolioHeader(profile.properties.size, modifier = Modifier.padding(horizontal = 16.dp)) }
+        item(key = "portfolio-header") { PortfolioHeader(profile.properties.size, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
 
         if (profile.properties.isEmpty()) {
             item(key = "empty") {
                 Surface(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = ArizColors.SurfaceMuted,
-                    border = BorderStroke(1.dp, ArizColors.Edge),
                 ) {
                     Text(
                         text = stringResource(R.string.agents_portfolio_empty),
@@ -191,14 +219,27 @@ private fun ProfileBody(profile: AgentProfile, onPropertyClick: (String) -> Unit
                 }
             }
         } else {
-            items(profile.properties, key = { it.id }) { property ->
-                PropertyListItem(
+            items(visible, key = { it.id }) { property ->
+                PropertyRowCard(
                     property = property,
                     onClick = { onPropertyClick(property.slug) },
-                    onContactClick = { onPropertyClick(property.slug) },
-                    modifier = Modifier.padding(horizontal = 16.dp),
                     isFavorite = favorites.isFavorite(property.id),
                     onFavoriteClick = { favorites.onToggle(property.id) },
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
+            item(key = "pager") {
+                val scope = rememberCoroutineScope()
+                PagerBar(
+                    page = current,
+                    totalPages = totalPages,
+                    enabled = true,
+                    onPage = { next ->
+                        page = next
+                        // Vuelve al inicio del portafolio, no al de la página.
+                        scope.launch { listState.scrollToItem(2) }
+                    },
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
             }
         }
@@ -206,76 +247,161 @@ private fun ProfileBody(profile: AgentProfile, onPropertyClick: (String) -> Unit
     }
 }
 
-/** Cabecera azul: insignias, nombre, rol y zona, y las cifras (propiedades, zona y WhatsApp). */
+/** Tarjeta horizontal de app: foto grande a la izquierda, a la derecha precio, título, lugar y características. */
+@Composable
+private fun PropertyRowCard(
+    property: PropertySummary,
+    onClick: () -> Unit,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 3.dp) {
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            Box(Modifier.width(138.dp).fillMaxHeight().heightIn(min = 148.dp).background(ArizColors.BrandSoft)) {
+                property.coverImageUrl?.let {
+                    AsyncImage(model = it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                }
+                Text(
+                    when (property.operation) {
+                        ListingOperation.RENT -> "ALQUILER"
+                        ListingOperation.SALE -> "VENTA"
+                        ListingOperation.OTHER -> "INVERSIÓN"
+                    },
+                    modifier = Modifier.align(Alignment.TopStart).padding(8.dp).background(ArizColors.Brand, RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 3.dp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Black),
+                    color = Color.White,
+                )
+            }
+            Column(Modifier.weight(1f).padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(verticalAlignment = Alignment.Top) {
+                    Text(
+                        buildString {
+                            append(formatPrice(property.price, property.currency))
+                            if (property.operation == ListingOperation.RENT) append(" / mes")
+                        },
+                        modifier = Modifier.weight(1f).padding(top = 6.dp),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
+                        color = ArizColors.Brand,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    IconButton(onClick = onFavoriteClick, modifier = Modifier.size(36.dp)) {
+                        Icon(
+                            if (isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                            contentDescription = null,
+                            tint = if (isFavorite) Color(0xFFE11D48) else ArizColors.Muted,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+                Text(
+                    property.title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = ArizColors.Ink,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Icon(Icons.Outlined.Place, contentDescription = null, modifier = Modifier.size(14.dp), tint = ArizColors.Accent)
+                    Text(
+                        "${property.district}, ${property.department}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ArizColors.Muted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                val specs = listOf(
+                    formatArea(property.areaM2),
+                    if (property.bedrooms > 0) "${property.bedrooms} dorm." else "",
+                    if (property.bathrooms > 0) "${property.bathrooms} baños" else "",
+                ).filter { it.isNotEmpty() }
+                if (specs.isNotEmpty()) {
+                    Text(
+                        specs.joinToString(" · "),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                        color = ArizColors.Brand.copy(alpha = 0.75f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Cabecera azul compacta: foto y nombre lado a lado, y debajo las cifras en una sola fila. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Hero(profile: AgentProfile) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ArizColors.Brand)
+            .background(ArizColors.Brand, RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
             .statusBarsPadding()
-            .padding(start = 20.dp, end = 20.dp, top = 64.dp, bottom = 28.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 64.dp, bottom = 22.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Box(
-            modifier = Modifier.size(72.dp).background(ArizColors.Accent, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = profile.initials,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
-                color = ArizColors.OnAccent,
-            )
-            profile.avatarUrl?.let { url ->
-                AsyncImage(
-                    model = url,
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize().clip(CircleShape),
-                    contentScale = ContentScale.Crop,
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Box(
+                modifier = Modifier.size(92.dp).border(3.dp, ArizColors.Accent, CircleShape).padding(4.dp).clip(CircleShape).background(ArizColors.Accent),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = profile.initials,
+                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
+                    color = ArizColors.OnAccent,
                 )
+                profile.avatarUrl?.let { url ->
+                    AsyncImage(model = url, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Badge(stringResource(if (profile.isArizAgent) R.string.agents_badge_ariz else R.string.agents_badge_external))
+                    if (profile.isVerified) Badge(stringResource(R.string.agents_badge_verified), withCheck = true)
+                }
+                Text(
+                    text = profile.name,
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
+                    color = Color.White,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                profile.code?.let {
+                    Text(stringResource(R.string.agents_code, it), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.7f))
+                }
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Badge(stringResource(if (profile.isArizAgent) R.string.agents_badge_ariz else R.string.agents_badge_external))
-            profile.code?.let { Badge(stringResource(R.string.agents_code, it)) }
-            if (profile.isVerified) {
-                Badge(stringResource(R.string.agents_badge_verified), withCheck = true)
-            }
-        }
-        Text(
-            text = profile.name,
-            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Black),
-            color = Color.White,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (profile.locationLine.isNotEmpty()) {
-                Icon(Icons.Outlined.Place, contentDescription = null, modifier = Modifier.padding(top = 2.dp).size(16.dp), tint = ArizColors.Accent)
-            }
-            Text(
-                text = if (profile.locationLine.isNotEmpty()) {
-                    stringResource(R.string.agents_role_with_zone, profile.locationLine)
-                } else {
-                    stringResource(R.string.agents_role)
-                },
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                color = Color.White.copy(alpha = 0.8f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        Row(
+            Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Stat(
                 value = profile.properties.size.toString(),
-                label = stringResource(
-                    if (profile.properties.size == 1) R.string.agents_stat_property_one else R.string.agents_stat_property_many,
-                ),
+                label = stringResource(R.string.agents_stat_properties_short),
+                modifier = Modifier.weight(1f),
             )
             if (profile.serviceZone.isNotBlank()) {
-                Stat(value = profile.serviceZone, label = stringResource(R.string.agents_stat_zone), modifier = Modifier.weight(1f, fill = false))
+                Stat(value = profile.serviceZone, label = stringResource(R.string.agents_stat_zone), modifier = Modifier.weight(2f))
             }
         }
-        profile.phone?.let { Stat(value = it, label = stringResource(R.string.agents_stat_phone)) }
-        profile.email?.let { Stat(value = it, label = stringResource(R.string.agents_stat_email)) }
-        profile.whatsappDisplay?.let { Stat(value = it, label = stringResource(R.string.agents_stat_whatsapp)) }
+        if (profile.phone != null || profile.email != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                profile.phone?.let { InfoLine(Icons.Outlined.Phone, it) }
+                profile.email?.let { InfoLine(Icons.Outlined.Email, it) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoLine(icon: ImageVector, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp), tint = ArizColors.Accent)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -308,12 +434,11 @@ private fun ContactSection(profile: AgentProfile, modifier: Modifier = Modifier)
     val whatsAppMessage = stringResource(R.string.agents_whatsapp_message, profile.firstName)
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, ArizColors.Edge),
-        shadowElevation = 2.dp,
+        shadowElevation = 3.dp,
     ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 text = stringResource(R.string.agents_contact_eyebrow),
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Black, letterSpacing = 1.8.sp),
@@ -323,11 +448,6 @@ private fun ContactSection(profile: AgentProfile, modifier: Modifier = Modifier)
                 text = stringResource(R.string.agents_contact_title, profile.firstName),
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Black),
                 color = ArizColors.Brand,
-            )
-            Text(
-                text = stringResource(R.string.agents_contact_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = ArizColors.Muted,
             )
             profile.whatsappDigits?.let { digits ->
                 Surface(

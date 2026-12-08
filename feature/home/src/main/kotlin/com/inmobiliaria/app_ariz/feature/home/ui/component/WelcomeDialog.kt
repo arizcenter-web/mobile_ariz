@@ -1,7 +1,6 @@
 package com.inmobiliaria.app_ariz.feature.home.ui.component
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -45,6 +43,9 @@ private const val PropertyImageUrl =
     "https://media.istockphoto.com/id/2245391090/es/foto/familia-jugando-con-caja-de-mudanza-en-casa-nueva.webp" +
         "?a=1&b=1&s=612x612&w=0&k=20&c=0_177hCGXeWN4-DkBhr25PtKDopvuxbm4-Dmvw6JW5w="
 
+/** La imagen del aviso de Rewards del web (`/web_v/modal.png`). */
+private const val RewardsImageUrl = "https://arizinmobiliaria.com/web_v/modal.png"
+
 /** Aviso de bienvenida. Cerrarlo por cualquier vía lo da por visto. */
 @Composable
 internal fun WelcomeDialog(prompt: WelcomePrompt, onAccept: () -> Unit, onDismiss: () -> Unit) {
@@ -54,22 +55,13 @@ internal fun WelcomeDialog(prompt: WelcomePrompt, onAccept: () -> Unit, onDismis
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Box {
                     val imageModifier = Modifier.fillMaxWidth().height(200.dp)
-                    if (rewards) {
-                        Image(
-                            painterResource(R.drawable.home_welcome_rewards),
-                            contentDescription = null,
-                            modifier = imageModifier,
-                            contentScale = ContentScale.Crop,
-                        )
-                    } else {
-                        // Sin conexión queda el fondo azul suave en vez de un hueco blanco.
-                        AsyncImage(
-                            PropertyImageUrl,
-                            contentDescription = null,
-                            modifier = imageModifier.background(ArizColors.BrandSoft),
-                            contentScale = ContentScale.Crop,
-                        )
-                    }
+                    // Sin conexión queda el fondo suave en vez de un hueco; las dos fotos vienen del web.
+                    AsyncImage(
+                        if (rewards) RewardsImageUrl else PropertyImageUrl,
+                        contentDescription = null,
+                        modifier = imageModifier.background(if (rewards) ArizColors.Brand else ArizColors.BrandSoft),
+                        contentScale = ContentScale.Crop,
+                    )
                     IconButton(
                         onClick = onDismiss,
                         modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(36.dp).background(Color.White, CircleShape),

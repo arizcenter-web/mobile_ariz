@@ -9,6 +9,7 @@
     <string name="agents_role">Agente inmobiliario</string>
     <string name="agents_stat_property_one">propiedad activa</string>
     <string name="agents_stat_property_many">propiedades activas</string>
+    <string name="agents_stat_properties_short">Propiedades</string>
     <string name="agents_stat_zone">zona de atención</string>
     <string name="agents_stat_whatsapp">WhatsApp</string>
 
@@ -28,8 +29,8 @@
     <string name="agents_directory_eyebrow">ASESORES</string>
     <string name="agents_directory_title">Asesores inmobiliarios a tu lado</string>
     <string name="agents_directory_subtitle">Encuentra al asesor que te acompañe en la compra, venta o alquiler de tu propiedad.</string>
-    <string name="agents_directory_name">Buscar por nombre</string>
-    <string name="agents_directory_department">Departamento o ciudad</string>
+    <string name="agents_directory_name">Nombre</string>
+    <string name="agents_directory_department">Ciudad</string>
     <string name="agents_directory_search">Buscar</string>
     <plurals name="agents_directory_results">
         <item quantity="one">%1$d resultado</item>
@@ -39,7 +40,9 @@
     <string name="agents_directory_ariz">Agentes ARIZ</string>
     <string name="agents_directory_external">Asesores externos</string>
     <string name="agents_directory_code">ID: %1$s</string>
-    <string name="agents_directory_more">Ver más asesores</string>
+    <string name="agents_directory_page">Página %1$d de %2$d</string>
+    <string name="agents_directory_prev">Página anterior</string>
+    <string name="agents_directory_next">Página siguiente</string>
     <string name="agents_badge_ariz">Agente ARIZ</string>
     <string name="agents_badge_external">Asesor externo</string>
     <string name="agents_code">ID: %1$s</string>

@@ -113,7 +113,7 @@ class ProjectViewModelsTest {
                 failNext = false
                 return AppResult.Failure(AppError.Network())
             }
-            return AppResult.Success(Page(listOf(summary("p$page")), total = 2, page = page, hasMore = page < 2))
+            return AppResult.Success(Page(listOf(summary("p$page")), total = 20, page = page, hasMore = page < 2))
         }
         override suspend fun recentProperties(pageSize: Int, page: Int): AppResult<Page<PropertySummary>> = error("no se usa")
         override suspend fun searchProperties(filters: PropertyFilters, pageSize: Int, page: Int): AppResult<Page<PropertySummary>> = error("no se usa")
@@ -147,7 +147,7 @@ class ProjectViewModelsTest {
         assertFalse(viewModel.state.value.isLoading)
         assertEquals(listOf("p1"), viewModel.state.value.items.map { it.id })
         assertEquals(ProjectFilters(), catalog.calls.single().first)
-        assertTrue(viewModel.state.value.hasMore)
+        assertEquals(2, viewModel.state.value.totalPages)
     }
 
     @Test
@@ -177,11 +177,10 @@ class ProjectViewModelsTest {
     }
 
     @Test
-    fun `cargar mas agrega la siguiente pagina y reintentar recupera un error inicial`() {
+    fun `ir a otra pagina reemplaza la lista y reintentar recupera un error inicial`() {
         val viewModel = listViewModel()
-        viewModel.onAction(ProjectListAction.LoadMore)
-        assertEquals(listOf("p1", "p2"), viewModel.state.value.items.map { it.id })
-        assertFalse(viewModel.state.value.hasMore)
+        viewModel.onAction(ProjectListAction.GoToPage(2))
+        assertEquals(listOf("p2"), viewModel.state.value.items.map { it.id })
 
         catalog.failNext = true
         viewModel.onAction(ProjectListAction.StageChanged(null))

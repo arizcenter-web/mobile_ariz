@@ -7,6 +7,7 @@
     <string name="club_title">ARIZ Club</string>
     <string name="club_subtitle">Una membresía para toda la vida, con beneficios que crecen contigo.</string>
     <string name="club_empty">Las membresías de ARIZ Club no están disponibles en este momento.</string>
+    <string name="club_card_brand">ARIZ CLUB</string>
     <string name="club_includes">Todo lo de %1$s +</string>
     <string name="club_request">Solicitar esta membresía</string>
     <string name="club_in_process">Solicitud en proceso</string>

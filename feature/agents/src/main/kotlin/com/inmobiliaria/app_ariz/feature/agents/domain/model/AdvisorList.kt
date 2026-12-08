@@ -17,3 +17,6 @@ data class Advisor(
 
 /** Una página del directorio: el servidor entrega primero los agentes ARIZ y después los externos. */
 data class AdvisorPage(val items: List<Advisor>, val total: Int, val hasMore: Boolean)
+
+/** Asesores por página del directorio. */
+const val AdvisorsPageSize = 10

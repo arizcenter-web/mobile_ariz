@@ -9,7 +9,7 @@ import com.inmobiliaria.app_ariz.feature.projects.domain.model.ProjectDetail
 import com.inmobiliaria.app_ariz.feature.projects.domain.repository.ProjectsRepository
 import javax.inject.Inject
 
-const val ProjectsPageSize = 12
+const val ProjectsPageSize = 10
 
 /** Directorio de proyectos publicados, con filtros, de [ProjectsPageSize] en [ProjectsPageSize]. */
 class SearchProjectsUseCase @Inject constructor(

@@ -67,9 +67,16 @@ import com.inmobiliaria.app_ariz.core.model.project.ProjectStage
 import com.inmobiliaria.app_ariz.core.ui.LightStatusBarIcons
 import com.inmobiliaria.app_ariz.core.ui.format.formatPrice
 import com.inmobiliaria.app_ariz.feature.projects.R
-import com.inmobiliaria.app_ariz.feature.projects.ui.component.ProjectListItem
+import com.inmobiliaria.app_ariz.feature.projects.ui.component.ProjectGridItem
+import com.inmobiliaria.app_ariz.core.ui.component.PagerBar
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
-private const val LoadMoreThreshold = 3
+/** Posición de "Resultados" en la lista: al cambiar de página se vuelve ahí. */
+private const val ResultsHeaderIndex = 4
 
 @Composable
 fun ProjectListScreen(
@@ -102,15 +109,7 @@ fun ProjectListContent(
 ) {
     LightStatusBarIcons()
     val listState = rememberLazyListState()
-    val nearEnd by remember {
-        derivedStateOf {
-            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-            last >= listState.layoutInfo.totalItemsCount - 1 - LoadMoreThreshold
-        }
-    }
-    LaunchedEffect(nearEnd, state.items.size) {
-        if (nearEnd && state.items.isNotEmpty()) onAction(ProjectListAction.LoadMore)
-    }
+    val scope = rememberCoroutineScope()
 
     LazyColumn(
         state = listState,
@@ -166,20 +165,33 @@ fun ProjectListContent(
             }
 
             else -> {
-                items(state.items, key = { it.id }) { project ->
-                    ProjectListItem(
-                        project = project,
-                        onClick = { onProjectClick(project.slug) },
-                        modifier = Modifier.padding(horizontal = 20.dp),
-                    )
-                }
-                if (state.isLoadingMore) item(key = "more") {
-                    Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = ArizColors.Brand)
+                // Dos por fila.
+                items(state.items.chunked(2), key = { row -> row.first().id }) { row ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        row.forEach { project ->
+                            ProjectGridItem(
+                                project = project,
+                                onClick = { onProjectClick(project.slug) },
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
+                        }
+                        if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                if (state.error != null) item(key = "more-error") {
-                    MessageWithRetry(message = state.error.message, onRetry = { onAction(ProjectListAction.Retry) })
+                item(key = "pager") {
+                    PagerBar(
+                        page = state.page,
+                        totalPages = state.totalPages,
+                        enabled = true,
+                        onPage = { next ->
+                            onAction(ProjectListAction.GoToPage(next))
+                            scope.launch { listState.scrollToItem(ResultsHeaderIndex) }
+                        },
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                    )
                 }
             }
         }

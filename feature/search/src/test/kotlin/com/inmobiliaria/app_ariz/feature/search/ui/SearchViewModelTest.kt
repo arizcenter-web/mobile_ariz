@@ -44,7 +44,7 @@ class SearchViewModelTest {
                 return AppResult.Failure(AppError.Network())
             }
             return AppResult.Success(
-                Page(listOf(property("p$page")), total = totalPages, page = page, hasMore = page < totalPages),
+                Page(listOf(property("p$page")), total = totalPages * 10, page = page, hasMore = page < totalPages),
             )
         }
 
@@ -75,7 +75,7 @@ class SearchViewModelTest {
         assertFalse(state.isLoading)
         assertEquals(listOf("p1"), state.items.map { it.id })
         assertEquals(PropertyFilters(), catalog.calls.single().first)
-        assertTrue(state.hasMore)
+        assertEquals(2, state.totalPages)
     }
 
     @Test
@@ -110,14 +110,15 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun `cargar mas agrega la siguiente pagina y se detiene al final`() {
+    fun `ir a otra pagina reemplaza la lista y no sale del rango`() {
         val viewModel = viewModel()
 
-        viewModel.onAction(SearchAction.LoadMore)
-        assertEquals(listOf("p1", "p2"), viewModel.state.value.items.map { it.id })
-        assertFalse(viewModel.state.value.hasMore)
+        viewModel.onAction(SearchAction.GoToPage(2))
+        assertEquals(listOf("p2"), viewModel.state.value.items.map { it.id })
+        assertEquals(2, viewModel.state.value.page)
 
-        viewModel.onAction(SearchAction.LoadMore)
+        viewModel.onAction(SearchAction.GoToPage(3))
+        viewModel.onAction(SearchAction.GoToPage(2))
         assertEquals(2, catalog.calls.size)
     }
 

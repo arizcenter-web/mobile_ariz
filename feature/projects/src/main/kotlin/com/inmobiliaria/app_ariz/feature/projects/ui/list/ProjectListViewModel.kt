@@ -37,8 +37,8 @@ class ProjectListViewModel @Inject constructor(
             is ProjectListAction.CurrencyChanged -> applyFilters { it.copy(currency = action.value) }
             is ProjectListAction.BudgetChanged -> applyFilters { it.copy(priceMax = action.value) }
             is ProjectListAction.SortChanged -> applyFilters { it.copy(sort = action.value) }
-            ProjectListAction.LoadMore -> loadMore()
-            ProjectListAction.Retry -> if (_state.value.items.isEmpty()) search(_state.value.filters) else loadMore()
+            is ProjectListAction.GoToPage -> goToPage(action.page)
+            ProjectListAction.Retry -> load(_state.value.filters, _state.value.page.coerceAtLeast(1), keepTotal = true)
         }
     }
 
@@ -47,37 +47,26 @@ class ProjectListViewModel @Inject constructor(
         search(change(current.filters).copy(district = current.districtText.trim().ifEmpty { null }))
     }
 
-    private fun search(filters: ProjectFilters) {
-        searchJob?.cancel()
-        _state.update {
-            it.copy(filters = filters, isLoading = true, isLoadingMore = false, error = null, items = emptyList(), page = 0, total = 0, hasMore = false)
-        }
-        searchJob = viewModelScope.launch {
-            when (val result = searchProjects(filters, page = 1)) {
-                is AppResult.Success -> _state.update {
-                    it.copy(isLoading = false, items = result.data.items, total = result.data.total, page = result.data.page, hasMore = result.data.hasMore)
-                }
-                is AppResult.Failure -> _state.update { it.copy(isLoading = false, error = result.error) }
-            }
-        }
+    private fun search(filters: ProjectFilters) = load(filters, page = 1, keepTotal = false)
+
+    /** Salta a otra página de la misma búsqueda; la lista se reemplaza, no se acumula. */
+    private fun goToPage(page: Int) {
+        val current = _state.value
+        if (current.isLoading || page == current.page || page !in 1..current.totalPages) return
+        load(current.filters, page, keepTotal = true)
     }
 
-    private fun loadMore() {
-        val current = _state.value
-        if (current.isLoading || current.isLoadingMore || !current.hasMore) return
-        _state.update { it.copy(isLoadingMore = true, error = null) }
+    private fun load(filters: ProjectFilters, page: Int, keepTotal: Boolean) {
+        searchJob?.cancel()
+        _state.update {
+            it.copy(filters = filters, isLoading = true, error = null, items = emptyList(), page = page, total = if (keepTotal) it.total else 0)
+        }
         searchJob = viewModelScope.launch {
-            when (val result = searchProjects(current.filters, page = current.page + 1)) {
+            when (val result = searchProjects(filters, page = page)) {
                 is AppResult.Success -> _state.update {
-                    it.copy(
-                        isLoadingMore = false,
-                        items = it.items + result.data.items,
-                        total = result.data.total,
-                        page = result.data.page,
-                        hasMore = result.data.hasMore,
-                    )
+                    it.copy(isLoading = false, items = result.data.items, total = result.data.total, page = result.data.page)
                 }
-                is AppResult.Failure -> _state.update { it.copy(isLoadingMore = false, error = result.error) }
+                is AppResult.Failure -> _state.update { it.copy(isLoading = false, error = result.error) }
             }
         }
     }

@@ -9,9 +9,9 @@ import com.inmobiliaria.app_ariz.feature.agents.domain.model.AgentProfile
 import com.inmobiliaria.app_ariz.feature.agents.domain.repository.AgentsRepository
 import com.inmobiliaria.app_ariz.feature.agents.data.remote.dto.toDomain
 import com.inmobiliaria.app_ariz.feature.agents.domain.model.AdvisorPage
+import com.inmobiliaria.app_ariz.feature.agents.domain.model.AdvisorsPageSize
 import javax.inject.Inject
 
-private const val DirectoryPageSize = 10
 
 internal class AgentsRepositoryImpl @Inject constructor(
     private val api: AgentsApi,
@@ -19,7 +19,7 @@ internal class AgentsRepositoryImpl @Inject constructor(
 
     override suspend fun directory(search: String, department: String, page: Int): AppResult<AdvisorPage> =
         safeApiCall {
-            api.directory(search.trim().ifEmpty { null }, department.trim().ifEmpty { null }, page, DirectoryPageSize)
+            api.directory(search.trim().ifEmpty { null }, department.trim().ifEmpty { null }, page, AdvisorsPageSize)
         }.map { it.toDomain() }
 
     override suspend fun getProfile(slugOrId: String): AppResult<AgentProfile> =
