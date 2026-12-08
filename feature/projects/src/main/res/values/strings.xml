@@ -168,4 +168,22 @@
     <string name="projects_whatsapp_message">Hola, vi el proyecto \"%1$s\" en ARIZ y quisiera más información.</string>
     <string name="projects_contact_message">Consultar</string>
     <string name="projects_lead_default_message">¡Hola! Quiero que se comuniquen conmigo por este proyecto que vi en ARIZ.</string>
+    <string name="projects_plan_ask_code">No tengo código, contactar a un asesor</string>
+    <string name="projects_plan_ask_code_message">Hola, quisiera coordinar con un asesor para obtener el código del proyecto %1$s</string>
+    <string name="projects_plan_skip">Omitir y ver solo la ubicación</string>
+    <string name="projects_plan_show_image">Ver imagen del plano</string>
+    <string name="projects_plan_hide_image">Ocultar imagen del plano</string>
+    <string name="projects_sales_progress">Avance de ventas</string>
+    <string name="projects_finder_eyebrow">BUSCADOR DE LOTES</string>
+    <string name="projects_finder_title">Un lote a tu medida</string>
+    <string name="projects_finder_cash">Al contado</string>
+    <string name="projects_finder_financed">Financiado</string>
+    <string name="projects_finder_total">Tu presupuesto total</string>
+    <string name="projects_finder_monthly">¿Cuánto puedes pagar al mes?</string>
+    <string name="projects_finder_cheapest">El lote más económico: desde %1$s</string>
+    <string name="projects_finder_cheapest_monthly">La cuota más baja: desde %1$s / mes</string>
+    <string name="projects_finder_empty">No hay lotes disponibles para esa búsqueda.</string>
+    <string name="projects_finder_lot">Lote %1$s · Mz. %2$s</string>
+    <string name="projects_finder_over">%1$s sobre tu monto</string>
+    <string name="projects_finder_more">Ver más (%1$d)</string>
 </resources>
