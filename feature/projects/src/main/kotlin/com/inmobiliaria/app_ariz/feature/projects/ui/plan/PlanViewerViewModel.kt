@@ -43,6 +43,9 @@ class PlanViewerViewModel @Inject constructor(
 ) : ViewModel() {
     private val slug: String = savedStateHandle.get<String>("slug").orEmpty()
 
+    /** Página del proyecto en el web, para decirle al asesor de cuál se pide el código. */
+    val projectUrl: String = "https://arizinmobiliaria.com/project/$slug"
+
     private val _state = MutableStateFlow(PlanViewerUiState())
     val state: StateFlow<PlanViewerUiState> = _state.asStateFlow()
 

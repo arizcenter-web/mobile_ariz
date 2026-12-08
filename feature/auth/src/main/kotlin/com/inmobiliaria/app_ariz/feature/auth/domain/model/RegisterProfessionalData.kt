@@ -20,4 +20,6 @@ data class RegisterProfessionalData(
     val website: String?,
     val socialLinks: String?,
     val password: String,
+    /** Solo personas: define si su código de asesor lleva `EX`. Las empresas no lo envían. */
+    val isArizAgent: Boolean? = null,
 )

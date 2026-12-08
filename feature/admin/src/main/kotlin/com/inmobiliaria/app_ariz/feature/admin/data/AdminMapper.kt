@@ -100,7 +100,7 @@ internal fun JsonObject.toAdminItem(section: AdminSection, children: List<AdminC
         subtitle = firstText(section.subtitlePaths),
         status = status,
         details = section.details.mapNotNull { spec -> firstText(spec.paths)?.let { AdminDetail(spec.label, it) } },
-        actions = section.actions,
+        actions = section.actions.filter { action -> action.requires.all { (path, value) -> at(path).text() == value } },
         groups = children.mapNotNull { toGroup(it) },
         link = section.linkPath?.let { at(it).text() }?.takeIf { it.startsWith("https://") },
         values = if (section.form != null) formValues() else emptyMap(),

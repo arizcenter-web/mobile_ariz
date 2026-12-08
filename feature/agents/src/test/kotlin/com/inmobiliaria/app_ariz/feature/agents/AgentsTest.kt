@@ -104,6 +104,9 @@ class AgentProfileTest {
 class AgentProfileViewModelTest {
 
     private class FakeRepo(var result: AppResult<AgentProfile>) : AgentsRepository {
+        override suspend fun directory(search: String, department: String, page: Int): AppResult<com.inmobiliaria.app_ariz.feature.agents.domain.model.AdvisorPage> =
+            AppResult.Success(com.inmobiliaria.app_ariz.feature.agents.domain.model.AdvisorPage(emptyList(), 0, false))
+
         var requested: String? = null
         override suspend fun getProfile(slugOrId: String): AppResult<AgentProfile> {
             requested = slugOrId

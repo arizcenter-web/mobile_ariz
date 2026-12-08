@@ -40,6 +40,8 @@ class RegisterProfessionalViewModel @Inject constructor(
                     error = null,
                 )
             }
+            is RegisterProfessionalAction.ArizAgentChanged ->
+                _state.update { it.copy(isArizAgent = action.isArizAgent) }
             is RegisterProfessionalAction.TermsChanged ->
                 _state.update { it.copy(acceptTerms = action.accepted, termsError = null) }
             RegisterProfessionalAction.Submit -> submit()
@@ -112,6 +114,7 @@ class RegisterProfessionalViewModel @Inject constructor(
             website = valueOf(ProfessionalField.WEBSITE),
             socialLinks = valueOf(ProfessionalField.SOCIAL_LINKS),
             password = valueOf(ProfessionalField.PASSWORD),
+            isArizAgent = isArizAgent.takeIf { type.isPerson },
         )
     }
 }

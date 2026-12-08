@@ -33,6 +33,7 @@ import com.inmobiliaria.app_ariz.feature.account.navigation.accountScreen
 import com.inmobiliaria.app_ariz.feature.admin.navigation.AdminRoute
 import com.inmobiliaria.app_ariz.feature.admin.navigation.adminGraph
 import com.inmobiliaria.app_ariz.feature.admin.navigation.navigateToPartnerPayments
+import com.inmobiliaria.app_ariz.feature.agents.navigation.AdvisorsRoute
 import com.inmobiliaria.app_ariz.feature.agents.navigation.AgentProfileRoute
 import com.inmobiliaria.app_ariz.feature.agents.navigation.agentsScreen
 import com.inmobiliaria.app_ariz.feature.auth.navigation.AuthRoute
@@ -247,11 +248,13 @@ fun ArizApp(introFinished: Boolean, viewModel: MainViewModel = hiltViewModel()) 
             mapScreen(
                 onBackClick = { navController.popBackStack() },
                 onProjectClick = openProject,
+                onPlanClick = { slug -> navController.navigate(ProjectPlanRoute(slug)) },
             )
             agentsScreen(
                 onBackClick = { navController.popBackStack() },
                 onPropertyClick = openProperty,
                 onLoginRequired = openLogin,
+                onAdvisorClick = openAgent,
             )
             rewardsScreen(onBackClick = { navController.popBackStack() })
             simulatorScreen(onBackClick = { navController.popBackStack() })
@@ -283,6 +286,7 @@ private fun NavController.openMenuDestination(destination: MenuDestination) {
         MenuDestination.FAVORITES -> navigateToTopLevel(FavoritesRoute)
         MenuDestination.PROJECTS -> navigate(ProjectsRoute)
         MenuDestination.MAP -> navigate(MapRoute)
+        MenuDestination.ADVISORS -> navigate(AdvisorsRoute)
         MenuDestination.CLUB -> navigate(ClubRoute)
         MenuDestination.REWARDS -> navigate(RewardsRoute())
         MenuDestination.INVESTMENTS -> navigate(InvestmentsRoute)

@@ -35,16 +35,16 @@ build-logic/          Convention plugins (toda la config de Gradle compartida)
 | `home`       | `properties`, `projects` (vía `core:catalog`) |
 | `search`     | `properties` (vía `core:catalog`)           |
 | `listings`   | `properties`, `alerts` (detalle y aviso de precio) |
-| `projects`   | `projects` (directorio, detalle y plano publicado con código de acceso + fichas PDF) |
+| `projects`   | `projects` (directorio, detalle y plano publicado con código de acceso + fichas PDF; avance de ventas y buscador de lotes por presupuesto) |
 | `favorites`  | `favorites` (lista; el estado vive en `core:favorites`) |
-| `agents`     | `agents` (perfil público del anunciante)    |
+| `agents`     | `agents` (directorio de asesores y perfil público con código)    |
 | `account`    | sesión (`core:session`): perfil y accesos   |
 | `rewards`    | `referrals`, `redemptions` (Ariz Club)      |
 | `investments`| `investment-opportunities`                  |
 | `professional` | `professionals`, `properties`, `projects`, `leads`, `plans` (panel de inmobiliaria, agente y desarrolladora) |
 | `customer`   | `customer-account`, `customer/membership` (panel del propietario particular; reutiliza las pantallas de propiedades de `professional` vía rutas públicas que `:app` conecta) |
 | `admin`      | `admin/*` (profesionales, inmobiliarias, desarrolladoras, propiedades, proyectos, suscripciones, planes, referidos, canjes, incentivos, campañas, promociones, reclamos, contactos, inversiones) |
-| `info`       | `contact-reports`, `claims` (Libro de Reclamaciones) + páginas estáticas del web (nosotros, servicios, construye, ayuda, términos) |
+| `info`       | `contact-reports`, `claims` (Libro de Reclamaciones) + páginas estáticas del web (nosotros, servicios, construye, ayuda, términos, privacidad) |
 | `map`        | `projects` (mapa público de proyectos con marcadores, vía `core:catalog`) |
 | `payments`   | `crm-link` (portal de lotes: cuotas, boletas, recibos y proformas en PDF, vinculación con DNI), `ariz-memberships` (Club, Business e Impulsa), `partner-payments` (comprobantes de empresas aliadas) |
 | `notifications` | `notifications` (avisos del usuario: lista, marcar leídos y la campana con su contador) |

@@ -20,4 +20,5 @@
     <string name="menu_panel_professional">Mi panel</string>
     <string name="menu_panel_admin">Panel de administración</string>
     <string name="menu_admin_partner_payments">Pagos de aliados</string>
+    <string name="menu_advisors">Asesores</string>
 </resources>

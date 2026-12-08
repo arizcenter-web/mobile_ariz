@@ -21,7 +21,12 @@ data class PublicPlanLot(
     val monthlyPayment: Double,
     val notes: String,
     val path: List<PlanPoint>,
+    /** Estado tal como lo pinta el CRM ("En proceso"...); `null` = se usa [status]. */
+    val appearance: LotAppearance? = null,
 )
+
+/** [color] llega como `#RRGGBB`. */
+data class LotAppearance(val label: String, val color: String)
 
 data class PublicPlanApartment(
     val id: String,

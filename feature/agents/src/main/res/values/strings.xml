@@ -25,4 +25,24 @@
     <string name="agents_portfolio_count_one">1 resultado disponible</string>
     <string name="agents_portfolio_count_many">%1$d resultados disponibles</string>
     <string name="agents_portfolio_empty">Este anunciante aún no tiene propiedades publicadas.</string>
+    <string name="agents_directory_eyebrow">ASESORES</string>
+    <string name="agents_directory_title">Asesores inmobiliarios a tu lado</string>
+    <string name="agents_directory_subtitle">Encuentra al asesor que te acompañe en la compra, venta o alquiler de tu propiedad.</string>
+    <string name="agents_directory_name">Buscar por nombre</string>
+    <string name="agents_directory_department">Departamento o ciudad</string>
+    <string name="agents_directory_search">Buscar</string>
+    <plurals name="agents_directory_results">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
+    <string name="agents_directory_empty">No encontramos asesores con esos criterios.</string>
+    <string name="agents_directory_ariz">Agentes ARIZ</string>
+    <string name="agents_directory_external">Asesores externos</string>
+    <string name="agents_directory_code">ID: %1$s</string>
+    <string name="agents_directory_more">Ver más asesores</string>
+    <string name="agents_badge_ariz">Agente ARIZ</string>
+    <string name="agents_badge_external">Asesor externo</string>
+    <string name="agents_code">ID: %1$s</string>
+    <string name="agents_stat_phone">Teléfono</string>
+    <string name="agents_stat_email">Correo</string>
 </resources>

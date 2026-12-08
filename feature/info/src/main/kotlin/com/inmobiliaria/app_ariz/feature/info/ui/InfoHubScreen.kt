@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Apartment
 import androidx.compose.material.icons.outlined.Construction
@@ -57,6 +58,7 @@ private fun InfoPage.labelRes(): Int = when (this) {
     InfoPage.CONTACT -> R.string.info_page_contact
     InfoPage.HELP -> R.string.info_page_help
     InfoPage.TERMS -> R.string.info_page_terms
+    InfoPage.PRIVACY -> R.string.info_page_privacy
     InfoPage.CLAIMS -> R.string.info_page_claims
 }
 
@@ -67,5 +69,6 @@ private fun InfoPage.icon() = when (this) {
     InfoPage.CONTACT -> Icons.Outlined.Email
     InfoPage.HELP -> Icons.Outlined.HelpOutline
     InfoPage.TERMS -> Icons.Outlined.Description
+    InfoPage.PRIVACY -> Icons.Outlined.PrivacyTip
     InfoPage.CLAIMS -> Icons.Outlined.MenuBook
 }

@@ -32,5 +32,6 @@ fun RegisterProfessionalData.toRequest() = RegisterProfessionalRequestDto(
     website = website,
     socialLinks = socialLinks,
     password = password,
+    isArizAgent = isArizAgent,
     acceptTerms = true,
 )

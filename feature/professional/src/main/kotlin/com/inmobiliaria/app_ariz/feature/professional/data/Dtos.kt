@@ -28,6 +28,8 @@ internal data class ProfileDto(
     val address: String? = null,
     val website: String? = null,
     val socialLinks: String? = null,
+    val agentCode: String? = null,
+    val isArizAgent: Boolean = false,
     val user: UserDto = UserDto(),
 )
 
@@ -43,6 +45,7 @@ internal data class ProfileUpdateRequest(
     val website: String,
     val socialLinks: String,
     val ruc: String,
+    val isArizAgent: Boolean? = null,
 )
 
 @Serializable

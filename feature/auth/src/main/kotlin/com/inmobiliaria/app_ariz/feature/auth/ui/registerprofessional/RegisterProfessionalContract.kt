@@ -45,6 +45,7 @@ data class RegisterProfessionalUiState(
     val type: ProfessionalType = ProfessionalType.INDEPENDENT_AGENT,
     val values: Map<ProfessionalField, String> = emptyMap(),
     val acceptTerms: Boolean = false,
+    val isArizAgent: Boolean = false,
     val fieldErrors: Map<ProfessionalField, FieldError> = emptyMap(),
     val termsError: FieldError? = null,
     val isLoading: Boolean = false,
@@ -57,6 +58,7 @@ data class RegisterProfessionalUiState(
 sealed interface RegisterProfessionalAction {
     data class TypeChanged(val type: ProfessionalType) : RegisterProfessionalAction
     data class FieldChanged(val field: ProfessionalField, val value: String) : RegisterProfessionalAction
+    data class ArizAgentChanged(val isArizAgent: Boolean) : RegisterProfessionalAction
     data class TermsChanged(val accepted: Boolean) : RegisterProfessionalAction
     data object Submit : RegisterProfessionalAction
 }

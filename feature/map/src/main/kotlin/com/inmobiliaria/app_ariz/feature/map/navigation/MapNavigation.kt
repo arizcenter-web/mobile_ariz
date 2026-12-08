@@ -14,7 +14,8 @@ data object MapRoute
 fun NavGraphBuilder.mapScreen(
     onBackClick: () -> Unit,
     onProjectClick: (slug: String) -> Unit,
+    onPlanClick: (slug: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    composable<MapRoute> { MapScreen(onBackClick = onBackClick, onProjectClick = onProjectClick, modifier = modifier) }
+    composable<MapRoute> { MapScreen(onBackClick = onBackClick, onProjectClick = onProjectClick, onPlanClick = onPlanClick, modifier = modifier) }
 }

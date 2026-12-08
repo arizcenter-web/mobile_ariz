@@ -32,6 +32,8 @@ data class AdminAction(
     /** Si no es null, tras el éxito se muestra el valor de esta clave de la respuesta (p. ej. un código generado). */
     val resultKey: String? = null,
     val resultTitle: String? = null,
+    /** Campos del registro que deben tener ese valor para ofrecer la acción (vacío = cualquiera). */
+    val requires: Map<String, String> = emptyMap(),
 ) {
     fun isAvailableFor(status: String?): Boolean = appliesTo == null || (status != null && status in appliesTo)
     fun pathFor(id: String): String = path.replace("{id}", id)
