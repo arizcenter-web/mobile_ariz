@@ -30,6 +30,8 @@ data class ProfessionalProfile(
     val address: String,
     val website: String,
     val socialLinks: String,
+    val agentCode: String? = null,
+    val isArizAgent: Boolean = false,
 ) {
     val displayName: String get() = businessName.ifBlank { "$firstName $lastName".trim() }
 }
@@ -46,6 +48,8 @@ data class ProfileUpdate(
     val website: String,
     val socialLinks: String,
     val ruc: String,
+    /** Solo asesores independientes; `null` en empresas (no se envía). */
+    val isArizAgent: Boolean? = null,
 )
 
 data class NotificationSettings(

@@ -39,6 +39,8 @@ internal fun ProfileDto.toDomain() = ProfessionalProfile(
     address = address.orEmpty(),
     website = website.orEmpty(),
     socialLinks = socialLinks.orEmpty(),
+    agentCode = agentCode,
+    isArizAgent = isArizAgent,
 )
 
 internal fun ProfileUpdate.toBody() = ProfileUpdateRequest(
@@ -52,6 +54,7 @@ internal fun ProfileUpdate.toBody() = ProfileUpdateRequest(
     website = website.trim(),
     socialLinks = socialLinks.trim(),
     ruc = ruc.trim(),
+    isArizAgent = isArizAgent,
 )
 
 internal fun SettingsDto.toDomain() = NotificationSettings(emailLeads, whatsappLeads, membershipReminders, weeklyStats)
