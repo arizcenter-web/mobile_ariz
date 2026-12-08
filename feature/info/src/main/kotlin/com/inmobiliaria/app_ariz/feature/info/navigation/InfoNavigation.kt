@@ -10,13 +10,14 @@ import com.inmobiliaria.app_ariz.feature.info.ui.ClaimsPage
 import com.inmobiliaria.app_ariz.feature.info.ui.ContactPage
 import com.inmobiliaria.app_ariz.feature.info.ui.HelpPage
 import com.inmobiliaria.app_ariz.feature.info.ui.InfoHubScreen
+import com.inmobiliaria.app_ariz.feature.info.ui.PrivacyPage
 import com.inmobiliaria.app_ariz.feature.info.ui.ServicesPage
 import com.inmobiliaria.app_ariz.feature.info.ui.TermsPage
 import kotlinx.serialization.Serializable
 
 /** Páginas informativas de la web que la app también ofrece. */
 @Serializable
-enum class InfoPage { ABOUT, SERVICES, BUILD, CONTACT, HELP, TERMS, CLAIMS }
+enum class InfoPage { ABOUT, SERVICES, BUILD, CONTACT, HELP, TERMS, PRIVACY, CLAIMS }
 
 /** Menú con todas las páginas informativas. */
 @Serializable
@@ -46,6 +47,7 @@ fun NavGraphBuilder.infoScreen(
             InfoPage.CONTACT -> ContactPage(onBackClick, modifier)
             InfoPage.HELP -> HelpPage(onBackClick, onContactClick = onContact, modifier = modifier)
             InfoPage.TERMS -> TermsPage(onBackClick, onContactClick = onContact, modifier = modifier)
+            InfoPage.PRIVACY -> PrivacyPage(onBackClick, modifier)
             InfoPage.CLAIMS -> ClaimsPage(onBackClick, modifier)
         }
     }
