@@ -1,5 +1,7 @@
 package com.inmobiliaria.app_ariz.feature.professional.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Checkbox
 import com.inmobiliaria.app_ariz.core.ui.component.rememberLeaveGuard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -59,6 +61,15 @@ internal fun ProfileScreen(onBackClick: () -> Unit, modifier: Modifier = Modifie
                             StatusPill(stringResource(status), color)
                         }
                         PanelField(stringResource(R.string.pro_profile_email), profile.email)
+                    }
+                    form.isArizAgent?.let { isArizAgent ->
+                        PanelCard {
+                            PanelField(stringResource(R.string.pro_profile_agent_code), profile.agentCode ?: stringResource(R.string.pro_profile_agent_code_pending))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(checked = isArizAgent, onCheckedChange = { v -> viewModel.onAction(ProfileAction.Edit { it.copy(isArizAgent = v) }) })
+                                Text(stringResource(R.string.pro_profile_ariz_agent))
+                            }
+                        }
                     }
                     PanelCard {
                         Field(R.string.pro_profile_first_name, form.firstName) { v -> viewModel.onAction(ProfileAction.Edit { it.copy(firstName = v) }) }

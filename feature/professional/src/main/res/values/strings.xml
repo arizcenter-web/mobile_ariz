@@ -242,4 +242,7 @@
     <string name="pro_project_error_lot_needed">Agrega al menos un lote</string>
     <string name="pro_project_error_lot_invalid">Cada lote necesita número, área y precio válidos</string>
     <string name="pro_project_error_lot_duplicate">Hay números de lote repetidos</string>
+    <string name="pro_profile_agent_code">Código de asesor</string>
+    <string name="pro_profile_agent_code_pending">Pendiente</string>
+    <string name="pro_profile_ariz_agent">Soy agente Ariz. Guarda para actualizar tu código.</string>
 </resources>

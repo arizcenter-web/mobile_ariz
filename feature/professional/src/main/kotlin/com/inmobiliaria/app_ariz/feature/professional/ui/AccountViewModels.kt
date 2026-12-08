@@ -12,6 +12,7 @@ import com.inmobiliaria.app_ariz.feature.professional.domain.NotificationSetting
 import com.inmobiliaria.app_ariz.feature.professional.domain.Plan
 import com.inmobiliaria.app_ariz.feature.professional.domain.PlansData
 import com.inmobiliaria.app_ariz.feature.professional.domain.ProfessionalProfile
+import com.inmobiliaria.app_ariz.feature.professional.domain.ProfessionalType
 import com.inmobiliaria.app_ariz.feature.professional.domain.ProfileUpdate
 import com.inmobiliaria.app_ariz.feature.professional.domain.RequestPlanUseCase
 import com.inmobiliaria.app_ariz.feature.professional.domain.UpdateProfileUseCase
@@ -216,6 +217,7 @@ class ProfileViewModel @Inject constructor(
     private fun ProfessionalProfile.toForm() = ProfileUpdate(
         firstName = firstName, businessName = businessName, phone = phone, whatsapp = whatsapp, city = city,
         districts = districts, address = address, website = website, socialLinks = socialLinks, ruc = ruc,
+        isArizAgent = isArizAgent.takeIf { type == ProfessionalType.INDEPENDENT_AGENT },
     )
 }
 
