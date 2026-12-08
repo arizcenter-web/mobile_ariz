@@ -2,6 +2,7 @@ package com.inmobiliaria.app_ariz.feature.projects.data.mapper
 
 import com.inmobiliaria.app_ariz.core.model.common.Currency
 import com.inmobiliaria.app_ariz.feature.projects.domain.model.LotStatus
+import com.inmobiliaria.app_ariz.feature.projects.domain.model.LotAppearance
 import com.inmobiliaria.app_ariz.feature.projects.domain.model.PlanOverlay
 import com.inmobiliaria.app_ariz.feature.projects.domain.model.PlanPoint
 import com.inmobiliaria.app_ariz.feature.projects.domain.model.PlanZoneView
@@ -69,6 +70,9 @@ private fun JsonObject.toLot() = PublicPlanLot(
     monthlyPayment = num("monthlyPayment"),
     notes = text("notes"),
     path = points(),
+    appearance = (get("crmAppearance") as? JsonObject)
+        ?.let { LotAppearance(it.text("label"), it.text("color")) }
+        ?.takeIf { it.label.isNotBlank() },
 )
 
 private fun JsonObject.toApartment(building: String, floor: String) = PublicPlanApartment(
