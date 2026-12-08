@@ -37,6 +37,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import com.inmobiliaria.app_ariz.core.common.ArizContact
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -82,10 +84,14 @@ fun PlanViewerScreen(onBackClick: () -> Unit, modifier: Modifier = Modifier, vie
     val context = LocalContext.current
     LaunchedEffect(Unit) { viewModel.files.collect { openSheet(context, it) } }
     var showMap by rememberSaveable { mutableStateOf(false) }
+    // Lote elegido en el buscador: el mapa se abre sobre él.
+    var focusedLotId by rememberSaveable { mutableStateOf<String?>(null) }
+    val uriHandler = LocalUriHandler.current
+    val advisorMessage = stringResource(R.string.projects_plan_ask_code_message, viewModel.projectUrl)
     val plan = state.plan
 
     if (plan != null && showMap && plan.hasMap) {
-        PlanMap(plan, state.code, onClose = { showMap = false }, onSheet = { lot -> viewModel.downloadSheet(lot.id, false, lot.code) }, downloadingId = state.downloadingId)
+        PlanMap(plan, focusedLotId, onClose = { showMap = false }, onSheet = { lot -> viewModel.downloadSheet(lot.id, false, lot.code) }, downloadingId = state.downloadingId)
         return
     }
 
@@ -114,8 +120,28 @@ fun PlanViewerScreen(onBackClick: () -> Unit, modifier: Modifier = Modifier, vie
                     isLoading = state.isLoading,
                     enabled = state.code.length == AccessCodeLength,
                 )
+                TextButton(onClick = { uriHandler.openUri(ArizContact.whatsappUrl(advisorMessage)) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.projects_plan_ask_code), fontWeight = FontWeight.Bold, color = ArizColors.Brand)
+                }
+                TextButton(onClick = onBackClick, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.projects_plan_skip), color = ArizColors.Muted)
+                }
             } else {
-                PlanContent(plan, state, onFilter = viewModel::setFilter, onSheet = viewModel::downloadSheet, onMap = { showMap = true }, onLock = viewModel::lock)
+                PlanContent(
+                    plan,
+                    state,
+                    onFilter = viewModel::setFilter,
+                    onSheet = viewModel::downloadSheet,
+                    onMap = {
+                        focusedLotId = null
+                        showMap = true
+                    },
+                    onLotClick = { lot ->
+                        focusedLotId = lot.id
+                        showMap = true
+                    },
+                    onLock = viewModel::lock,
+                )
             }
         }
     }
@@ -128,6 +154,7 @@ private fun PlanContent(
     onFilter: (String?) -> Unit,
     onSheet: (id: String, apartment: Boolean, label: String) -> Unit,
     onMap: () -> Unit,
+    onLotClick: (PublicPlanLot) -> Unit,
     onLock: () -> Unit,
 ) {
     val overview = plan.apartmentOverview
@@ -135,6 +162,10 @@ private fun PlanContent(
         ApartmentOverviewContent(overview, plan.currency)
         TextButton(onClick = onLock) { Text(stringResource(R.string.projects_plan_lock)) }
         return
+    }
+    if (!plan.isApartments) {
+        SalesProgress(plan.lots)
+        LotBudgetFinder(plan.lots, plan.currency) { if (plan.hasMap) onLotClick(it) }
     }
     val statuses = if (plan.isApartments) plan.apartments.map { it.status }.distinct() else plan.lots.map { it.status.name }.distinct()
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -158,7 +189,7 @@ private fun PlanContent(
 }
 
 @Composable
-private fun statusLabel(status: String): String = stringResource(
+internal fun statusLabel(status: String): String = stringResource(
     when (status) {
         "AVAILABLE" -> R.string.projects_lot_available
         "RESERVED" -> R.string.projects_lot_reserved
@@ -168,7 +199,7 @@ private fun statusLabel(status: String): String = stringResource(
     },
 )
 
-private fun statusColor(status: String): Color = when (status) {
+internal fun statusColor(status: String): Color = when (status) {
     "AVAILABLE" -> Color(0xFF2E9E5B)
     "RESERVED", "RENTED" -> Color(0xFFF2A900)
     "SOLD" -> Color(0xFFD64545)
@@ -176,12 +207,20 @@ private fun statusColor(status: String): Color = when (status) {
 }
 
 @Composable
-private fun PlanCard(title: String, status: String, lines: List<String>, busy: Boolean, onSheet: () -> Unit) {
+private fun PlanCard(
+    title: String,
+    status: String,
+    lines: List<String>,
+    busy: Boolean,
+    stateText: String = statusLabel(status),
+    stateColor: Color = statusColor(status),
+    onSheet: () -> Unit,
+) {
     Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, ArizColors.Edge)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = ArizColors.Brand)
-                Text(statusLabel(status), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = statusColor(status))
+                Text(stateText, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = stateColor)
             }
             lines.filter { it.isNotBlank() }.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = ArizColors.Muted) }
             TextButton(onClick = onSheet, enabled = !busy) {
@@ -206,6 +245,8 @@ private fun LotCard(lot: PublicPlanLot, currency: Currency, busy: Boolean, onShe
             lot.notes,
         ),
         busy = busy,
+        stateText = lot.statusText(),
+        stateColor = lot.color,
         onSheet = onSheet,
     )
 }
@@ -232,14 +273,17 @@ private fun ApartmentCard(apt: PublicPlanApartment, currency: Currency, busy: Bo
 
 /** Mapa del plano: imagen superpuesta y lotes pintados por estado; tocar un lote muestra sus datos. */
 @Composable
-private fun PlanMap(plan: PublicPlan, code: String, onClose: () -> Unit, onSheet: (PublicPlanLot) -> Unit, downloadingId: String?) {
+private fun PlanMap(plan: PublicPlan, focusedLotId: String?, onClose: () -> Unit, onSheet: (PublicPlanLot) -> Unit, downloadingId: String?) {
     val context = LocalContext.current
+    val focused = plan.lots.firstOrNull { it.id == focusedLotId }
     val first = plan.lots.firstNotNullOfOrNull { it.path.firstOrNull() }
     val overlayCenter = plan.overlay?.let { LatLng(it.lat, it.lng) }
     val camera = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(overlayCenter ?: first?.let { LatLng(it.lat, it.lng) } ?: LatLng(-9.19, -75.01), 18f)
+        position = CameraPosition.fromLatLngZoom(focused?.path?.firstOrNull()?.let { LatLng(it.lat, it.lng) } ?: overlayCenter ?: first?.let { LatLng(it.lat, it.lng) } ?: LatLng(-9.19, -75.01), 18f)
     }
-    var selected by remember { mutableStateOf<PublicPlanLot?>(null) }
+    var selected by remember { mutableStateOf(focused) }
+    // Como en el web, la imagen del plano está oculta hasta que se pide.
+    var showImage by rememberSaveable { mutableStateOf(false) }
     var mapReady by remember { mutableStateOf(false) }
     var bitmap by remember { mutableStateOf<BitmapDescriptor?>(null) }
     LaunchedEffect(plan.overlay?.url, mapReady) {
@@ -261,7 +305,7 @@ private fun PlanMap(plan: PublicPlan, code: String, onClose: () -> Unit, onSheet
         ) {
             val overlay = plan.overlay
             val image = bitmap
-            if (overlay != null && image != null) {
+            if (showImage && overlay != null && image != null) {
                 GroundOverlay(
                     position = GroundOverlayPosition.create(LatLng(overlay.lat, overlay.lng), overlay.widthM.toFloat(), overlay.heightM.toFloat()),
                     image = image,
@@ -270,7 +314,7 @@ private fun PlanMap(plan: PublicPlan, code: String, onClose: () -> Unit, onSheet
                 )
             }
             plan.lots.filter { it.path.size >= 3 }.forEach { lot ->
-                val color = statusColor(lot.status.name)
+                val color = lot.color
                 Polygon(
                     points = lot.path.map { LatLng(it.lat, it.lng) },
                     clickable = true,
@@ -283,6 +327,27 @@ private fun PlanMap(plan: PublicPlan, code: String, onClose: () -> Unit, onSheet
         }
         Surface(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp), shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surface, shadowElevation = 6.dp) {
             IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.projects_back), tint = ArizColors.Brand) }
+        }
+        if (selected == null) {
+            Surface(
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(8.dp),
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surface,
+                shadowElevation = 6.dp,
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    LotLegend(plan.lots)
+                    if (plan.overlay != null) {
+                        TextButton(onClick = { showImage = !showImage }) {
+                            Text(
+                                stringResource(if (showImage) R.string.projects_plan_hide_image else R.string.projects_plan_show_image),
+                                fontWeight = FontWeight.Bold,
+                                color = ArizColors.Brand,
+                            )
+                        }
+                    }
+                }
+            }
         }
         selected?.let { lot ->
             Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(8.dp)) {
