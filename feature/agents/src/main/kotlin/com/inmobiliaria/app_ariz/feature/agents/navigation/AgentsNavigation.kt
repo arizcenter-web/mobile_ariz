@@ -4,7 +4,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.inmobiliaria.app_ariz.feature.agents.ui.profile.AgentProfileScreen
+import com.inmobiliaria.app_ariz.feature.agents.ui.directory.AdvisorsScreen
 import kotlinx.serialization.Serializable
+
+/** Directorio público de asesores. */
+@Serializable
+data object AdvisorsRoute
 
 /** Perfil público de un anunciante. `id` es el id (o slug) de su perfil profesional. */
 @Serializable
@@ -20,8 +25,12 @@ fun NavGraphBuilder.agentsScreen(
     onBackClick: () -> Unit,
     onPropertyClick: (slug: String) -> Unit,
     onLoginRequired: () -> Unit,
+    onAdvisorClick: (slug: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    composable<AdvisorsRoute> {
+        AdvisorsScreen(onBackClick = onBackClick, onAdvisorClick = onAdvisorClick, modifier = modifier)
+    }
     composable<AgentProfileRoute> {
         AgentProfileScreen(
             onBackClick = onBackClick,
