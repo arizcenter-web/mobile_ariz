@@ -65,7 +65,7 @@ arizMapsApiKey=TU_CLAVE
 ## Qué incluye
 
 **Público:** autenticación completa, Inicio, Buscar con filtros, detalle de propiedad (aviso de precio y consulta),
-proyectos (directorio, detalle, mapa y plano con código de acceso y fichas PDF, y plano de departamentos del CRM), favoritos, perfil del agente, Ariz
+proyectos (directorio, detalle, mapa y plano con código de acceso y fichas PDF, y plano de departamentos del CRM), favoritos, directorio de asesores y perfil del agente (con código y marca de agente ARIZ), política de privacidad, Ariz
 Club (puntos y canjes), inversiones con calculadora, cuenta, contacto, Libro de Reclamaciones y páginas informativas.
 
 **Paneles** (Cuenta → "Mi panel", según el rol):
