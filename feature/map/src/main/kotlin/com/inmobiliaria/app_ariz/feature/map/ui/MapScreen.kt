@@ -58,7 +58,7 @@ import com.inmobiliaria.app_ariz.feature.map.R
 
 /** Mapa de proyectos: marcadores, búsqueda por texto, filtro por tipo y tarjeta del proyecto elegido. */
 @Composable
-fun MapScreen(onBackClick: () -> Unit, onProjectClick: (String) -> Unit, modifier: Modifier = Modifier, viewModel: MapViewModel = hiltViewModel()) {
+fun MapScreen(onBackClick: () -> Unit, onProjectClick: (String) -> Unit, onPlanClick: (String) -> Unit, modifier: Modifier = Modifier, viewModel: MapViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val camera = rememberCameraPositionState { position = CameraPosition.fromLatLngZoom(LatLng(-9.19, -75.01), 5f) }
     val visible = state.visible
@@ -131,13 +131,13 @@ fun MapScreen(onBackClick: () -> Unit, onProjectClick: (String) -> Unit, modifie
         }
 
         state.selected?.let { project ->
-            ProjectCard(project, onOpen = { onProjectClick(project.slug) }, modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(8.dp))
+            ProjectCard(project, onOpen = { onProjectClick(project.slug) }, onPlan = { onPlanClick(project.slug) }, modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(8.dp))
         }
     }
 }
 
 @Composable
-private fun ProjectCard(project: ProjectSummary, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+private fun ProjectCard(project: ProjectSummary, onOpen: () -> Unit, onPlan: () -> Unit, modifier: Modifier = Modifier) {
     Surface(onClick = onOpen, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 8.dp) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(84.dp).clip(RoundedCornerShape(10.dp)).background(ArizColors.SurfaceMuted)) {
@@ -147,7 +147,10 @@ private fun ProjectCard(project: ProjectSummary, onOpen: () -> Unit, modifier: M
                 Text(project.name, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black), color = ArizColors.Brand, maxLines = 2)
                 Text(listOf(project.developer, project.district).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = ArizColors.Muted, maxLines = 1)
                 Text(stringResource(R.string.map_from, formatPrice(project.cheapestPrice ?: project.priceFrom, project.currency)), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold), color = ArizColors.Ink)
-                TextButton(onClick = onOpen) { Text(stringResource(R.string.map_open), fontWeight = FontWeight.Bold) }
+                Row {
+                    TextButton(onClick = onOpen) { Text(stringResource(R.string.map_open), fontWeight = FontWeight.Bold) }
+                    TextButton(onClick = onPlan) { Text(stringResource(R.string.map_plan), fontWeight = FontWeight.Bold) }
+                }
             }
         }
     }
