@@ -9,8 +9,8 @@ android {
 
     defaultConfig {
         applicationId = "com.inmobiliaria.app_ariz"
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 3
+        versionName = "1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Host del sitio web: lo usa el intent-filter del enlace "restablecer contraseña".
         manifestPlaceholders["arizWebHost"] = providers.gradleProperty("arizWebHost").get()
